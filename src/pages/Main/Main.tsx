@@ -1,5 +1,6 @@
+import s from "./Main.module.css";
 const Main = () => {
-  return <div>Main</div>;
+  return <div className={s.main}>Main</div>;
 };
 
 export default Main;

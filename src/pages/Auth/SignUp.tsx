@@ -3,6 +3,8 @@ import { toast } from "sonner";
 import { supabase } from "../../supabase";
 import s from "./Auth.module.css";
 import { Link, useNavigate } from "react-router-dom";
+import { Ring } from "ldrs/react";
+import "ldrs/react/Ring.css";
 
 const SignUp = () => {
   const navigate = useNavigate();
@@ -76,6 +78,7 @@ const SignUp = () => {
         </div>
         <button className={s.authBtn} onClick={handleSignUp} disabled={loading}>
           Sign up
+          {loading && <Ring size="14" stroke="2" bgOpacity="0" speed="2" color="black" />}
         </button>
         <span className={s.info}>
           Already have an account?

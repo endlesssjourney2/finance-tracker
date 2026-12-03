@@ -22,8 +22,24 @@
   gap: 12px;
 }
 
-.logoutBtn {
+.bottom {
   margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+}
+
+.loading,
+.profileError {
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logoutBtn {
   padding: 12px;
   background-color: transparent;
   color: var(--color-danger);

@@ -12,6 +12,10 @@ a {
   color: inherit;
 }
 
+button {
+  cursor: pointer;
+}
+
 :root {
   /* Background */
   --color-bg: #0d1117;

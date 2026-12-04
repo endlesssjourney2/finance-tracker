@@ -1,0 +1,40 @@
+import { supabase } from "../supabase";
+import type {
+  Transactions,
+  TransactionsPayload,
+  TransactionType,
+} from "../types/Transactions";
+
+export const getTransactions = async (
+  userId: string,
+  type: TransactionType,
+): Promise<Transactions> => {
+  const { data, error } = await supabase
+    .from("transactions")
+    .select("*")
+    .eq("user_id", userId)
+    .eq("type", type)
+    .select();
+
+  if (error) throw error;
+
+  return data;
+};
+
+export const addTransaction = async (payload: TransactionsPayload) => {
+  const { data, error } = await supabase
+    .from("transactions")
+    .insert(payload)
+    .select()
+    .single();
+
+  if (error) throw error;
+
+  return data;
+};
+
+export const deleteTransaction = async (transactionId: string) => {
+  const { error } = await supabase.from("transactions").delete().eq("id", transactionId);
+
+  if (error) throw error;
+};

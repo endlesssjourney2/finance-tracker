@@ -63,8 +63,10 @@ const useTransactions = (type: TransactionType) => {
   return {
     transactions,
     isTransactionsLoading,
-    addNewTransaction: addNewTransaction.mutate,
-    removeTransaction: removeTransaction.mutate,
+    addNewTransaction: addNewTransaction.mutateAsync,
+    removeTransaction: removeTransaction.mutateAsync,
+    addNewTransactionLoading: addNewTransaction.isPending,
+    removeTransactionLoading: removeTransaction.isPending,
   };
 };
 

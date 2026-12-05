@@ -17,7 +17,7 @@ const DatePicker: FC<Props> = ({ date, onChange, disabled = false }) => {
 
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
-      <Popover.Trigger type="button" className={s.trigger}>
+      <Popover.Trigger type="button" className={s.trigger} disabled={disabled}>
         {date.format("D MMMM YYYY")}
         <span className={s.chevron} />
       </Popover.Trigger>

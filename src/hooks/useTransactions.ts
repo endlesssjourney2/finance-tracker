@@ -3,9 +3,15 @@ import type {
   Transactions,
   TransactionsPayload,
   TransactionType,
+  UpdateTransactionParams,
 } from "../types/Transactions";
 import { useAuth } from "../context/AuthContext";
-import { addTransaction, deleteTransaction, getTransactions } from "../db/transactions";
+import {
+  addTransaction,
+  deleteTransaction,
+  getTransactions,
+  updateTransactionById,
+} from "../db/transactions";
 import { toast } from "sonner";
 
 const useTransactions = (type: TransactionType) => {
@@ -42,6 +48,24 @@ const useTransactions = (type: TransactionType) => {
     },
   });
 
+  const updateTransaction = useMutation({
+    mutationFn: ({ transactionId, payload }: UpdateTransactionParams) => {
+      if (!user) throw new Error("User not authenticated");
+      return updateTransactionById(transactionId, payload);
+    },
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["transactions"],
+      });
+      toast.success("Transaction updated");
+    },
+
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
   const removeTransaction = useMutation({
     mutationFn: (transactionId: string) => {
       if (!user) throw new Error("User not authenticated");
@@ -65,8 +89,10 @@ const useTransactions = (type: TransactionType) => {
     isTransactionsLoading,
     addNewTransaction: addNewTransaction.mutateAsync,
     removeTransaction: removeTransaction.mutateAsync,
+    updateTransaction: updateTransaction.mutateAsync,
     addNewTransactionLoading: addNewTransaction.isPending,
     removeTransactionLoading: removeTransaction.isPending,
+    updateTransactionLoading: updateTransaction.isPending,
   };
 };
 

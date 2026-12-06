@@ -3,6 +3,7 @@ import type {
   Transactions,
   TransactionsPayload,
   TransactionType,
+  UpdateTransactionPayload,
 } from "../types/Transactions";
 
 export const getTransactions = async (
@@ -35,6 +36,18 @@ export const addTransaction = async (payload: TransactionsPayload) => {
 
 export const deleteTransaction = async (transactionId: string) => {
   const { error } = await supabase.from("transactions").delete().eq("id", transactionId);
+
+  if (error) throw error;
+};
+
+export const updateTransactionById = async (
+  transactionId: string,
+  payload: UpdateTransactionPayload,
+) => {
+  const { error } = await supabase
+    .from("transactions")
+    .update(payload)
+    .eq("id", transactionId);
 
   if (error) throw error;
 };

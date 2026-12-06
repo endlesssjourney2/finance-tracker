@@ -1,9 +1,19 @@
 import useTransactions from "../../../hooks/useTransactions";
 import TransactionForm from "../components/TransactionForm/TransactionForm";
+import TransactionsList from "../components/TransactionsList/TransactionsList";
 import s from "./Expense.module.css";
 
 const Expense = () => {
-  const { addNewTransaction, addNewTransactionLoading } = useTransactions("expense");
+  const {
+    addNewTransaction,
+    addNewTransactionLoading,
+    transactions,
+    isTransactionsLoading,
+    removeTransaction,
+    removeTransactionLoading,
+    updateTransaction,
+    updateTransactionLoading,
+  } = useTransactions("expense");
 
   return (
     <div className={s.expense}>
@@ -11,6 +21,14 @@ const Expense = () => {
         onAdd={addNewTransaction}
         type="expense"
         loading={addNewTransactionLoading}
+      />
+      <TransactionsList
+        transactions={transactions}
+        isTransactionsLoading={isTransactionsLoading}
+        removeTransaction={removeTransaction}
+        removeTransactionLoading={removeTransactionLoading}
+        updateTransaction={updateTransaction}
+        updateTransactionLoading={updateTransactionLoading}
       />
     </div>
   );

@@ -1,3 +1,6 @@
 .expense {
   color: var(--color-text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }

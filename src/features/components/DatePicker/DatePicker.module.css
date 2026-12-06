@@ -14,7 +14,6 @@
   transition: border-color 0.2s ease;
 }
 
-.trigger:hover,
 .trigger[data-state="open"] {
   border-color: var(--color-accent);
 }

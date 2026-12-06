@@ -19,3 +19,10 @@ export type TransactionsPayload = Omit<
   Transaction,
   "id" | "user_id" | "created_at" | "updated_at"
 >;
+
+export type UpdateTransactionPayload = Partial<TransactionsPayload>;
+
+export type UpdateTransactionParams = {
+  transactionId: string;
+  payload: UpdateTransactionPayload;
+};

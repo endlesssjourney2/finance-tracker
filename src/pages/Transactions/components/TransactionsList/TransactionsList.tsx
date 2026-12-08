@@ -1,16 +1,18 @@
-import { useState, type FC } from "react";
+import { useMemo, useState, type FC } from "react";
 import type {
+  Transaction,
   Transactions,
   UpdateTransactionParams,
 } from "../../../../types/Transactions";
-import ConfirmDialog from "../../../../features/components/ConfirmDialog/ConfirmDialog";
 import s from "./TransactionsList.module.css";
-import dayjs from "dayjs";
-import EditTransactionModal from "../EditTransactionModal/EditTransactionModal";
+import TransactionDetailsModal from "../TransactionDetailsModal/TransactionDetailsModal";
+import TransactionTableRow from "./components/TransactionTableRow/TransactionTableRow";
+import TransactionTableHead from "./components/TransactionTableHead/TransactionTableHead";
+import type { Sort, SortField } from "../../../../types/Sort";
 
 type Props = {
   isTransactionsLoading: boolean;
-  transactions: Transactions;
+  transactions: Transactions | undefined;
   removeTransaction: (transactionId: string) => Promise<void>;
   removeTransactionLoading: boolean;
   updateTransaction: (params: UpdateTransactionParams) => Promise<void>;
@@ -25,93 +27,96 @@ const TransactionsList: FC<Props> = ({
   updateTransaction,
   updateTransactionLoading,
 }) => {
-  const [removeId, setRemoveId] = useState<string | null>(null);
+  const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(
+    null,
+  );
 
-  const handleRemove = async (transactionId: string) => {
-    if (removeTransactionLoading) return;
+  const [sort, setSort] = useState<Sort>({
+    field: null,
+    direction: "asc",
+  });
 
-    try {
-      await removeTransaction(transactionId);
-      setRemoveId(null);
-    } catch {
-      // handled in the mutation
-    }
+  const handleSort = (field: SortField) => {
+    setSort((prev) => ({
+      field,
+      direction: prev.field === field && prev.direction === "asc" ? "desc" : "asc",
+    }));
   };
 
+  const [search, setSearch] = useState("");
+
+  const filteredTransactions = useMemo(() => {
+    const normalizedSearch = search.trim().toLowerCase();
+
+    const filteredSearch =
+      transactions?.filter((t) => t.title.toLowerCase().includes(normalizedSearch)) ?? [];
+
+    const { field, direction } = sort;
+
+    if (!field) return filteredSearch;
+
+    return filteredSearch.sort((a, b) => {
+      const result =
+        field === "amount" ? a.amount - b.amount : a[field].localeCompare(b[field]);
+
+      return direction === "asc" ? result : -result;
+    });
+  }, [transactions, search, sort]);
+
   return (
-    <div className={s.container}>
-      <h2 className={s.title}>Transactions</h2>
-      <div className={s.tableWrapper}>
-        {isTransactionsLoading ? (
-          <div>Loading</div>
-        ) : !transactions ? (
-          <div className={s.status}>Transactions unavailable</div>
-        ) : (
-          <table className={s.table}>
-            <thead>
-              <tr>
-                <th scope="col" className={`${s.th} ${s.titleCell}`}>
-                  Title
-                </th>
-                <th scope="col" className={`${s.th} ${s.categoryCell}`}>
-                  Category
-                </th>
-                <th scope="col" className={`${s.th} ${s.amountCell}`}>
-                  Amount
-                </th>
-                <th scope="col" className={`${s.th} ${s.dateCell}`}>
-                  Date
-                </th>
-                <th scope="col" className={`${s.th} ${s.actionsCell}`}>
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {transactions.length === 0 ? (
-                <tr>
-                  <td colSpan={5} className={s.status}>
-                    No transactions yet
-                  </td>
-                </tr>
-              ) : (
-                transactions.map((t) => (
-                  <tr key={t.id} className={s.tableRow}>
-                    <td className={`${s.td} ${s.titleCell}`}>{t.title}</td>
-                    <td className={`${s.td} ${s.categoryCell} `}>{t.category}</td>
-                    <td className={`${s.td} ${s.amountCell} ${s[t.type]}`}>{t.amount}</td>
-                    <td className={`${s.td} ${s.dateCell}`}>
-                      {dayjs(t.date).format("D MMMM YYYY")}
-                    </td>
-                    <td className={`${s.td} ${s.actionsCell}`}>
-                      <ConfirmDialog
-                        open={removeId === t.id}
-                        onOpenChange={(open) => setRemoveId(open ? t.id : null)}
-                        trigger={
-                          <button type="button" className={s.removeBtn}>
-                            Remove
-                          </button>
-                        }
-                        title="Remove this transaction?"
-                        description="This action cannot be undone"
-                        confirmText="Remove"
-                        onConfirm={() => handleRemove(t.id)}
-                        loading={removeTransactionLoading}
-                      />
-                      <EditTransactionModal
-                        transaction={t}
-                        onConfirm={updateTransaction}
-                        loading={updateTransactionLoading}
-                      />
+    <>
+      <div className={s.container}>
+        <div className={s.header}>
+          <h2 className={s.title}>Transactions</h2>
+          <input
+            placeholder="Search by transaction title"
+            className={s.searchInput}
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+
+        <div className={s.tableWrapper}>
+          {isTransactionsLoading ? (
+            <div>Loading</div>
+          ) : !transactions ? (
+            <div className={s.status}>Transactions unavailable</div>
+          ) : (
+            <table className={s.table}>
+              <TransactionTableHead sort={sort} handleSort={handleSort} />
+              <tbody>
+                {filteredTransactions.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className={s.status}>
+                      No transactions yet
                     </td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        )}
+                ) : (
+                  filteredTransactions.map((t) => (
+                    <TransactionTableRow
+                      key={t.id}
+                      transaction={t}
+                      removeTransaction={removeTransaction}
+                      removeTransactionLoading={removeTransactionLoading}
+                      updateTransaction={updateTransaction}
+                      updateTransactionLoading={updateTransactionLoading}
+                      onSelect={() => setSelectedTransaction(t)}
+                    />
+                  ))
+                )}
+              </tbody>
+            </table>
+          )}
+        </div>
       </div>
-    </div>
+      {selectedTransaction && (
+        <TransactionDetailsModal
+          transaction={selectedTransaction}
+          onClose={() => setSelectedTransaction(null)}
+        />
+      )}
+    </>
   );
 };
 

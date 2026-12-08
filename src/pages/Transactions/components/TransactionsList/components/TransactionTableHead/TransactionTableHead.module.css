@@ -1,0 +1,53 @@
+.th {
+  padding: 14px 16px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.titleCell {
+  width: 30%;
+}
+
+.categoryCell {
+  width: 25%;
+}
+
+.amountCell {
+  width: 15%;
+  white-space: nowrap;
+}
+
+.dateCell {
+  width: 20%;
+  white-space: nowrap;
+}
+
+.actionsCell {
+  border-left: 1px solid var(--color-border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sortBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: transparent;
+  color: inherit;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.sortBtn.active {
+  color: var(--color-accent);
+}
+
+.sortBtn:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 8px;
+  border-radius: 8px;
+}

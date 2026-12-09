@@ -11,6 +11,7 @@ import DatePicker from "../../../../features/components/DatePicker/DatePicker";
 import dayjs, { Dayjs } from "dayjs";
 import { Ring } from "ldrs/react";
 import "ldrs/react/Ring.css";
+import { IconEdit } from "@tabler/icons-react";
 
 type Props = {
   transaction: Transaction;
@@ -106,7 +107,7 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
     >
       <Dialog.Trigger asChild>
         <button type="button" className={s.trigger} disabled={loading}>
-          Edit
+          <IconEdit size={15} />
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>

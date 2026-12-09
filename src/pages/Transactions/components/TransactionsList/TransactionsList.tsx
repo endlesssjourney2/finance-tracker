@@ -9,6 +9,8 @@ import TransactionDetailsModal from "../TransactionDetailsModal/TransactionDetai
 import TransactionTableRow from "./components/TransactionTableRow/TransactionTableRow";
 import TransactionTableHead from "./components/TransactionTableHead/TransactionTableHead";
 import type { Sort, SortField } from "../../../../types/Sort";
+import Pagination from "../../../../features/components/Pagination/Pagination";
+import usePagination from "../../../../hooks/usePagination";
 
 type Props = {
   isTransactionsLoading: boolean;
@@ -63,6 +65,11 @@ const TransactionsList: FC<Props> = ({
     });
   }, [transactions, search, sort]);
 
+  const { page, paginatedItems, setPage, totalPages } = usePagination(
+    filteredTransactions,
+    10,
+  );
+
   return (
     <>
       <div className={s.container}>
@@ -77,6 +84,10 @@ const TransactionsList: FC<Props> = ({
           />
         </div>
 
+        {!isTransactionsLoading && transactions && (
+          <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+        )}
+
         <div className={s.tableWrapper}>
           {isTransactionsLoading ? (
             <div>Loading</div>
@@ -86,14 +97,14 @@ const TransactionsList: FC<Props> = ({
             <table className={s.table}>
               <TransactionTableHead sort={sort} handleSort={handleSort} />
               <tbody>
-                {filteredTransactions.length === 0 ? (
+                {paginatedItems.length === 0 ? (
                   <tr>
                     <td colSpan={5} className={s.status}>
                       No transactions yet
                     </td>
                   </tr>
                 ) : (
-                  filteredTransactions.map((t) => (
+                  paginatedItems.map((t) => (
                     <TransactionTableRow
                       key={t.id}
                       transaction={t}

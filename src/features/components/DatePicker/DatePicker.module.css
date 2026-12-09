@@ -28,14 +28,6 @@
   cursor: not-allowed;
 }
 
-.chevron {
-  width: 7px;
-  height: 7px;
-  border-right: 2px solid var(--color-text-muted);
-  border-bottom: 2px solid var(--color-text-muted);
-  transform: rotate(45deg);
-}
-
 .content {
   padding: 16px;
   background-color: var(--color-bg-secondary);
@@ -88,12 +80,6 @@
 .content :global(.rdp-button_previous:hover),
 .content :global(.rdp-button_next:hover) {
   background-color: var(--color-hover);
-}
-
-.content :global(.rdp-chevron) {
-  fill: var(--color-text-secondary);
-  width: 18px;
-  height: 18px;
 }
 
 /* days */

@@ -5,6 +5,7 @@ import s from "./DatePicker.module.css";
 import { DayPicker } from "@daypicker/react";
 import "@daypicker/react/style.css";
 import dayjs from "dayjs";
+import { IconCalendar } from "@tabler/icons-react";
 
 type Props = {
   date: Dayjs;
@@ -19,7 +20,7 @@ const DatePicker: FC<Props> = ({ date, onChange, disabled = false }) => {
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger type="button" className={s.trigger} disabled={disabled}>
         {date.format("D MMMM YYYY")}
-        <span className={s.chevron} />
+        <IconCalendar size={15} />
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content className={s.content} sideOffset={8} align="start">

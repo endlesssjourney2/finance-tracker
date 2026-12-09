@@ -7,6 +7,7 @@ import type {
 import s from "./TransactionTableRow.module.css";
 import dayjs from "dayjs";
 import EditTransactionModal from "../../../EditTransactionModal/EditTransactionModal";
+import { IconTrash } from "@tabler/icons-react";
 
 type Props = {
   transaction: Transaction;
@@ -54,7 +55,7 @@ const TransactionTableRow: FC<Props> = ({
           onOpenChange={(open) => setRemoveId(open ? transaction.id : null)}
           trigger={
             <button type="button" className={s.removeBtn}>
-              Remove
+              <IconTrash size={15} />
             </button>
           }
           title="Remove this transaction?"

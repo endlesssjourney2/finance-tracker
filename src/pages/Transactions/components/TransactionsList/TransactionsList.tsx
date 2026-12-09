@@ -38,13 +38,6 @@ const TransactionsList: FC<Props> = ({
     direction: "asc",
   });
 
-  const handleSort = (field: SortField) => {
-    setSort((prev) => ({
-      field,
-      direction: prev.field === field && prev.direction === "asc" ? "desc" : "asc",
-    }));
-  };
-
   const [search, setSearch] = useState("");
 
   const filteredTransactions = useMemo(() => {
@@ -70,6 +63,14 @@ const TransactionsList: FC<Props> = ({
     10,
   );
 
+  const handleSort = (field: SortField) => {
+    setSort((prev) => ({
+      field,
+      direction: prev.field === field && prev.direction === "asc" ? "desc" : "asc",
+    }));
+    setPage(1);
+  };
+
   return (
     <>
       <div className={s.container}>
@@ -80,7 +81,10 @@ const TransactionsList: FC<Props> = ({
             className={s.searchInput}
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
           />
         </div>
 

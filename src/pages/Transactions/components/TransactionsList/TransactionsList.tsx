@@ -2,6 +2,7 @@ import { useMemo, useState, type FC } from "react";
 import type {
   Transaction,
   Transactions,
+  TransactionType,
   UpdateTransactionParams,
 } from "../../../../types/Transactions";
 import s from "./TransactionsList.module.css";
@@ -11,8 +12,12 @@ import TransactionTableHead from "./components/TransactionTableHead/TransactionT
 import type { Sort, SortField } from "../../../../types/Sort";
 import Pagination from "../../../../features/components/Pagination/Pagination";
 import usePagination from "../../../../hooks/usePagination";
+import { downloadCsv } from "../../../../helpers/exportActions";
+import { IconDownload } from "@tabler/icons-react";
+import TransactionTableSkeleton from "./components/TransactionTableSkeleton/TransactionTableSkeleton";
 
 type Props = {
+  type: TransactionType;
   isTransactionsLoading: boolean;
   transactions: Transactions | undefined;
   removeTransaction: (transactionId: string) => Promise<void>;
@@ -22,6 +27,7 @@ type Props = {
 };
 
 const TransactionsList: FC<Props> = ({
+  type,
   isTransactionsLoading,
   transactions,
   removeTransaction,
@@ -88,23 +94,36 @@ const TransactionsList: FC<Props> = ({
           />
         </div>
 
-        {!isTransactionsLoading && transactions && (
-          <Pagination page={page} setPage={setPage} totalPages={totalPages} />
-        )}
+        <div className={s.actions}>
+          <button
+            className={s.exportCsv}
+            type="button"
+            onClick={() => downloadCsv(filteredTransactions, type)}
+            disabled={filteredTransactions.length === 0 || isTransactionsLoading}
+          >
+            <IconDownload size={15} />
+            Download
+          </button>
+          {!isTransactionsLoading && transactions && (
+            <Pagination page={page} setPage={setPage} totalPages={totalPages} />
+          )}
+        </div>
 
         <div className={s.tableWrapper}>
-          {isTransactionsLoading ? (
-            <div>Loading</div>
-          ) : !transactions ? (
+          {!isTransactionsLoading && !transactions ? (
             <div className={s.status}>Transactions unavailable</div>
           ) : (
             <table className={s.table}>
               <TransactionTableHead sort={sort} handleSort={handleSort} />
               <tbody>
-                {paginatedItems.length === 0 ? (
+                {isTransactionsLoading ? (
+                  <TransactionTableSkeleton />
+                ) : paginatedItems.length === 0 ? (
                   <tr>
                     <td colSpan={5} className={s.status}>
-                      No transactions yet
+                      {transactions?.length === 0
+                        ? "No transactions yet"
+                        : "No matching transactions"}
                     </td>
                   </tr>
                 ) : (

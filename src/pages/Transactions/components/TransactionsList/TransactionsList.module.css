@@ -37,6 +37,42 @@
   color: var(--color-text-muted);
 }
 
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.exportCsv {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  border-radius: 12px;
+  color: var(--color-text-secondary);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.exportCsv:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.exportCsv:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.exportCsv:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
 .tableWrapper {
   width: 100%;
   overflow-x: auto;

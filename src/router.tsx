@@ -6,6 +6,8 @@ import SignIn from "./pages/Auth/SignIn";
 import SignUp from "./pages/Auth/SignUp";
 import ProtectedRoute from "./Layout/Routes/ProtectedRoute";
 import GuestRoute from "./Layout/Routes/GuestRoute";
+import Income from "./pages/Transactions/Income/Income";
+import Expense from "./pages/Transactions/Expense/Expense";
 
 export const router = createBrowserRouter([
   {
@@ -17,6 +19,14 @@ export const router = createBrowserRouter([
           {
             index: true,
             element: <Main />,
+          },
+          {
+            path: "/income",
+            element: <Income />,
+          },
+          {
+            path: "/expense",
+            element: <Expense />,
           },
         ],
       },

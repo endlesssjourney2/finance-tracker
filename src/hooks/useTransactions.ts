@@ -1,0 +1,99 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type {
+  Transactions,
+  TransactionsPayload,
+  TransactionType,
+  UpdateTransactionParams,
+} from "../types/Transactions";
+import { useAuth } from "../context/AuthContext";
+import {
+  addTransaction,
+  deleteTransaction,
+  getTransactions,
+  updateTransactionById,
+} from "../db/transactions";
+import { toast } from "sonner";
+
+const useTransactions = (type: TransactionType) => {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+
+  const { data: transactions, isLoading: isTransactionsLoading } = useQuery<Transactions>(
+    {
+      queryKey: ["transactions", type, user?.id],
+      queryFn: () => {
+        if (!user) throw new Error("User not authenticated");
+        return getTransactions(user?.id, type);
+      },
+      staleTime: 1000 * 5 * 60,
+      enabled: !!user,
+    },
+  );
+
+  const addNewTransaction = useMutation({
+    mutationFn: (payload: TransactionsPayload) => {
+      if (!user) throw new Error("User not authenticated");
+      return addTransaction(payload);
+    },
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["transactions", type, user?.id],
+      });
+      toast.success("Transaction added");
+    },
+
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
+  const updateTransaction = useMutation({
+    mutationFn: ({ transactionId, payload }: UpdateTransactionParams) => {
+      if (!user) throw new Error("User not authenticated");
+      return updateTransactionById(transactionId, payload);
+    },
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["transactions"],
+      });
+      toast.success("Transaction updated");
+    },
+
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
+  const removeTransaction = useMutation({
+    mutationFn: (transactionId: string) => {
+      if (!user) throw new Error("User not authenticated");
+      return deleteTransaction(transactionId);
+    },
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["transactions", type, user?.id],
+      });
+      toast.success("Transaction removed");
+    },
+
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
+  return {
+    transactions,
+    isTransactionsLoading,
+    addNewTransaction: addNewTransaction.mutateAsync,
+    removeTransaction: removeTransaction.mutateAsync,
+    updateTransaction: updateTransaction.mutateAsync,
+    addNewTransactionLoading: addNewTransaction.isPending,
+    removeTransactionLoading: removeTransaction.isPending,
+    updateTransactionLoading: updateTransaction.isPending,
+  };
+};
+
+export default useTransactions;

@@ -8,6 +8,7 @@ import "ldrs/react/Cardio.css";
 import { useQueryClient } from "@tanstack/react-query";
 import ConfirmDialog from "../components/ConfirmDialog/ConfirmDialog";
 import { useState } from "react";
+import { NavLink } from "react-router-dom";
 
 const Sidebar = () => {
   const { profile, isProfileLoading } = useProfile();
@@ -35,13 +36,17 @@ const Sidebar = () => {
 
   return (
     <div className={s.sidebar}>
-      <h2 className={s.title}>Sidebar</h2>
+      <h2 className={s.title}>Expense Tracker</h2>
       <nav className={s.navigation}>
-        <div>link 1</div>
-        <div>link 2</div>
-        <div>link 3</div>
-        <div>link 4</div>
-        <div>link 5</div>
+        <NavLink className={s.link} to={"/"}>
+          Home
+        </NavLink>
+        <NavLink className={s.link} to={"/income"}>
+          Income
+        </NavLink>
+        <NavLink className={s.link} to={"/expense"}>
+          Expense
+        </NavLink>
       </nav>
 
       <div className={s.bottom}>

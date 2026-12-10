@@ -1,0 +1,138 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(1px);
+  z-index: 100;
+}
+
+.content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 350px;
+  max-width: 440px;
+  padding: 24px;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  z-index: 200;
+}
+
+.title {
+  font-family: var(--font-heading);
+  color: var(--color-text-primary);
+  font-size: 20px;
+}
+
+.description {
+  margin: 6px 0 20px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 40px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.type {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.amount {
+  font-family: var(--font-heading);
+  font-size: 36px;
+}
+
+.income {
+  color: var(--color-accent);
+}
+
+.expense {
+  color: var(--color-danger);
+}
+
+.transactionTitle {
+  color: var(--color-text-primary);
+  font-size: 15px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.row:not(:last-child) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rowName {
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.rowInfo {
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.descriptionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.descriptionText {
+  padding: 5px 0;
+  color: var(--color-text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.closeBtn {
+  margin-left: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  font-weight: 500;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  transition: background-color 0.2s ease;
+}
+
+.closeBtn:hover {
+  background-color: var(--color-hover);
+}
+
+.closeBtn:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 1px;
+}

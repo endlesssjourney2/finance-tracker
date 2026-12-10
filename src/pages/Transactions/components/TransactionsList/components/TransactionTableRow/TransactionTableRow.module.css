@@ -1,0 +1,63 @@
+.td {
+  padding: 16px;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.tableRow:last-child .td {
+  border-bottom: none;
+}
+
+.titleCell {
+  width: 30%;
+}
+
+.categoryCell {
+  width: 25%;
+}
+
+.income {
+  color: var(--color-accent);
+}
+
+.expense {
+  color: var(--color-danger);
+}
+
+.amountCell {
+  width: 15%;
+  white-space: nowrap;
+}
+
+.dateCell {
+  width: 20%;
+  white-space: nowrap;
+}
+
+.actionsCell {
+  display: flex;
+  gap: 5px;
+  border-left: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.removeBtn {
+  display: flex;
+  padding: 8px 12px;
+  background-color: transparent;
+  color: var(--color-danger);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.removeBtn:hover {
+  border-color: var(--color-danger);
+}
+
+.removeBtn:focus-visible {
+  outline: 1px solid var(--color-danger);
+  outline-offset: 1px;
+}

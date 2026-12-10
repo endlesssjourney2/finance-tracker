@@ -1,0 +1,55 @@
+.td {
+  padding: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.skeleton {
+  height: 12px;
+  border-radius: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-secondary) 25%,
+    var(--color-hover) 50%,
+    var(--color-bg-secondary) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite ease-in-out;
+}
+
+.title {
+  width: 70%;
+}
+
+.category {
+  width: 55%;
+}
+
+.amount {
+  width: 50%;
+}
+
+.date {
+  width: 60%;
+}
+
+.actionsCell {
+  border-left: 1px solid var(--color-border);
+  display: flex;
+  gap: 5px;
+}
+
+.button {
+  width: 36px;
+  height: 30px;
+  border-radius: 12px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}

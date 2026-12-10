@@ -16,6 +16,12 @@ button {
   cursor: pointer;
 }
 
+html,
+body {
+  overscroll-behavior: none;
+  background-color: var(--color-bg);
+}
+
 :root {
   /* Background */
   --color-bg: #0d1117;

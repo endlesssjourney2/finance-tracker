@@ -23,6 +23,7 @@ const Income = () => {
         loading={addNewTransactionLoading}
       />
       <TransactionsList
+        type="income"
         transactions={transactions}
         isTransactionsLoading={isTransactionsLoading}
         removeTransaction={removeTransaction}

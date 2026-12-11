@@ -14,16 +14,16 @@ import {
 } from "../db/transactions";
 import { toast } from "sonner";
 
-const useTransactions = (type: TransactionType) => {
+const useTransactions = (type?: TransactionType) => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
   const { data: transactions, isLoading: isTransactionsLoading } = useQuery<Transactions>(
     {
-      queryKey: ["transactions", type, user?.id],
+      queryKey: ["transactions", user?.id, type ?? "all"],
       queryFn: () => {
         if (!user) throw new Error("User not authenticated");
-        return getTransactions(user?.id, type);
+        return getTransactions(user.id, type);
       },
       staleTime: 1000 * 5 * 60,
       enabled: !!user,
@@ -38,7 +38,7 @@ const useTransactions = (type: TransactionType) => {
 
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["transactions", type, user?.id],
+        queryKey: ["transactions", user.id],
       });
       toast.success("Transaction added");
     },
@@ -56,7 +56,7 @@ const useTransactions = (type: TransactionType) => {
 
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["transactions"],
+        queryKey: ["transactions", user.id],
       });
       toast.success("Transaction updated");
     },
@@ -74,7 +74,7 @@ const useTransactions = (type: TransactionType) => {
 
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["transactions", type, user?.id],
+        queryKey: ["transactions", user.id],
       });
       toast.success("Transaction removed");
     },

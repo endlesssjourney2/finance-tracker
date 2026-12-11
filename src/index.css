@@ -22,6 +22,10 @@ body {
   background-color: var(--color-bg);
 }
 
+ul {
+  list-style: none;
+}
+
 :root {
   /* Background */
   --color-bg: #0d1117;

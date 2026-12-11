@@ -8,14 +8,17 @@ import type {
 
 export const getTransactions = async (
   userId: string,
-  type: TransactionType,
+  type?: TransactionType,
 ): Promise<Transactions> => {
-  const { data, error } = await supabase
-    .from("transactions")
-    .select("*")
-    .eq("user_id", userId)
-    .eq("type", type)
-    .select();
+  let query = supabase.from("transactions").select("*").eq("user_id", userId);
+
+  if (type) {
+    query.eq("type", type);
+  }
+
+  const { data, error } = await query.order("date", {
+    ascending: false,
+  });
 
   if (error) throw error;
 

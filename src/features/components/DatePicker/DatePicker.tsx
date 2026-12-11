@@ -11,15 +11,21 @@ type Props = {
   date: Dayjs;
   onChange: (date: Dayjs) => void;
   disabled?: boolean;
+  shortDate?: boolean;
 };
 
-const DatePicker: FC<Props> = ({ date, onChange, disabled = false }) => {
+const DatePicker: FC<Props> = ({
+  date,
+  onChange,
+  disabled = false,
+  shortDate = false,
+}) => {
   const [open, setOpen] = useState(false);
 
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger type="button" className={s.trigger} disabled={disabled}>
-        {date.format("D MMMM YYYY")}
+        {!shortDate ? date.format("D MMMM YYYY") : date.format("D MMM YYYY")}
         <IconCalendar size={15} />
       </Popover.Trigger>
       <Popover.Portal>

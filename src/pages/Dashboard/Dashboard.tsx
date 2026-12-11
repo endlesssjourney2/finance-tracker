@@ -1,0 +1,94 @@
+import dayjs from "dayjs";
+import useTransactions from "../../hooks/useTransactions";
+import s from "./Dashboard.module.css";
+import TotalBalance from "./components/Cards/TotalBalance/TotalBalance";
+import TotalIncome from "./components/Cards/TotalIncome/TotalIncome";
+import TotalExpense from "./components/Cards/TotalExpense/TotalExpense";
+import TotalMonthly from "./components/TotalMonthly/TotalMonthly";
+import RecentTransactions from "./components/RecentTransactions/RecentTransactions";
+import AddTransactionModal from "../../features/components/AddTransactionModal/AddTransactionModal";
+import TotalCardsSkeleton from "./components/Skeletons/TotalCardsSkeleton";
+import TotalMonthlySkeleton from "./components/Skeletons/TotalMonthlySkeleton";
+import RecentTransactionsSkeleton from "./components/Skeletons/RecentTransactionsSkeleton";
+const Dashboard = () => {
+  const {
+    transactions,
+    isTransactionsLoading,
+    addNewTransaction,
+    addNewTransactionLoading,
+  } = useTransactions();
+
+  if (isTransactionsLoading)
+    return (
+      <div className={s.main}>
+        <h2 className={s.title}>Overview</h2>
+
+        <div className={s.cards}>
+          <TotalCardsSkeleton />
+        </div>
+
+        <TotalMonthlySkeleton />
+
+        <RecentTransactionsSkeleton />
+      </div>
+    );
+
+  if (!transactions) return <div className={s.status}>Dashboard unavailable</div>;
+
+  const transactionsTotal = transactions.reduce(
+    (acc, curr) => {
+      curr.type === "expense"
+        ? (acc.expenses += curr.amount)
+        : (acc.income += curr.amount);
+
+      return acc;
+    },
+    { expenses: 0, income: 0 },
+  );
+
+  const currentMonth = dayjs();
+
+  const monthTotal = transactions.reduce(
+    (acc, curr) => {
+      if (!dayjs(curr.date).isSame(currentMonth, "month")) return acc;
+
+      curr.type === "expense"
+        ? (acc.expenses += curr.amount)
+        : (acc.income += curr.amount);
+
+      return acc;
+    },
+    { expenses: 0, income: 0 },
+  );
+
+  const totalBalance = Number(
+    (transactionsTotal.income - transactionsTotal.expenses).toFixed(2),
+  );
+
+  const recentTransactions = transactions.slice(0, 5);
+
+  return (
+    <div className={s.main}>
+      <div className={s.header}>
+        <h2 className={s.title}>Overview</h2>
+        <AddTransactionModal
+          onAdd={addNewTransaction}
+          loading={addNewTransactionLoading}
+        />
+      </div>
+      <div className={s.cards}>
+        <TotalBalance totalBalance={totalBalance} />
+        <TotalIncome totalIncome={transactionsTotal.income} />
+        <TotalExpense totalExpense={transactionsTotal.expenses} />
+      </div>
+      <TotalMonthly
+        expense={monthTotal.expenses}
+        income={monthTotal.income}
+        month={currentMonth.format("MMMM YYYY")}
+      />
+      <RecentTransactions transactions={recentTransactions} />
+    </div>
+  );
+};
+
+export default Dashboard;

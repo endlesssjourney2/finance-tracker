@@ -39,7 +39,7 @@ const Sidebar = () => {
       <h2 className={s.title}>Expense Tracker</h2>
       <nav className={s.navigation}>
         <NavLink className={s.link} to={"/"}>
-          Home
+          Dashboard
         </NavLink>
         <NavLink className={s.link} to={"/income"}>
           Income

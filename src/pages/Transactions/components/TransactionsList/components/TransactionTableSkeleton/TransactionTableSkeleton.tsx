@@ -1,29 +1,30 @@
-import s from "./TransactionTableSkeleton.module.css";
+import Skeleton from "../../../../../../features/components/Skeleton/Skeleton";
+import s from "../TransactionTableRow/TransactionTableRow.module.css";
 
 const TransactionTableSkeleton = () => {
   return (
     <>
-      {Array.from({ length: 6 }, (_, index) => (
-        <tr key={index}>
+      {Array.from({ length: 6 }, (_, i) => (
+        <tr key={i}>
           <td className={s.td}>
-            <div className={`${s.skeleton} ${s.title}`} />
+            <Skeleton width={"70%"} height={12} borderRadius={6} />
           </td>
 
           <td className={s.td}>
-            <div className={`${s.skeleton} ${s.category}`} />
+            <Skeleton width={"55%"} height={12} borderRadius={6} />
           </td>
 
           <td className={s.td}>
-            <div className={`${s.skeleton} ${s.amount}`} />
+            <Skeleton width={"50%"} height={12} borderRadius={6} />
           </td>
 
           <td className={s.td}>
-            <div className={`${s.skeleton} ${s.date}`} />
+            <Skeleton width={"60%"} height={12} borderRadius={6} />
           </td>
 
           <td className={`${s.td} ${s.actionsCell}`}>
-            <div className={`${s.skeleton} ${s.button}`} />
-            <div className={`${s.skeleton} ${s.button}`} />
+            <Skeleton width={36} height={30} borderRadius={12} />
+            <Skeleton width={36} height={30} borderRadius={12} />
           </td>
         </tr>
       ))}

@@ -14,9 +14,10 @@ type Props = {
   type: TransactionType;
   onAdd: (payload: TransactionsPayload) => Promise<void>;
   loading?: boolean;
+  shortDate?: boolean;
 };
 
-const TransactionForm: FC<Props> = ({ type, onAdd, loading }) => {
+const TransactionForm: FC<Props> = ({ type, onAdd, loading, shortDate = false }) => {
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [description, setDescription] = useState("");
@@ -114,7 +115,12 @@ const TransactionForm: FC<Props> = ({ type, onAdd, loading }) => {
         </label>
         <label className={s.field}>
           Date
-          <DatePicker date={date} onChange={setDate} disabled={loading} />
+          <DatePicker
+            date={date}
+            onChange={setDate}
+            disabled={loading}
+            shortDate={shortDate}
+          />
         </label>
 
         <label className={`${s.field} ${s.description}`}>

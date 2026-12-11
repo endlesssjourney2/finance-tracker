@@ -1,6 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "./Layout/MainLayout/MainLayout";
-import Main from "./pages/Main/Main";
 import AuthLayout from "./Layout/AuthLayout/AuthLayout";
 import SignIn from "./pages/Auth/SignIn";
 import SignUp from "./pages/Auth/SignUp";
@@ -8,6 +7,7 @@ import ProtectedRoute from "./Layout/Routes/ProtectedRoute";
 import GuestRoute from "./Layout/Routes/GuestRoute";
 import Income from "./pages/Transactions/Income/Income";
 import Expense from "./pages/Transactions/Expense/Expense";
+import Dashboard from "./pages/Dashboard/Dashboard";
 
 export const router = createBrowserRouter([
   {
@@ -18,7 +18,7 @@ export const router = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <Main />,
+            element: <Dashboard />,
           },
           {
             path: "/income",

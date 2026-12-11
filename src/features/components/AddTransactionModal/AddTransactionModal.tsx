@@ -32,7 +32,7 @@ const AddTransactionModal: FC<Props> = ({ onAdd, loading }) => {
   return (
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Trigger asChild>
-        <button type="button" className={s.trigger}>
+        <button type="button" className={s.trigger} disabled={loading}>
           Add transaction
         </button>
       </Dialog.Trigger>
@@ -41,7 +41,7 @@ const AddTransactionModal: FC<Props> = ({ onAdd, loading }) => {
           <Dialog.Content className={s.content}>
             <div className={s.header}>
               <Dialog.Title className={s.title}>Add transaction</Dialog.Title>
-              <Dialog.Close className={s.closeIcon}>
+              <Dialog.Close className={s.closeIcon} disabled={loading}>
                 <IconX />
               </Dialog.Close>
             </div>

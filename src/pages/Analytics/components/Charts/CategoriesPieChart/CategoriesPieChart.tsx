@@ -41,7 +41,7 @@ const CategoriesPieChart: FC<Props> = ({ categoriesTotal }) => {
         data: categoriesTotal.map((v) => v.amount),
         backgroundColor: COLORS,
         borderColor: "#161f2a",
-        borderWidth: 2,
+        borderWidth: 1,
         hoverOffset: 2,
       },
     ],
@@ -50,10 +50,6 @@ const CategoriesPieChart: FC<Props> = ({ categoriesTotal }) => {
   const options: ChartOptions<"pie"> = {
     maintainAspectRatio: false,
     responsive: true,
-    interaction: {
-      mode: "point",
-      intersect: false,
-    },
     plugins: {
       legend: {
         position: "top",

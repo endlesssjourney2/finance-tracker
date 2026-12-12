@@ -8,6 +8,7 @@ import GuestRoute from "./Layout/Routes/GuestRoute";
 import Income from "./pages/Transactions/Income/Income";
 import Expense from "./pages/Transactions/Expense/Expense";
 import Dashboard from "./pages/Dashboard/Dashboard";
+import Analytics from "./pages/Analytics/Analytics";
 
 export const router = createBrowserRouter([
   {
@@ -27,6 +28,10 @@ export const router = createBrowserRouter([
           {
             path: "/expense",
             element: <Expense />,
+          },
+          {
+            path: "/analytics",
+            element: <Analytics />,
           },
         ],
       },

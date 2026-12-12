@@ -1,6 +1,6 @@
 import { useState } from "react";
 import useTransactions from "../../hooks/useTransactions";
-import s from "./Analytic.module.css";
+import s from "./Analytics.module.css";
 import dayjs from "dayjs";
 import type { Period } from "../../types/Analytics";
 import { getMonthlyTotals } from "../../helpers/getMonthlyTotals";

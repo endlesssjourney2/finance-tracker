@@ -1,0 +1,82 @@
+.comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.comparisonContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comparisonTitle {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.month {
+  min-width: 60px;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.barContainer {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  border-radius: 100px;
+  background-color: var(--color-hover);
+}
+
+.bar {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.amount {
+  min-width: 90px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+}
+
+.balanceBarContainer {
+  position: relative;
+}
+
+.balanceBarContainer::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--color-text-muted);
+}
+
+.balanceBar {
+  position: absolute;
+  top: 0;
+}
+
+.firstColor {
+  background-color: #64748b;
+}
+
+.secondColor {
+  background-color: #60a5fa;
+}

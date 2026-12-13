@@ -6,17 +6,17 @@ import {
   type ChartData,
   type ChartOptions,
 } from "chart.js";
-import type { FC } from "react";
+import { useState, type FC } from "react";
 import { Pie } from "react-chartjs-2";
 import s from "../Chart.module.css";
+import type { CategoriesTotal } from "../../../../../types/Analytics";
+import type { TransactionType } from "../../../../../types/Transactions";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 type Props = {
-  categoriesTotal: {
-    category: string;
-    amount: number;
-  }[];
+  categoriesTotalExpense: CategoriesTotal[];
+  categoriesTotalIncome: CategoriesTotal[];
 };
 
 const COLORS = [
@@ -32,12 +32,20 @@ const COLORS = [
   "#a3e635",
 ];
 
-const CategoriesPieChart: FC<Props> = ({ categoriesTotal }) => {
+const CategoriesPieChart: FC<Props> = ({
+  categoriesTotalExpense,
+  categoriesTotalIncome,
+}) => {
+  const [type, setType] = useState<TransactionType>("expense");
+
+  const categoriesTotal =
+    type === "expense" ? categoriesTotalExpense : categoriesTotalIncome;
+
   const data: ChartData<"pie"> = {
     labels: categoriesTotal.map((v) => v.category),
     datasets: [
       {
-        label: "Expenses",
+        label: type === "expense" ? "Expense" : "Income",
         data: categoriesTotal.map((v) => v.amount),
         backgroundColor: COLORS,
         borderColor: "#161f2a",
@@ -75,10 +83,34 @@ const CategoriesPieChart: FC<Props> = ({ categoriesTotal }) => {
 
   return (
     <div className={s.container}>
-      <h2 className={s.title}>Categories</h2>
+      <div className={s.header}>
+        <h2 className={s.title}>Categories</h2>
+        <div className={s.typeSelect}>
+          <button
+            type="button"
+            className={`${s.typeBtn} ${type === "income" ? s.income : ""}`}
+            onClick={() => setType("income")}
+          >
+            Income
+          </button>
+
+          <button
+            type="button"
+            className={`${s.typeBtn} ${type === "expense" ? s.expense : ""}`}
+            onClick={() => setType("expense")}
+          >
+            Expense
+          </button>
+        </div>
+      </div>
+
       <div className={s.chart}>
         {categoriesTotal.length === 0 ? (
-          <div className={s.empty}>No expenses for this period</div>
+          <div className={s.empty}>
+            {type === "expense"
+              ? "No expenses for this period"
+              : "No income for this period"}
+          </div>
         ) : (
           <Pie data={data} options={options} />
         )}

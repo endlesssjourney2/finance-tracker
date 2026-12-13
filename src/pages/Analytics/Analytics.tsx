@@ -2,11 +2,14 @@ import { useState } from "react";
 import useTransactions from "../../hooks/useTransactions";
 import s from "./Analytics.module.css";
 import dayjs from "dayjs";
-import type { Period } from "../../types/Analytics";
-import { getMonthlyTotals } from "../../helpers/getMonthlyTotals";
+import type { CategoriesTotal, Period } from "../../types/Analytics";
+import { getAllMonthlyTotals, getMonthlyTotals } from "../../helpers/getMonthlyTotals";
 import BalanceLineChart from "./components/Charts/BalanceLineChart/BalanceLineChart";
 import CategoriesPieChart from "./components/Charts/CategoriesPieChart/CategoriesPieChart";
 import TransactionsBarChart from "./components/Charts/TransactionsBarChart/TransactionsBarChart";
+import type { TransactionType } from "../../types/Transactions";
+import SavingsRateBarChart from "./components/Charts/SavingsRateBarChart/SavingsRateBarChart";
+import MonthCompare from "./components/MonthCompare/MonthCompare";
 
 const Analytics = () => {
   const { transactions } = useTransactions();
@@ -28,27 +31,27 @@ const Analytics = () => {
     (t) => t.date >= startDate && t.date <= endDate,
   );
 
-  const categoriesWithAmount = periodTransactions.reduce<Record<string, number>>(
-    (acc, curr) => {
-      if (curr.type !== "expense") return acc;
+  const categoriesWithAmount = (type: TransactionType): CategoriesTotal[] => {
+    const categories = periodTransactions.reduce<Record<string, number>>((acc, curr) => {
+      if (curr.type !== type) return acc;
 
-      if (acc[curr.category] !== undefined) {
-        acc[curr.category] += curr.amount;
-      } else {
-        acc[curr.category] = curr.amount;
-      }
+      if (acc[curr.category] === undefined) acc[curr.category] = 0;
+
+      acc[curr.category] += curr.amount;
+
       return acc;
-    },
-    Object.create(null),
-  );
+    }, Object.create(null));
 
-  const categoriesTotal = Object.entries(categoriesWithAmount).map(
-    ([category, amount]) => {
+    return Object.entries(categories).map(([category, amount]) => {
       return { category, amount };
-    },
-  );
+    });
+  };
+
+  const categoriesTotalExpense = categoriesWithAmount("expense");
+  const categoriesTotalIncome = categoriesWithAmount("income");
 
   const monthlyTotals = getMonthlyTotals(periodTransactions, period, currMonth);
+  const allMonthlyTotals = getAllMonthlyTotals(transactions);
 
   return (
     <div className={s.analytics}>
@@ -68,8 +71,13 @@ const Analytics = () => {
       <TransactionsBarChart monthlyTotals={monthlyTotals} />
       <div className={s.charts}>
         <BalanceLineChart monthlyTotals={monthlyTotals} />
-        <CategoriesPieChart categoriesTotal={categoriesTotal} />
+        <CategoriesPieChart
+          categoriesTotalExpense={categoriesTotalExpense}
+          categoriesTotalIncome={categoriesTotalIncome}
+        />
       </div>
+      <SavingsRateBarChart monthlyTotals={monthlyTotals} />
+      <MonthCompare allMonthlyTotals={allMonthlyTotals} />
     </div>
   );
 };

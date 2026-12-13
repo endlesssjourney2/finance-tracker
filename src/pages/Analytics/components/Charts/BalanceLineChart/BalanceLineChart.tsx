@@ -84,7 +84,11 @@ const BalanceLineChart: FC<Props> = ({ monthlyTotals }) => {
     <div className={s.container}>
       <h2 className={s.title}>Balance</h2>
       <div className={s.chart}>
-        <Line data={data} options={options} />
+        {monthlyTotals.length === 0 ? (
+          <div className={s.empty}>No transactions for this period</div>
+        ) : (
+          <Line data={data} options={options} />
+        )}
       </div>
     </div>
   );

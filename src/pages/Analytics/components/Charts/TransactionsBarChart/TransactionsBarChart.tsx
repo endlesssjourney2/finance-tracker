@@ -72,7 +72,7 @@ const TransactionsBarChart: FC<Props> = ({ monthlyTotals }) => {
       },
       y: {
         grid: {
-          color: "#0d1117",
+          color: (v) => (v.tick.value === 0 ? "#8695a8" : "#0d1117"),
         },
         ticks: {
           color: "#8695a8",
@@ -84,7 +84,11 @@ const TransactionsBarChart: FC<Props> = ({ monthlyTotals }) => {
   return (
     <div className={s.container}>
       <h2 className={s.title}>Income & expenses</h2>
-      <Bar data={data} options={options} />
+      {monthlyTotals.length === 0 ? (
+        <div className={s.empty}>No transactions for this period</div>
+      ) : (
+        <Bar data={data} options={options} />
+      )}
     </div>
   );
 };

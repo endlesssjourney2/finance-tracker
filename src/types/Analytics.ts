@@ -5,3 +5,10 @@ export type MonthlyTotal = {
   expense: number;
   date: string;
 };
+
+export type CategoriesTotal = {
+  category: string;
+  amount: number;
+};
+
+export type AllMonthTotals = Record<string, { income: number; expense: number }>;

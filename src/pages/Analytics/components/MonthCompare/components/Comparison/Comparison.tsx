@@ -1,7 +1,8 @@
 import type { FC } from "react";
 import type { MonthlyTotal } from "../../../../../../types/Analytics";
 import s from "./Comparison.module.css";
-import dayjs from "dayjs";
+import ComparisonHeader from "./components/ComparisonHeader";
+import ComparisonBarRow from "./components/ComparisonBarRow";
 
 type Props = {
   firstMonthTotal: MonthlyTotal;
@@ -11,25 +12,31 @@ type Props = {
 const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal }) => {
   const firstMonth = firstMonthTotal.date;
   const secondMonth = secondMonthTotal.date;
-
+  //income
   const firstIncome = firstMonthTotal.income;
   const secondIncome = secondMonthTotal.income;
+
+  const incomeDiff = secondIncome - firstIncome;
 
   const maxIncome = Math.max(firstIncome, secondIncome);
 
   const firstIncomeWidth = maxIncome ? (firstIncome / maxIncome) * 100 : 0;
   const secondIncomeWidth = maxIncome ? (secondIncome / maxIncome) * 100 : 0;
-
+  //expense
   const firstExpense = firstMonthTotal.expense;
   const secondExpense = secondMonthTotal.expense;
+
+  const expenseDiff = secondExpense - firstExpense;
 
   const maxExpense = Math.max(firstExpense, secondExpense);
 
   const firstExpenseWidth = maxExpense ? (firstExpense / maxExpense) * 100 : 0;
   const secondExpenseWidth = maxExpense ? (secondExpense / maxExpense) * 100 : 0;
-
+  //balance
   const firstBalance = firstIncome - firstExpense;
   const secondBalance = secondIncome - secondExpense;
+
+  const balanceDiff = secondBalance - firstBalance;
 
   const maxBalance = Math.max(Math.abs(firstBalance), Math.abs(secondBalance));
 
@@ -42,88 +49,59 @@ const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal }) => {
   return (
     <div className={s.comparison}>
       <div className={s.comparisonContainer}>
-        <h3 className={s.comparisonTitle}>Income</h3>
+        <ComparisonHeader title="Income" diff={incomeDiff} />
 
-        <div className={s.barRow}>
-          <span className={s.month}>{dayjs(firstMonth).format("MMM YY")}</span>
-          <div className={s.barContainer}>
-            <div
-              className={`${s.bar} ${s.firstColor}`}
-              style={{ width: `${firstIncomeWidth}%` }}
-            />
-          </div>
-          <span className={s.amount}>{firstIncome.toFixed(2)}</span>
-        </div>
+        <ComparisonBarRow
+          month={firstMonth}
+          amount={firstIncome}
+          width={firstIncomeWidth}
+          color={s.firstColor}
+        />
 
-        <div className={s.barRow}>
-          <span className={s.month}>{dayjs(secondMonth).format("MMM YY")}</span>
-          <div className={s.barContainer}>
-            <div
-              className={`${s.bar} ${s.secondColor}`}
-              style={{ width: `${secondIncomeWidth}%` }}
-            />
-          </div>
-          <span className={s.amount}>{secondIncome.toFixed(2)}</span>
-        </div>
+        <ComparisonBarRow
+          month={secondMonth}
+          amount={secondIncome}
+          width={secondIncomeWidth}
+          color={s.secondColor}
+        />
       </div>
 
       <div className={s.comparisonContainer}>
-        <h3 className={s.comparisonTitle}>Expense</h3>
+        <ComparisonHeader title="Expense" diff={expenseDiff} isExpense />
 
-        <div className={s.barRow}>
-          <span className={s.month}>{dayjs(firstMonth).format("MMM YY")}</span>
-          <div className={s.barContainer}>
-            <div
-              className={`${s.bar} ${s.firstColor}`}
-              style={{ width: `${firstExpenseWidth}%` }}
-            />
-          </div>
-          <span className={s.amount}>{firstExpense.toFixed(2)}</span>
-        </div>
+        <ComparisonBarRow
+          month={firstMonth}
+          amount={firstExpense}
+          width={firstExpenseWidth}
+          color={s.firstColor}
+        />
 
-        <div className={s.barRow}>
-          <span className={s.month}>{dayjs(secondMonth).format("MMM YY")}</span>
-          <div className={s.barContainer}>
-            <div
-              className={`${s.bar} ${s.secondColor}`}
-              style={{ width: `${secondExpenseWidth}%` }}
-            />
-          </div>
-          <span className={s.amount}>{secondExpense.toFixed(2)}</span>
-        </div>
+        <ComparisonBarRow
+          month={secondMonth}
+          amount={secondExpense}
+          width={secondExpenseWidth}
+          color={s.secondColor}
+        />
       </div>
+
       <div className={s.comparisonContainer}>
-        <h3 className={s.comparisonTitle}>Balance</h3>
+        <ComparisonHeader title="Balance" diff={balanceDiff} />
 
-        <div className={s.barRow}>
-          <span className={s.month}>{dayjs(firstMonth).format("MMM YY")}</span>
-          <div className={`${s.barContainer} ${s.balanceBarContainer}`}>
-            <div
-              className={`${s.bar} ${s.firstColor} ${s.balanceBar}`}
-              style={{
-                width: `${firstBalanceWidth}%`,
-                left: firstBalance >= 0 ? "50%" : undefined,
-                right: firstBalance < 0 ? "50%" : undefined,
-              }}
-            />
-          </div>
-          <span className={s.amount}>{firstBalance.toFixed(2)}</span>
-        </div>
+        <ComparisonBarRow
+          month={firstMonth}
+          amount={firstBalance}
+          width={firstBalanceWidth}
+          color={s.firstColor}
+          isBalance
+        />
 
-        <div className={s.barRow}>
-          <span className={s.month}>{dayjs(secondMonth).format("MMM YY")}</span>
-          <div className={`${s.barContainer} ${s.balanceBarContainer}`}>
-            <div
-              className={`${s.bar} ${s.secondColor} ${s.balanceBar}`}
-              style={{
-                width: `${secondBalanceWidth}%`,
-                left: secondBalance >= 0 ? "50%" : undefined,
-                right: secondBalance < 0 ? "50%" : undefined,
-              }}
-            />
-          </div>
-          <span className={s.amount}>{secondBalance.toFixed(2)}</span>
-        </div>
+        <ComparisonBarRow
+          month={secondMonth}
+          amount={secondBalance}
+          width={secondBalanceWidth}
+          color={s.secondColor}
+          isBalance
+        />
       </div>
     </div>
   );

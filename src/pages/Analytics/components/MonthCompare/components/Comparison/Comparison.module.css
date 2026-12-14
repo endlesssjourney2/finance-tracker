@@ -10,6 +10,21 @@
   gap: 12px;
 }
 
+.comparisonHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rateContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 2px;
+  font-size: 14px;
+}
+
 .comparisonTitle {
   font-family: var(--font-heading);
   font-size: 15px;
@@ -79,4 +94,16 @@
 
 .secondColor {
   background-color: #60a5fa;
+}
+
+.positive {
+  color: var(--color-accent);
+}
+
+.negative {
+  color: var(--color-danger);
+}
+
+.neutral {
+  color: var(--color-text-muted);
 }

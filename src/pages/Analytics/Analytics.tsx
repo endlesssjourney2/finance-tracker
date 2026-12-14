@@ -10,13 +10,16 @@ import TransactionsBarChart from "./components/Charts/TransactionsBarChart/Trans
 import type { TransactionType } from "../../types/Transactions";
 import SavingsRateBarChart from "./components/Charts/SavingsRateBarChart/SavingsRateBarChart";
 import MonthCompare from "./components/MonthCompare/MonthCompare";
+import AnalyticsSkeleton from "./components/Skeletons/AnalyticsSkeleton";
 
 const Analytics = () => {
-  const { transactions } = useTransactions();
+  const { transactions, isTransactionsLoading } = useTransactions();
 
   const [period, setPeriod] = useState<Period>(6);
 
-  if (!transactions) return;
+  if (isTransactionsLoading) return <AnalyticsSkeleton />;
+
+  if (!transactions) return <div className={s.status}>Analytics unavailable</div>;
 
   const currMonth = dayjs();
 

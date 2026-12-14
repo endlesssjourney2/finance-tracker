@@ -20,12 +20,16 @@ const MonthCompare: FC<Props> = ({ allMonthlyTotals }) => {
       <div className={s.header}>
         <h2 className={s.title}>Compare months</h2>
         <div className={s.infoContainer}>
-          <div className={s.info}>
-            {firstMonth} <div className={`${s.circle} ${s.firstColor}`} />
-          </div>
-          <div className={s.info}>
-            {secondMonth} <div className={`${s.circle} ${s.secondColor}`} />
-          </div>
+          {firstMonth && (
+            <div className={s.info}>
+              {firstMonth} <div className={`${s.circle} ${s.firstColor}`} />
+            </div>
+          )}
+          {secondMonth && (
+            <div className={s.info}>
+              {secondMonth} <div className={`${s.circle} ${s.secondColor}`} />
+            </div>
+          )}
         </div>
       </div>
 

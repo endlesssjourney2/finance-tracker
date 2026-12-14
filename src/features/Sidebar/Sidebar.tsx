@@ -41,6 +41,9 @@ const Sidebar = () => {
         <NavLink className={s.link} to={"/"}>
           Dashboard
         </NavLink>
+        <NavLink className={s.link} to={"/analytics"}>
+          Analytics
+        </NavLink>
         <NavLink className={s.link} to={"/income"}>
           Income
         </NavLink>

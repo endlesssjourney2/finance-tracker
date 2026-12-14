@@ -7,9 +7,8 @@ import TotalExpense from "./components/Cards/TotalExpense/TotalExpense";
 import TotalMonthly from "./components/TotalMonthly/TotalMonthly";
 import RecentTransactions from "./components/RecentTransactions/RecentTransactions";
 import AddTransactionModal from "../../features/components/AddTransactionModal/AddTransactionModal";
-import TotalCardsSkeleton from "./components/Skeletons/TotalCardsSkeleton";
-import TotalMonthlySkeleton from "./components/Skeletons/TotalMonthlySkeleton";
-import RecentTransactionsSkeleton from "./components/Skeletons/RecentTransactionsSkeleton";
+import DashboardSkeleton from "./components/Skeletons/DashboardSkeleton";
+
 const Dashboard = () => {
   const {
     transactions,
@@ -18,20 +17,7 @@ const Dashboard = () => {
     addNewTransactionLoading,
   } = useTransactions();
 
-  if (isTransactionsLoading)
-    return (
-      <div className={s.main}>
-        <h2 className={s.title}>Overview</h2>
-
-        <div className={s.cards}>
-          <TotalCardsSkeleton />
-        </div>
-
-        <TotalMonthlySkeleton />
-
-        <RecentTransactionsSkeleton />
-      </div>
-    );
+  if (isTransactionsLoading) return <DashboardSkeleton />;
 
   if (!transactions) return <div className={s.status}>Dashboard unavailable</div>;
 

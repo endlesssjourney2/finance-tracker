@@ -1,8 +1,7 @@
 import { AlertDialog } from "radix-ui";
 import s from "./ConfirmDialog.module.css";
 import type { FC, ReactElement } from "react";
-import { Ring } from "ldrs/react";
-import "ldrs/react/Ring.css";
+import Loader from "../Loader/Loader";
 
 type Props = {
   open: boolean;
@@ -56,15 +55,7 @@ const ConfirmDialog: FC<Props> = ({
               disabled={loading}
             >
               {confirmText}
-              {loading && (
-                <Ring
-                  size="10"
-                  stroke="2"
-                  bgOpacity="0"
-                  speed="2"
-                  color="var(--color-bg-secondary)"
-                />
-              )}
+              {loading && <Loader size={10} />}
             </button>
           </div>
         </AlertDialog.Content>

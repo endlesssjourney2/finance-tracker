@@ -3,8 +3,7 @@ import s from "./Auth.module.css";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { supabase } from "../../supabase";
-import { Ring } from "ldrs/react";
-import "ldrs/react/Ring.css";
+import Loader from "../../features/components/Loader/Loader";
 
 const SignIn = () => {
   const navigate = useNavigate();
@@ -61,7 +60,7 @@ const SignIn = () => {
         </div>
         <button className={s.authBtn} onClick={handleSignIn} disabled={loading}>
           Sign in
-          {loading && <Ring size="14" stroke="2" bgOpacity="0" speed="2" color="black" />}
+          {loading && <Loader />}
         </button>
         <span className={s.info}>
           Don't have an account?

@@ -35,8 +35,8 @@ const useSavingsGoals = () => {
       return addSavingGoal(payload);
     },
 
-    onSuccess: () => {
-      queryClient.invalidateQueries({
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: ["saving_goals", user?.id],
       });
       toast.success("Saving goal added");
@@ -53,8 +53,8 @@ const useSavingsGoals = () => {
       return updateSavingGoal(savingGoalId, payload);
     },
 
-    onSuccess: () => {
-      queryClient.invalidateQueries({
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: ["saving_goals", user?.id],
       });
       toast.success("Saving goal updated successfully");
@@ -71,8 +71,8 @@ const useSavingsGoals = () => {
       return changeGoalAmount(savingGoalId, delta);
     },
 
-    onSuccess: () => {
-      queryClient.invalidateQueries({
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: ["saving_goals", user?.id],
       });
       toast.success("Amount updated successfully");
@@ -89,8 +89,8 @@ const useSavingsGoals = () => {
       return deleteSavingGoal(savingGoalId);
     },
 
-    onSuccess: () => {
-      queryClient.invalidateQueries({
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: ["saving_goals", user?.id],
       });
       toast.success("Saving deleted");

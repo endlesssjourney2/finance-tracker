@@ -36,8 +36,8 @@ const useTransactions = (type?: TransactionType) => {
       return addTransaction(payload);
     },
 
-    onSuccess: () => {
-      queryClient.invalidateQueries({
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: ["transactions", user.id],
       });
       toast.success("Transaction added");
@@ -54,8 +54,8 @@ const useTransactions = (type?: TransactionType) => {
       return updateTransactionById(transactionId, payload);
     },
 
-    onSuccess: () => {
-      queryClient.invalidateQueries({
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: ["transactions", user.id],
       });
       toast.success("Transaction updated");
@@ -72,8 +72,8 @@ const useTransactions = (type?: TransactionType) => {
       return deleteTransaction(transactionId);
     },
 
-    onSuccess: () => {
-      queryClient.invalidateQueries({
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: ["transactions", user.id],
       });
       toast.success("Transaction removed");

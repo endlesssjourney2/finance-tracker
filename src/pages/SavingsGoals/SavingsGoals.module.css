@@ -29,3 +29,9 @@
   align-items: start;
   gap: 24px;
 }
+
+.status {
+  text-align: center;
+  padding-top: 30px;
+  color: var(--color-text-muted);
+}

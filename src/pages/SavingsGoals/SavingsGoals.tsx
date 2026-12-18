@@ -7,6 +7,7 @@ import TotalSaved from "./components/Cards/TotalSaved/TotalSaved";
 import s from "./SavingsGoals.module.css";
 import GoalsList from "./components/GoalsList/GoalsList";
 import GoalDetails from "./components/GoalDetails/GoalDetails";
+import SavingsGoalsSkeleton from "./components/Skeletons/SavingsGoalsSkeleton";
 
 const SavingsGoals = () => {
   const [selectedGoalId, setSelectedGoalId] = useState<string | null>(null);
@@ -24,11 +25,11 @@ const SavingsGoals = () => {
     isRemoveSavingGoalLoading,
   } = useSavingsGoals();
 
-  //temporal part, skeletons here
+  if (isGoalsLoading) {
+    return <SavingsGoalsSkeleton />;
+  }
 
-  if (!savingsGoals || isGoalsLoading) return;
-
-  //
+  if (!savingsGoals) return <div className={s.status}>Savings Goals unavailable</div>;
 
   const selectedGoal =
     savingsGoals.find((g) => g.id === selectedGoalId) ?? savingsGoals[0];

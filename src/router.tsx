@@ -9,6 +9,7 @@ import Income from "./pages/Transactions/Income/Income";
 import Expense from "./pages/Transactions/Expense/Expense";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Analytics from "./pages/Analytics/Analytics";
+import SavingsGoals from "./pages/SavingsGoals/SavingsGoals";
 
 export const router = createBrowserRouter([
   {
@@ -32,6 +33,10 @@ export const router = createBrowserRouter([
           {
             path: "/analytics",
             element: <Analytics />,
+          },
+          {
+            path: "/goals",
+            element: <SavingsGoals />,
           },
         ],
       },

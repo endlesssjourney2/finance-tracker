@@ -26,16 +26,16 @@ const TransactionTableRow: FC<Props> = ({
   updateTransactionLoading,
   onSelect,
 }) => {
-  const [removeId, setRemoveId] = useState<string | null>(null);
+  const [removeOpen, setRemoveOpen] = useState(false);
 
-  const handleRemove = async (transactionId: string) => {
+  const handleRemove = async () => {
     if (removeTransactionLoading) return;
 
     try {
-      await removeTransaction(transactionId);
-      setRemoveId(null);
-    } catch {
-      // handled in the mutation
+      await removeTransaction(transaction.id);
+      setRemoveOpen(false);
+    } catch (error) {
+      console.error(error);
     }
   };
 
@@ -51,8 +51,8 @@ const TransactionTableRow: FC<Props> = ({
       </td>
       <td className={`${s.td} ${s.actionsCell}`} onClick={(e) => e.stopPropagation()}>
         <ConfirmDialog
-          open={removeId === transaction.id}
-          onOpenChange={(open) => setRemoveId(open ? transaction.id : null)}
+          open={removeOpen}
+          onOpenChange={setRemoveOpen}
           trigger={
             <button type="button" className={s.removeBtn}>
               <IconTrash size={15} />
@@ -61,7 +61,7 @@ const TransactionTableRow: FC<Props> = ({
           title="Remove this transaction?"
           description="This action cannot be undone"
           confirmText="Remove"
-          onConfirm={() => handleRemove(transaction.id)}
+          onConfirm={handleRemove}
           loading={removeTransactionLoading}
         />
         <EditTransactionModal

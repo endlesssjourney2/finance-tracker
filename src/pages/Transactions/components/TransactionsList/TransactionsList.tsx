@@ -15,6 +15,7 @@ import usePagination from "../../../../hooks/usePagination";
 import { downloadCsv } from "../../../../helpers/exportActions";
 import { IconDownload } from "@tabler/icons-react";
 import TransactionTableSkeleton from "./components/TransactionTableSkeleton/TransactionTableSkeleton";
+import ErrorState from "../../../../features/components/ErrorState/ErrorState";
 
 type Props = {
   type: TransactionType;
@@ -24,6 +25,8 @@ type Props = {
   removeTransactionLoading: boolean;
   updateTransaction: (params: UpdateTransactionParams) => Promise<void>;
   updateTransactionLoading: boolean;
+  transactionsRefetch: () => void;
+  isTransactionsRefetching?: boolean;
 };
 
 const TransactionsList: FC<Props> = ({
@@ -34,6 +37,8 @@ const TransactionsList: FC<Props> = ({
   removeTransactionLoading,
   updateTransaction,
   updateTransactionLoading,
+  transactionsRefetch,
+  isTransactionsRefetching,
 }) => {
   const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(
     null,
@@ -111,12 +116,16 @@ const TransactionsList: FC<Props> = ({
 
         <div className={s.tableWrapper}>
           {!isTransactionsLoading && !transactions ? (
-            <div className={s.status}>Transactions unavailable</div>
+            <ErrorState
+              title="Transactions unavailable"
+              onRefetch={transactionsRefetch}
+              isRefetching={isTransactionsRefetching}
+            />
           ) : (
             <table className={s.table}>
               <TransactionTableHead sort={sort} handleSort={handleSort} />
               <tbody>
-                {isTransactionsLoading ? (
+                {isTransactionsLoading && !isTransactionsRefetching ? (
                   <TransactionTableSkeleton />
                 ) : paginatedItems.length === 0 ? (
                   <tr>

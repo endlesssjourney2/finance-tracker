@@ -2,6 +2,7 @@ import s from "./Income.module.css";
 import useTransactions from "../../../hooks/useTransactions";
 import TransactionForm from "../components/TransactionForm/TransactionForm";
 import TransactionsList from "../components/TransactionsList/TransactionsList";
+import { useState } from "react";
 
 const Income = () => {
   const {
@@ -13,7 +14,22 @@ const Income = () => {
     removeTransactionLoading,
     updateTransaction,
     updateTransactionLoading,
+    refetchTransactions,
   } = useTransactions("income");
+
+  const [isRetry, setIsRetry] = useState(false);
+
+  const handleRefetch = async () => {
+    if (isRetry) return;
+
+    setIsRetry(true);
+
+    try {
+      await refetchTransactions();
+    } finally {
+      setIsRetry(false);
+    }
+  };
 
   return (
     <div className={s.income}>
@@ -30,6 +46,8 @@ const Income = () => {
         removeTransactionLoading={removeTransactionLoading}
         updateTransaction={updateTransaction}
         updateTransactionLoading={updateTransactionLoading}
+        transactionsRefetch={handleRefetch}
+        isTransactionsRefetching={isRetry}
       />
     </div>
   );

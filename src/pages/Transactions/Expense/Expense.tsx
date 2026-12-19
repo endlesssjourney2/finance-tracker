@@ -1,3 +1,4 @@
+import { useState } from "react";
 import useTransactions from "../../../hooks/useTransactions";
 import TransactionForm from "../components/TransactionForm/TransactionForm";
 import TransactionsList from "../components/TransactionsList/TransactionsList";
@@ -13,7 +14,22 @@ const Expense = () => {
     removeTransactionLoading,
     updateTransaction,
     updateTransactionLoading,
+    refetchTransactions,
   } = useTransactions("expense");
+
+  const [isRetry, setIsRetry] = useState(false);
+
+  const handleRefetch = async () => {
+    if (isRetry) return;
+
+    setIsRetry(true);
+
+    try {
+      await refetchTransactions();
+    } finally {
+      setIsRetry(false);
+    }
+  };
 
   return (
     <div className={s.expense}>
@@ -30,6 +46,8 @@ const Expense = () => {
         removeTransactionLoading={removeTransactionLoading}
         updateTransaction={updateTransaction}
         updateTransactionLoading={updateTransactionLoading}
+        transactionsRefetch={handleRefetch}
+        isTransactionsRefetching={isRetry}
       />
     </div>
   );

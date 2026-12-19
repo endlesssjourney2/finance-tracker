@@ -8,6 +8,7 @@ import s from "./SavingsGoals.module.css";
 import GoalsList from "./components/GoalsList/GoalsList";
 import GoalDetails from "./components/GoalDetails/GoalDetails";
 import SavingsGoalsSkeleton from "./components/Skeletons/SavingsGoalsSkeleton";
+import ErrorState from "../../features/components/ErrorState/ErrorState";
 
 const SavingsGoals = () => {
   const [selectedGoalId, setSelectedGoalId] = useState<string | null>(null);
@@ -15,6 +16,7 @@ const SavingsGoals = () => {
   const {
     savingsGoals,
     isGoalsLoading,
+    refetchGoals,
     addNewSavingGoal,
     isAddNewSavingGoalLoading,
     changeSavingGoalAmount,
@@ -25,11 +27,32 @@ const SavingsGoals = () => {
     isRemoveSavingGoalLoading,
   } = useSavingsGoals();
 
-  if (isGoalsLoading) {
+  const [isRetry, setIsRetry] = useState(false);
+
+  const handleRefetch = async () => {
+    if (isRetry) return;
+
+    setIsRetry(true);
+
+    try {
+      await refetchGoals();
+    } finally {
+      setIsRetry(false);
+    }
+  };
+
+  if (isGoalsLoading && !isRetry) {
     return <SavingsGoalsSkeleton />;
   }
 
-  if (!savingsGoals) return <div className={s.status}>Savings Goals unavailable</div>;
+  if (!savingsGoals)
+    return (
+      <ErrorState
+        title="Savings Goals unavailable"
+        onRefetch={handleRefetch}
+        isRefetching={isRetry}
+      />
+    );
 
   const selectedGoal =
     savingsGoals.find((g) => g.id === selectedGoalId) ?? savingsGoals[0];

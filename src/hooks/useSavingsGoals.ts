@@ -19,7 +19,12 @@ const useSavingsGoals = () => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  const { data: savingsGoals, isLoading: isGoalsLoading } = useQuery<SavingsGoals>({
+  const {
+    data: savingsGoals,
+    isLoading: isGoalsLoading,
+    refetch: refetchGoals,
+    isRefetching: isGoalsRefetching,
+  } = useQuery<SavingsGoals>({
     queryKey: ["saving_goals", user?.id],
     queryFn: () => {
       if (!user) throw new Error("User not authenticated");
@@ -103,6 +108,8 @@ const useSavingsGoals = () => {
 
   return {
     savingsGoals,
+    refetchGoals,
+    isGoalsRefetching,
     isGoalsLoading,
     addNewSavingGoal: addNewSavingGoal.mutateAsync,
     updateSavingGoal: updateSavingGoalById.mutateAsync,

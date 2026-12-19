@@ -18,17 +18,20 @@ const useTransactions = (type?: TransactionType) => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  const { data: transactions, isLoading: isTransactionsLoading } = useQuery<Transactions>(
-    {
-      queryKey: ["transactions", user?.id, type ?? "all"],
-      queryFn: () => {
-        if (!user) throw new Error("User not authenticated");
-        return getTransactions(user.id, type);
-      },
-      staleTime: 1000 * 5 * 60,
-      enabled: !!user,
+  const {
+    data: transactions,
+    isLoading: isTransactionsLoading,
+    refetch: transactionsRefetch,
+    isRefetching: isTransactionsRefetching,
+  } = useQuery<Transactions>({
+    queryKey: ["transactions", user?.id, type ?? "all"],
+    queryFn: () => {
+      if (!user) throw new Error("User not authenticated");
+      return getTransactions(user.id, type);
     },
-  );
+    staleTime: 1000 * 5 * 60,
+    enabled: !!user,
+  });
 
   const addNewTransaction = useMutation({
     mutationFn: (payload: TransactionsPayload) => {
@@ -86,6 +89,8 @@ const useTransactions = (type?: TransactionType) => {
 
   return {
     transactions,
+    transactionsRefetch,
+    isTransactionsRefetching,
     isTransactionsLoading,
     addNewTransaction: addNewTransaction.mutateAsync,
     removeTransaction: removeTransaction.mutateAsync,

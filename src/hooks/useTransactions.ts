@@ -21,8 +21,7 @@ const useTransactions = (type?: TransactionType) => {
   const {
     data: transactions,
     isLoading: isTransactionsLoading,
-    refetch: transactionsRefetch,
-    isRefetching: isTransactionsRefetching,
+    refetch: refetchTransactions,
   } = useQuery<Transactions>({
     queryKey: ["transactions", user?.id, type ?? "all"],
     queryFn: () => {
@@ -89,8 +88,7 @@ const useTransactions = (type?: TransactionType) => {
 
   return {
     transactions,
-    transactionsRefetch,
-    isTransactionsRefetching,
+    refetchTransactions,
     isTransactionsLoading,
     addNewTransaction: addNewTransaction.mutateAsync,
     removeTransaction: removeTransaction.mutateAsync,

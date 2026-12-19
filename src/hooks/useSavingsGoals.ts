@@ -23,7 +23,6 @@ const useSavingsGoals = () => {
     data: savingsGoals,
     isLoading: isGoalsLoading,
     refetch: refetchGoals,
-    isRefetching: isGoalsRefetching,
   } = useQuery<SavingsGoals>({
     queryKey: ["saving_goals", user?.id],
     queryFn: () => {
@@ -109,7 +108,6 @@ const useSavingsGoals = () => {
   return {
     savingsGoals,
     refetchGoals,
-    isGoalsRefetching,
     isGoalsLoading,
     addNewSavingGoal: addNewSavingGoal.mutateAsync,
     updateSavingGoal: updateSavingGoalById.mutateAsync,

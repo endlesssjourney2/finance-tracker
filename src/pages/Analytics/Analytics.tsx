@@ -11,16 +11,37 @@ import type { TransactionType } from "../../types/Transactions";
 import SavingsRateBarChart from "./components/Charts/SavingsRateBarChart/SavingsRateBarChart";
 import MonthCompare from "./components/MonthCompare/MonthCompare";
 import AnalyticsSkeleton from "./components/Skeletons/AnalyticsSkeleton";
+import ErrorState from "../../features/components/ErrorState/ErrorState";
 
 const Analytics = () => {
-  const { transactions, isTransactionsLoading } = useTransactions();
+  const { transactions, isTransactionsLoading, refetchTransactions } = useTransactions();
+
+  const [isRetry, setIsRetry] = useState(false);
 
   const [period, setPeriod] = useState<Period>(6);
 
-  if (isTransactionsLoading) return <AnalyticsSkeleton />;
+  const handleRefetch = async () => {
+    if (isRetry) return;
 
-  if (!transactions) return <div className={s.status}>Analytics unavailable</div>;
+    setIsRetry(true);
 
+    try {
+      await refetchTransactions();
+    } finally {
+      setIsRetry(false);
+    }
+  };
+
+  if (isTransactionsLoading && !isRetry) return <AnalyticsSkeleton />;
+
+  if (!transactions)
+    return (
+      <ErrorState
+        title="Dashboard unavailable"
+        onRefetch={handleRefetch}
+        isRefetching={isRetry}
+      />
+    );
   const currMonth = dayjs();
 
   const startDate = currMonth

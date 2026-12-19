@@ -50,6 +50,9 @@ const Sidebar = () => {
         <NavLink className={s.link} to={"/expense"}>
           Expense
         </NavLink>
+        <NavLink className={s.link} to={"/goals"}>
+          Savings goals
+        </NavLink>
       </nav>
 
       <div className={s.bottom}>

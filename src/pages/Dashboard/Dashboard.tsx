@@ -8,18 +8,42 @@ import TotalMonthly from "./components/TotalMonthly/TotalMonthly";
 import RecentTransactions from "./components/RecentTransactions/RecentTransactions";
 import AddTransactionModal from "../../features/components/AddTransactionModal/AddTransactionModal";
 import DashboardSkeleton from "./components/Skeletons/DashboardSkeleton";
+import ErrorState from "../../features/components/ErrorState/ErrorState";
+import { useState } from "react";
 
 const Dashboard = () => {
   const {
     transactions,
+    refetchTransactions,
     isTransactionsLoading,
     addNewTransaction,
     addNewTransactionLoading,
   } = useTransactions();
 
-  if (isTransactionsLoading) return <DashboardSkeleton />;
+  const [isRetry, setIsRetry] = useState(false);
 
-  if (!transactions) return <div className={s.status}>Dashboard unavailable</div>;
+  const handleRefetch = async () => {
+    if (isRetry) return;
+
+    setIsRetry(true);
+
+    try {
+      await refetchTransactions();
+    } finally {
+      setIsRetry(false);
+    }
+  };
+
+  if (isTransactionsLoading && !isRetry) return <DashboardSkeleton />;
+
+  if (!transactions)
+    return (
+      <ErrorState
+        title="Dashboard unavailable"
+        onRefetch={handleRefetch}
+        isRefetching={isRetry}
+      />
+    );
 
   const transactionsTotal = transactions.reduce(
     (acc, curr) => {

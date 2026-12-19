@@ -9,9 +9,8 @@ import s from "./EditTransactionModal.module.css";
 import { toast } from "sonner";
 import DatePicker from "../../../../features/components/DatePicker/DatePicker";
 import dayjs, { Dayjs } from "dayjs";
-import { Ring } from "ldrs/react";
-import "ldrs/react/Ring.css";
 import { IconEdit } from "@tabler/icons-react";
+import Loader from "../../../../features/components/Loader/Loader";
 
 type Props = {
   transaction: Transaction;
@@ -195,15 +194,7 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
 
                   <button type="submit" className={s.submitBtn} disabled={loading}>
                     Edit
-                    {loading && (
-                      <Ring
-                        size="13"
-                        stroke="2"
-                        bgOpacity="0"
-                        speed="2"
-                        color="var(--color-bg-secondary)"
-                      />
-                    )}
+                    {loading && <Loader />}
                   </button>
                 </div>
               </div>

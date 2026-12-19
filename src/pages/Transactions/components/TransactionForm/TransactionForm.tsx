@@ -7,8 +7,7 @@ import s from "./TransactionForm.module.css";
 import dayjs, { Dayjs } from "dayjs";
 import DatePicker from "../../../../features/components/DatePicker/DatePicker";
 import { toast } from "sonner";
-import { Ring } from "ldrs/react";
-import "ldrs/react/Ring.css";
+import Loader from "../../../../features/components/Loader/Loader";
 
 type Props = {
   type: TransactionType;
@@ -147,15 +146,7 @@ const TransactionForm: FC<Props> = ({ type, onAdd, loading, shortDate = false })
         </button>
         <button className={`${s.btn} ${s.submit}`} type="submit" disabled={loading}>
           Add {type}
-          {loading && (
-            <Ring
-              size="15"
-              stroke="2"
-              bgOpacity="0"
-              speed="2"
-              color="var(--color-bg-secondary)"
-            />
-          )}
+          {loading && <Loader />}
         </button>
       </div>
     </form>

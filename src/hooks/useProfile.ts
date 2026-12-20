@@ -1,10 +1,14 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../context/AuthContext";
-import { getProfile } from "../db/profile";
+import { changeDisplayName, getProfile, updateAvatarPath } from "../db/profile";
 import type { Profile } from "../types/Profile";
+import { toast } from "sonner";
+import { deleteAvatar, uploadAvatar } from "../db/avatar";
 
 const useProfile = () => {
   const { user } = useAuth();
+
+  const queryClient = useQueryClient();
 
   const { data: profile, isLoading: isProfileLoading } = useQuery<Profile>({
     queryKey: ["profile", user?.id],
@@ -16,7 +20,84 @@ const useProfile = () => {
     enabled: !!user,
   });
 
-  return { profile, isProfileLoading };
+  const updateDisplayName = useMutation({
+    mutationFn: (display_name: string) => {
+      if (!user) throw new Error("User not authenticated");
+      return changeDisplayName(user.id, display_name);
+    },
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["profile", user?.id],
+      });
+      toast.success("Display name updated successfully");
+    },
+
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
+  const changeAvatar = useMutation({
+    mutationFn: async (file: File) => {
+      if (!user) throw new Error("User not authenticated");
+
+      const oldPath = profile.avatar_path;
+
+      const newPath = await uploadAvatar(user.id, file);
+
+      await updateAvatarPath(user.id, newPath);
+
+      if (oldPath) {
+        await deleteAvatar(oldPath);
+      }
+    },
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["profile", user?.id],
+      });
+      toast.success("Avatar updated successfully");
+    },
+
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
+  const removeAvatar = useMutation({
+    mutationFn: async () => {
+      if (!user) throw new Error("User not authenticated");
+
+      const path = profile.avatar_path;
+      if (!path) throw new Error("Avatar not found");
+
+      await updateAvatarPath(user.id, null);
+      await deleteAvatar(path);
+    },
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["profile", user?.id],
+      });
+      toast.success("Avatar removed successfully");
+    },
+
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
+  return {
+    profile,
+    isProfileLoading,
+    updateDisplayName: updateDisplayName.mutateAsync,
+    isUpdateDisplayNameLoading: updateDisplayName.isPending,
+    changeAvatar: changeAvatar.mutateAsync,
+    isChangeAvatarLoading: changeAvatar.isPending,
+    removeAvatar: removeAvatar.mutateAsync,
+    isRemoveAvatarLoading: removeAvatar.isPending,
+  };
 };
 
 export default useProfile;

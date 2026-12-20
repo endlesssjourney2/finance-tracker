@@ -57,6 +57,21 @@
   padding-top: 16px;
 }
 
+.profile {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.displayName {
+  min-width: 0;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+}
+
 .loading,
 .profileError {
   min-height: 44px;

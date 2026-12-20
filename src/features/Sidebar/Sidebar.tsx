@@ -2,13 +2,13 @@ import { toast } from "sonner";
 import { supabase } from "../../supabase";
 import s from "./Sidebar.module.css";
 import useProfile from "../../hooks/useProfile";
-import Profile from "./components/Profile/Profile";
 import { Cardio } from "ldrs/react";
 import "ldrs/react/Cardio.css";
 import { useQueryClient } from "@tanstack/react-query";
 import ConfirmDialog from "../components/ConfirmDialog/ConfirmDialog";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import Avatar from "../components/Avatar/Avatar";
 
 const Sidebar = () => {
   const { profile, isProfileLoading } = useProfile();
@@ -61,7 +61,10 @@ const Sidebar = () => {
             <Cardio size="50" stroke="2" speed="1.2" color="var(--color-text-primary)" />
           </div>
         ) : profile ? (
-          <Profile profile={profile} />
+          <NavLink to={"/profile"} className={s.profile}>
+            <Avatar avatarPath={profile.avatar_path} displayName={profile.display_name} />
+            <div className={s.displayName}>{profile.display_name}</div>
+          </NavLink>
         ) : (
           <div className={s.profileError}>Failed to load profile</div>
         )}

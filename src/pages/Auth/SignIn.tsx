@@ -4,12 +4,16 @@ import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { supabase } from "../../supabase";
 import Loader from "../../features/components/Loader/Loader";
+import CheckEmail from "./components/CheckEmail/CheckEmail";
+import { IconMail } from "@tabler/icons-react";
+import PasswordInput from "../../features/components/PasswordInput/PasswordInput";
 
 const SignIn = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [isEmailNotConfirmed, setIsEmailNotConfirmed] = useState(false);
 
   const handleSignIn = async () => {
     if (loading) return;
@@ -24,6 +28,12 @@ const SignIn = () => {
         password,
       });
 
+      if (error?.code === "email_not_confirmed") {
+        setIsEmailNotConfirmed(true);
+        setPassword("");
+        return;
+      }
+
       if (error) throw error;
 
       if (data.user) {
@@ -36,38 +46,71 @@ const SignIn = () => {
       setLoading(false);
     }
   };
+
+  if (isEmailNotConfirmed) {
+    return (
+      <CheckEmail
+        email={email.trim()}
+        onBack={() => setIsEmailNotConfirmed(false)}
+        initialTimer={0}
+      />
+    );
+  }
+
   return (
     <div className={s.auth}>
       <div className={s.content}>
         <div className={s.header}>
-          <h1>Sign In</h1>
+          <h2 className={s.title}>Welcome back</h2>
+          <p className={s.description}>Sign in to manage your personal finances.</p>
         </div>
-        <div className={s.form}>
-          <input
-            className={s.input}
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <input
-            className={s.input}
-            type="password"
-            placeholder="Password"
+
+        <form
+          className={s.form}
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSignIn();
+          }}
+          noValidate
+        >
+          <label className={s.field}>
+            Email address
+            <span className={s.inputContainer}>
+              <IconMail size={18} className={s.inputIcon} />
+              <input
+                className={s.input}
+                type="email"
+                placeholder="Enter your email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={loading}
+              />
+            </span>
+          </label>
+          <PasswordInput
+            label="Password"
+            placeholder="Enter your password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={setPassword}
+            autoComplete="current-password"
+            disabled={loading}
           />
-        </div>
-        <button className={s.authBtn} onClick={handleSignIn} disabled={loading}>
-          Sign in
-          {loading && <Loader />}
-        </button>
-        <span className={s.info}>
+
+          <Link className={s.forgotPassword} to="/forgot-password">
+            Forgot password?
+          </Link>
+          <button type="submit" className={s.authBtn} disabled={loading}>
+            Sign in
+            {loading && <Loader />}
+          </button>
+        </form>
+        <div className={s.info}>
           Don't have an account?
-          <Link className={s.link} to={"/signup"}>
+          <Link className={s.link} to="/signup">
             Sign up
           </Link>
-        </span>
+        </div>
       </div>
     </div>
   );

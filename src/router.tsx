@@ -11,6 +11,8 @@ import Dashboard from "./pages/Dashboard/Dashboard";
 import Analytics from "./pages/Analytics/Analytics";
 import SavingsGoals from "./pages/SavingsGoals/SavingsGoals";
 import Profile from "./pages/Profile/Profile";
+import ForgotPassword from "./pages/Auth/ForgotPassword/ForgotPassword";
+import ResetPassword from "./pages/Auth/ResetPassword/ResetPassword";
 
 export const router = createBrowserRouter([
   {
@@ -49,10 +51,10 @@ export const router = createBrowserRouter([
   },
 
   {
-    element: <GuestRoute />,
+    element: <AuthLayout />,
     children: [
       {
-        element: <AuthLayout />,
+        element: <GuestRoute />,
         children: [
           {
             path: "/signin",
@@ -62,7 +64,15 @@ export const router = createBrowserRouter([
             path: "/signup",
             element: <SignUp />,
           },
+          {
+            path: "/forgot-password",
+            element: <ForgotPassword />,
+          },
         ],
+      },
+      {
+        path: "/reset-password",
+        element: <ResetPassword />,
       },
     ],
   },

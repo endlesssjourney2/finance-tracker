@@ -5,6 +5,7 @@ import { supabase } from "../supabase";
 type AuthContextType = {
   user: User | null;
   loading: boolean;
+  isPasswordRecovery: boolean;
 };
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -14,9 +15,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   //true as initial, cause still don't know if the user is logged in or not. supabase must first restore the session.
   const [loading, setLoading] = useState(true);
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
 
   useEffect(() => {
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") {
+        setIsPasswordRecovery(true);
+      }
+
+      if (event === "SIGNED_OUT" || event === "USER_UPDATED") {
+        setIsPasswordRecovery(false);
+      }
+
       setUser(session?.user ?? null);
       setLoading(false);
     });
@@ -25,7 +35,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading }}>{children}</AuthContext.Provider>
+    <AuthContext.Provider value={{ user, loading, isPasswordRecovery }}>
+      {children}
+    </AuthContext.Provider>
   );
 };
 

@@ -11,7 +11,6 @@ const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
-
   //true as initial, cause still don't know if the user is logged in or not. supabase must first restore the session.
   const [loading, setLoading] = useState(true);
 

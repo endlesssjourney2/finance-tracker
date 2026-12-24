@@ -1,5 +1,6 @@
 import { useAuth } from "../../context/AuthContext";
 import useProfile from "../../hooks/useProfile";
+import AccountSecurity from "./components/AccountSecurity/AccountSecurity";
 import ProfileHeader from "./components/ProfileHeader/ProfileHeader";
 import s from "./Profile.module.css";
 
@@ -35,6 +36,7 @@ const Profile = () => {
         removeAvatar={removeAvatar}
         removeAvatarLoading={isRemoveAvatarLoading}
       />
+      <AccountSecurity />
     </div>
   );
 };

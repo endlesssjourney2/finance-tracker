@@ -1,3 +1,5 @@
+import type { Currency } from "./Currency";
+
 export type TransactionType = "expense" | "income";
 
 export type Transaction = {
@@ -9,6 +11,7 @@ export type Transaction = {
   description: string | null;
   category: string;
   date: string;
+  currency: Currency;
   created_at: string;
   updated_at: string;
 };
@@ -17,8 +20,10 @@ export type Transactions = Transaction[];
 
 export type TransactionsPayload = Omit<
   Transaction,
-  "id" | "user_id" | "created_at" | "updated_at"
->;
+  "id" | "user_id" | "created_at" | "updated_at" | "currency"
+> & {
+  currency?: Currency;
+};
 
 export type UpdateTransactionPayload = Partial<TransactionsPayload>;
 

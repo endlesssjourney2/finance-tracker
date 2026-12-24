@@ -1,9 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../context/AuthContext";
-import { changeDisplayName, getProfile, updateAvatarPath } from "../db/profile";
+import {
+  changeDefaultCurrency,
+  changeDisplayName,
+  getProfile,
+  updateAvatarPath,
+} from "../db/profile";
 import type { Profile } from "../types/Profile";
 import { toast } from "sonner";
 import { deleteAvatar, uploadAvatar } from "../db/avatar";
+import type { Currency } from "../types/Currency";
 
 const useProfile = () => {
   const { user } = useAuth();
@@ -31,6 +37,24 @@ const useProfile = () => {
         queryKey: ["profile", user?.id],
       });
       toast.success("Display name updated successfully");
+    },
+
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
+  const updateDefaultCurrency = useMutation({
+    mutationFn: (default_currency: Currency) => {
+      if (!user) throw new Error("User not authenticated");
+      return changeDefaultCurrency(user.id, default_currency);
+    },
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["profile", user?.id],
+      });
+      toast.success("Currency changed successfully");
     },
 
     onError: (error) => {
@@ -93,6 +117,8 @@ const useProfile = () => {
     isProfileLoading,
     updateDisplayName: updateDisplayName.mutateAsync,
     isUpdateDisplayNameLoading: updateDisplayName.isPending,
+    updateDefaultCurrency: updateDefaultCurrency.mutateAsync,
+    isUpdateDefaultCurrencyLoading: updateDefaultCurrency.isPending,
     changeAvatar: changeAvatar.mutateAsync,
     isChangeAvatarLoading: changeAvatar.isPending,
     removeAvatar: removeAvatar.mutateAsync,

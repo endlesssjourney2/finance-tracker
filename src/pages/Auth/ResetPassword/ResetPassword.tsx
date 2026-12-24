@@ -1,8 +1,7 @@
-import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../../../context/AuthContext";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, type SubmitEvent } from "react";
 import { toast } from "sonner";
-import { supabase } from "../../../supabase";
+import { createRecoveryClient } from "../../../supabase";
 import s from "./ResetPassword.module.css";
 import Loader from "../../../features/components/Loader/Loader";
 import {
@@ -15,7 +14,11 @@ import PasswordInput from "../../../features/components/PasswordInput/PasswordIn
 
 const ResetPassword = () => {
   const navigate = useNavigate();
-  const { user, loading: isAuthLoading, isPasswordRecovery } = useAuth();
+
+  const { hash } = useLocation();
+  const tokenHash = new URLSearchParams(hash.slice(1)).get("token_hash");
+  const [recoveryClient] = useState(createRecoveryClient);
+  const [verifiedToken, setVerifiedToken] = useState<string | null>(null);
 
   const [loading, setLoading] = useState(false);
 
@@ -48,20 +51,42 @@ const ResetPassword = () => {
   const handleResetPassword = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (loading || !validate()) return;
+    if (loading || !tokenHash || !validate()) return;
 
     setLoading(true);
 
     try {
-      const { error } = await supabase.auth.updateUser({
+      if (verifiedToken !== tokenHash) {
+        const { error } = await recoveryClient.auth.verifyOtp({
+          token_hash: tokenHash,
+          type: "recovery",
+        });
+
+        if (error?.code === "otp_expired") {
+          navigate("/reset-password", { replace: true });
+          return;
+        }
+
+        if (error) throw error;
+
+        setVerifiedToken(tokenHash);
+      }
+
+      const { error } = await recoveryClient.auth.updateUser({
         password,
       });
 
       if (error) throw error;
 
+      const { error: signOutError } = await recoveryClient.auth.signOut({
+        scope: "local",
+      });
+
+      if (signOutError) console.error(signOutError);
+
       toast.success("Password updated successfully");
 
-      navigate("/", { replace: true });
+      navigate("/signin", { replace: true });
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to update password");
     } finally {
@@ -69,15 +94,7 @@ const ResetPassword = () => {
     }
   };
 
-  if (isAuthLoading) {
-    return (
-      <div className={s.container}>
-        <Loader color="var(--color-accent)" />
-      </div>
-    );
-  }
-
-  if (!user || !isPasswordRecovery) {
+  if (!tokenHash) {
     return (
       <div className={s.container}>
         <div className={s.content}>

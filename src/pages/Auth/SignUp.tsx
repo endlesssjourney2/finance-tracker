@@ -38,7 +38,19 @@ const SignUp = () => {
           emailRedirectTo: window.location.origin,
         },
       });
+
+      if (error?.code === "user_already_exists" || error?.code === "email_exists") {
+        toast.error("An account with this email already exists");
+        return;
+      }
+
       if (error) throw error;
+
+      // duplicate email detection before production.
+      if (data.user?.identities?.length === 0) {
+        toast.error("This email may already be registered. Try signing in.");
+        return;
+      }
 
       if (data.session) {
         toast.success("Signed up successfully!");

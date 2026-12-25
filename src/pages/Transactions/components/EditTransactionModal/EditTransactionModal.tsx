@@ -11,6 +11,8 @@ import DatePicker from "../../../../features/components/DatePicker/DatePicker";
 import dayjs, { Dayjs } from "dayjs";
 import { IconEdit } from "@tabler/icons-react";
 import Loader from "../../../../features/components/Loader/Loader";
+import type { Currency } from "../../../../types/Currency";
+import CurrencySelect from "../../../../features/components/CurrencySelect/CurrencySelect";
 
 type Props = {
   transaction: Transaction;
@@ -21,20 +23,24 @@ type Props = {
 const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) => {
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState(transaction.title);
-  const [amount, setAmount] = useState(transaction.amount);
+  const [amount, setAmount] = useState(String(transaction.amount));
   const [category, setCategory] = useState(transaction.category);
   const [description, setDescription] = useState(transaction.description ?? "");
   const [date, setDate] = useState<Dayjs>(dayjs(transaction.date));
   const [type, setType] = useState<TransactionType>(transaction.type);
+  const [currency, setCurrency] = useState<Currency>(transaction.currency);
 
   const reset = () => {
     setTitle(transaction.title);
-    setAmount(transaction.amount);
+    setAmount(String(transaction.amount));
     setDescription(transaction.description ?? "");
     setCategory(transaction.category);
     setDate(dayjs(transaction.date));
     setType(transaction.type);
+    setCurrency(transaction.currency);
   };
+
+  const numericAmount = Number(amount);
 
   const validateForm = () => {
     if (!title.trim()) {
@@ -42,7 +48,7 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
       return false;
     }
 
-    if (!Number.isFinite(amount) || amount <= 0) {
+    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
       toast.error("Enter a valid amount");
       return false;
     }
@@ -57,11 +63,12 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
 
   const nothingChanged =
     title.trim() === transaction.title &&
-    amount === transaction.amount &&
+    numericAmount === transaction.amount &&
     category.trim() === transaction.category &&
     date.isSame(dayjs(transaction.date), "day") &&
     (description.trim() || null) === transaction.description &&
-    type === transaction.type;
+    type === transaction.type &&
+    currency === transaction.currency;
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -78,12 +85,13 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
       await onConfirm({
         transactionId: transaction.id,
         payload: {
-          type: type,
+          type,
           title: title.trim(),
-          amount: amount,
+          amount: numericAmount,
           category: category.trim(),
           description: description.trim() || null,
           date: date.format("YYYY-MM-DD"),
+          currency,
         },
       });
 
@@ -138,9 +146,9 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
                       placeholder="Transaction amount"
                       type="number"
                       value={amount}
-                      min={1}
-                      step={0.5}
-                      onChange={(e) => setAmount(Number(e.target.value))}
+                      min={0.01}
+                      step={0.01}
+                      onChange={(e) => setAmount(e.target.value)}
                     />
                   </label>
                   <label className={s.field}>
@@ -182,6 +190,16 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
                     onChange={(e) => setDescription(e.target.value)}
                     disabled={loading}
                     rows={1}
+                  />
+                </label>
+
+                <label className={s.field}>
+                  Currency
+                  <CurrencySelect
+                    className={s.currSelect}
+                    value={currency}
+                    onChange={setCurrency}
+                    disabled={loading}
                   />
                 </label>
 

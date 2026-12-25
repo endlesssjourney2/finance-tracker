@@ -81,6 +81,10 @@
   resize: vertical;
 }
 
+.currSelect {
+  background-color: var(--color-input);
+}
+
 .actions {
   display: flex;
   justify-content: flex-end;

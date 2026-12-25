@@ -10,8 +10,11 @@ import AddTransactionModal from "../../features/components/AddTransactionModal/A
 import DashboardSkeleton from "./components/Skeletons/DashboardSkeleton";
 import ErrorState from "../../features/components/ErrorState/ErrorState";
 import { useState } from "react";
+import useProfile from "../../hooks/useProfile";
 
 const Dashboard = () => {
+  const { profile } = useProfile();
+
   const {
     transactions,
     refetchTransactions,
@@ -81,10 +84,13 @@ const Dashboard = () => {
     <div className={s.main}>
       <div className={s.header}>
         <h2 className={s.title}>Overview</h2>
-        <AddTransactionModal
-          onAdd={addNewTransaction}
-          loading={addNewTransactionLoading}
-        />
+        {profile && (
+          <AddTransactionModal
+            onAdd={addNewTransaction}
+            loading={addNewTransactionLoading}
+            defaultCurrency={profile.default_currency}
+          />
+        )}
       </div>
       <div className={s.cards}>
         <TotalBalance totalBalance={totalBalance} />

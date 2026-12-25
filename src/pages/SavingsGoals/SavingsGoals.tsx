@@ -9,9 +9,12 @@ import GoalsList from "./components/GoalsList/GoalsList";
 import GoalDetails from "./components/GoalDetails/GoalDetails";
 import SavingsGoalsSkeleton from "./components/Skeletons/SavingsGoalsSkeleton";
 import ErrorState from "../../features/components/ErrorState/ErrorState";
+import useProfile from "../../hooks/useProfile";
 
 const SavingsGoals = () => {
   const [selectedGoalId, setSelectedGoalId] = useState<string | null>(null);
+
+  const { profile } = useProfile();
 
   const {
     savingsGoals,
@@ -71,7 +74,13 @@ const SavingsGoals = () => {
     <div className={s.goals}>
       <div className={s.header}>
         <h2 className={s.title}>Savings Goals</h2>
-        <AddGoalModal onAdd={addNewSavingGoal} loading={isAddNewSavingGoalLoading} />
+        {profile && (
+          <AddGoalModal
+            onAdd={addNewSavingGoal}
+            loading={isAddNewSavingGoalLoading}
+            defaultCurrency={profile.default_currency}
+          />
+        )}
       </div>
       <div className={s.cards}>
         <TotalSaved totalSaved={totalSaved} />

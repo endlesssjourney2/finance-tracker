@@ -2,6 +2,7 @@ import type { FC } from "react";
 import type { SavingsGoals } from "../../../../types/SavingsGoals";
 import s from "./GoalsList.module.css";
 import { IconCircleCheck } from "@tabler/icons-react";
+import { formatCurrency } from "../../../../helpers/formatCurrency";
 
 type Props = {
   savingGoals: SavingsGoals;
@@ -37,7 +38,8 @@ const GoalsList: FC<Props> = ({ savingGoals, selectedGoalId, setSelectedGoalId }
 
               <div className={s.info}>
                 <span className={s.amount}>
-                  {g.current_amount.toFixed(2)} / {g.target_amount.toFixed(2)}
+                  {formatCurrency(g.current_amount, g.currency)} /{" "}
+                  {formatCurrency(g.target_amount, g.currency)}
                 </span>
                 <span className={s.percent}>{progress.toFixed(1)}%</span>
               </div>

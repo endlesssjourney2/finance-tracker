@@ -4,13 +4,15 @@ import { Dialog } from "radix-ui";
 import s from "./AddTransactionModal.module.css";
 import { IconArrowDownLeft, IconArrowUpRight, IconX } from "@tabler/icons-react";
 import TransactionForm from "../../../pages/Transactions/components/TransactionForm/TransactionForm";
+import type { Currency } from "../../../types/Currency";
 
 type Props = {
   onAdd: (payload: TransactionsPayload) => Promise<void>;
   loading?: boolean;
+  defaultCurrency: Currency;
 };
 
-const AddTransactionModal: FC<Props> = ({ onAdd, loading }) => {
+const AddTransactionModal: FC<Props> = ({ onAdd, loading, defaultCurrency }) => {
   const [open, setOpen] = useState(false);
   const [type, setType] = useState<TransactionType>("expense");
 
@@ -68,6 +70,7 @@ const AddTransactionModal: FC<Props> = ({ onAdd, loading }) => {
               </button>
             </div>
             <TransactionForm
+              defaultCurrency={defaultCurrency}
               shortDate
               type={type}
               onAdd={handleOnAdd}

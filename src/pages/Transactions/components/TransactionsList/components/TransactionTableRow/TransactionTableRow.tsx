@@ -8,6 +8,7 @@ import s from "./TransactionTableRow.module.css";
 import dayjs from "dayjs";
 import EditTransactionModal from "../../../EditTransactionModal/EditTransactionModal";
 import { IconTrash } from "@tabler/icons-react";
+import { formatCurrency } from "../../../../../../helpers/formatCurrency";
 
 type Props = {
   transaction: Transaction;
@@ -44,7 +45,7 @@ const TransactionTableRow: FC<Props> = ({
       <td className={`${s.td} ${s.titleCell}`}>{transaction.title}</td>
       <td className={`${s.td} ${s.categoryCell} `}>{transaction.category}</td>
       <td className={`${s.td} ${s.amountCell} ${s[transaction.type]}`}>
-        {transaction.amount.toFixed(2)}
+        {formatCurrency(transaction.amount, transaction.currency)}
       </td>
       <td className={`${s.td} ${s.dateCell}`}>
         {dayjs(transaction.date).format("D MMMM YYYY")}

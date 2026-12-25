@@ -4,6 +4,7 @@ import s from "./RecentTransactions.module.css";
 import dayjs from "dayjs";
 import { IconArrowDownLeft, IconArrowUpRight } from "@tabler/icons-react";
 import TransactionDetailsModal from "../../../Transactions/components/TransactionDetailsModal/TransactionDetailsModal";
+import { formatCurrency } from "../../../../helpers/formatCurrency";
 
 type Props = {
   transactions: Transactions;
@@ -48,7 +49,7 @@ const RecentTransactions: FC<Props> = ({ transactions }) => {
                   <span className={s.details}>
                     <span className={`${s.amount} ${s[t.type]}`}>
                       {t.type === "income" ? "+" : "-"}
-                      {t.amount.toFixed(2)}
+                      {formatCurrency(t.amount, t.currency)}
                     </span>
 
                     <span className={s.date}>{dayjs(t.date).format("D MMMM YYYY")}</span>

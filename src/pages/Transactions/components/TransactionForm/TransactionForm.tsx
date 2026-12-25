@@ -42,13 +42,15 @@ const TransactionForm: FC<Props> = ({
     setDate(dayjs());
   };
 
+  const numericAmount = Number(amount);
+
   const validateForm = () => {
     if (!title.trim()) {
       toast.error("Enter a title");
       return false;
     }
 
-    if (!Number.isFinite(Number(amount)) || Number(amount) <= 0) {
+    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
       toast.error("Enter a valid amount");
       return false;
     }
@@ -70,7 +72,7 @@ const TransactionForm: FC<Props> = ({
       await onAdd({
         type,
         title: title.trim(),
-        amount: Number(amount),
+        amount: numericAmount,
         description: description.trim() || null,
         category: category.trim(),
         currency,
@@ -105,8 +107,8 @@ const TransactionForm: FC<Props> = ({
             className={s.input}
             type="number"
             placeholder="Transaction amount"
-            min={1}
-            step={0.5}
+            min={0.01}
+            step={0.01}
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             disabled={loading}

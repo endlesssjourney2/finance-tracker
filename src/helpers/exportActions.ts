@@ -8,6 +8,7 @@ const transactionsToCsv = (transactions: Transactions) => {
       "type",
       "title",
       "amount",
+      "currency",
       "description",
       "category",
       "date",

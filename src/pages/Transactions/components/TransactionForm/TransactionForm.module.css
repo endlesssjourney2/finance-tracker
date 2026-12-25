@@ -29,8 +29,13 @@
   font-size: 14px;
 }
 
-.description {
+.description,
+.currency {
   grid-column: 1 / -1;
+}
+
+.select {
+  background-color: var(--color-input);
 }
 
 .input,

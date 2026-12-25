@@ -8,19 +8,29 @@ import dayjs, { Dayjs } from "dayjs";
 import DatePicker from "../../../../features/components/DatePicker/DatePicker";
 import { toast } from "sonner";
 import Loader from "../../../../features/components/Loader/Loader";
+import type { Currency } from "../../../../types/Currency";
+import CurrencySelect from "../../../../features/components/CurrencySelect/CurrencySelect";
 
 type Props = {
   type: TransactionType;
   onAdd: (payload: TransactionsPayload) => Promise<void>;
   loading?: boolean;
   shortDate?: boolean;
+  defaultCurrency: Currency;
 };
 
-const TransactionForm: FC<Props> = ({ type, onAdd, loading, shortDate = false }) => {
+const TransactionForm: FC<Props> = ({
+  type,
+  onAdd,
+  loading,
+  shortDate = false,
+  defaultCurrency,
+}) => {
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
+  const [currency, setCurrency] = useState<Currency>(defaultCurrency);
   const [date, setDate] = useState<Dayjs>(dayjs());
 
   const reset = () => {
@@ -28,6 +38,7 @@ const TransactionForm: FC<Props> = ({ type, onAdd, loading, shortDate = false })
     setAmount("");
     setDescription("");
     setCategory("");
+    setCurrency(defaultCurrency);
     setDate(dayjs());
   };
 
@@ -62,12 +73,13 @@ const TransactionForm: FC<Props> = ({ type, onAdd, loading, shortDate = false })
         amount: Number(amount),
         description: description.trim() || null,
         category: category.trim(),
+        currency,
         date: date.format("YYYY-MM-DD"),
       });
 
       reset();
-    } catch {
-      // handled in the mutation
+    } catch (error) {
+      console.error(error);
     }
   };
 
@@ -119,6 +131,16 @@ const TransactionForm: FC<Props> = ({ type, onAdd, loading, shortDate = false })
             onChange={setDate}
             disabled={loading}
             shortDate={shortDate}
+          />
+        </label>
+
+        <label className={`${s.field} ${s.currency}`}>
+          Currency
+          <CurrencySelect
+            value={currency}
+            onChange={setCurrency}
+            className={s.select}
+            disabled={loading}
           />
         </label>
 

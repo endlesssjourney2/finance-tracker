@@ -3,7 +3,7 @@ import s from "../Card.module.css";
 import { IconTrendingDown } from "@tabler/icons-react";
 
 type Props = {
-  totalExpense: number;
+  totalExpense: string;
 };
 
 const TotalExpense: FC<Props> = ({ totalExpense }) => {
@@ -15,7 +15,7 @@ const TotalExpense: FC<Props> = ({ totalExpense }) => {
           <IconTrendingDown size={22} />
         </div>
       </span>
-      <span className={`${s.amount} ${s.expense}`}>{totalExpense.toFixed(2)}</span>
+      <span className={`${s.amount} ${s.expense}`}>{totalExpense}</span>
       <span className={s.bottom}>All time</span>
     </div>
   );

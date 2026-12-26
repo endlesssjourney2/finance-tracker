@@ -3,17 +3,27 @@ import type { MonthlyTotal } from "../../../../types/Analytics";
 import s from "./MonthCompare.module.css";
 import dayjs from "dayjs";
 import Comparison from "./components/Comparison/Comparison";
+import { IconArrowsDiff } from "@tabler/icons-react";
+import type { Currency } from "../../../../types/Currency";
 
 type Props = {
   allMonthlyTotals: MonthlyTotal[];
+  currency: Currency;
 };
 
-const MonthCompare: FC<Props> = ({ allMonthlyTotals }) => {
+const MonthCompare: FC<Props> = ({ allMonthlyTotals, currency }) => {
   const [firstMonth, setFirstMonth] = useState("");
   const [secondMonth, setSecondMonth] = useState("");
 
   const firstMonthTotal = allMonthlyTotals.find((v) => v.date === firstMonth);
   const secondMonthTotal = allMonthlyTotals.find((v) => v.date === secondMonth);
+
+  const handleSwap = () => {
+    if (!firstMonth || !secondMonth) return;
+
+    setFirstMonth(secondMonth);
+    setSecondMonth(firstMonth);
+  };
 
   return (
     <div className={s.container}>
@@ -53,6 +63,14 @@ const MonthCompare: FC<Props> = ({ allMonthlyTotals }) => {
           </select>
         </label>
 
+        <button
+          className={s.swap}
+          onClick={handleSwap}
+          disabled={!firstMonth || !secondMonth}
+        >
+          <IconArrowsDiff size={21} />
+        </button>
+
         <label className={s.field}>
           Second month
           <select
@@ -78,6 +96,7 @@ const MonthCompare: FC<Props> = ({ allMonthlyTotals }) => {
         <Comparison
           firstMonthTotal={firstMonthTotal}
           secondMonthTotal={secondMonthTotal}
+          currency={currency}
         />
       ) : (
         <div className={s.empty}>Select two months to compare</div>

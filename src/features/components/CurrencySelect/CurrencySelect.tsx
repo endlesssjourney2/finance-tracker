@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import type { Currency } from "../../../types/Currency";
+import type { Currency, CurrencyFilter } from "../../../types/Currency";
 import s from "./CurrencySelect.module.css";
 
 const CURRENCIES: { code: Currency; label: string }[] = [
@@ -8,13 +8,25 @@ const CURRENCIES: { code: Currency; label: string }[] = [
   { code: "USD", label: "US Dollar" },
 ];
 
-type Props = {
-  value: Currency;
-  onChange: (currency: Currency) => void;
+type BaseProps = {
   disabled?: boolean;
   className?: string;
   id?: string;
 };
+
+type DefaultProps = BaseProps & {
+  allowAll?: false;
+  value: Currency;
+  onChange: (currency: Currency) => void;
+};
+
+type FilterProps = BaseProps & {
+  allowAll: true;
+  value: CurrencyFilter;
+  onChange: (currency: CurrencyFilter) => void;
+};
+
+type Props = DefaultProps | FilterProps;
 
 const CurrencySelect: FC<Props> = ({
   value,
@@ -22,15 +34,28 @@ const CurrencySelect: FC<Props> = ({
   disabled = false,
   className = "",
   id,
+  allowAll,
 }) => {
   return (
     <select
       id={id}
       value={value}
-      onChange={(e) => onChange(e.target.value as Currency)}
+      onChange={(e) => {
+        const value = e.target.value;
+
+        if (allowAll && value === "all") {
+          onChange("all");
+          return;
+        }
+        const selected = CURRENCIES.find((v) => v.code === value);
+
+        if (selected) onChange(selected.code);
+      }}
       disabled={disabled}
       className={`${s.select} ${className}`}
     >
+      {allowAll && <option value="all">All currencies</option>}
+
       {CURRENCIES.map(({ code, label }) => (
         <option key={code} value={code}>{`${code} - ${label}`}</option>
       ))}

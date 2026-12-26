@@ -10,6 +10,7 @@ import GoalDetails from "./components/GoalDetails/GoalDetails";
 import SavingsGoalsSkeleton from "./components/Skeletons/SavingsGoalsSkeleton";
 import ErrorState from "../../features/components/ErrorState/ErrorState";
 import useProfile from "../../hooks/useProfile";
+import type { TotalSavedType } from "../../types/Currency";
 
 const SavingsGoals = () => {
   const [selectedGoalId, setSelectedGoalId] = useState<string | null>(null);
@@ -60,7 +61,14 @@ const SavingsGoals = () => {
   const selectedGoal =
     savingsGoals.find((g) => g.id === selectedGoalId) ?? savingsGoals[0];
 
-  const totalSaved = savingsGoals.reduce((acc, curr) => acc + curr.current_amount, 0);
+  const totalSaved = savingsGoals.reduce<TotalSavedType>((acc, curr) => {
+    if (acc[curr.currency] === undefined) {
+      acc[curr.currency] = 0;
+    }
+    acc[curr.currency] += curr.current_amount;
+
+    return acc;
+  }, Object.create(null));
 
   const completedGoals = savingsGoals.filter(
     (v) => v.target_amount <= v.current_amount,
@@ -88,22 +96,26 @@ const SavingsGoals = () => {
         <CompletedGoals completedGoals={completedGoals} />
       </div>
       <div className={s.content}>
-        <GoalsList
-          savingGoals={savingsGoals}
-          selectedGoalId={selectedGoal?.id ?? null}
-          setSelectedGoalId={setSelectedGoalId}
-        />
-        {selectedGoal && (
-          <GoalDetails
-            key={selectedGoal.id}
-            goal={selectedGoal}
-            changeAmount={changeSavingGoalAmount}
-            changeAmountLoading={isChangeSavingGoalAmountLoading}
-            updateGoal={updateSavingGoal}
-            updateGoalLoading={isUpdateSavingGoalLoading}
-            removeGoal={removeSavingGoal}
-            removeGoalLoading={isRemoveSavingGoalLoading}
-          />
+        {savingsGoals.length > 0 && (
+          <>
+            <GoalsList
+              savingGoals={savingsGoals}
+              selectedGoalId={selectedGoal?.id ?? null}
+              setSelectedGoalId={setSelectedGoalId}
+            />
+            {selectedGoal && (
+              <GoalDetails
+                key={selectedGoal.id}
+                goal={selectedGoal}
+                changeAmount={changeSavingGoalAmount}
+                changeAmountLoading={isChangeSavingGoalAmountLoading}
+                updateGoal={updateSavingGoal}
+                updateGoalLoading={isUpdateSavingGoalLoading}
+                removeGoal={removeSavingGoal}
+                removeGoalLoading={isRemoveSavingGoalLoading}
+              />
+            )}
+          </>
         )}
       </div>
     </div>

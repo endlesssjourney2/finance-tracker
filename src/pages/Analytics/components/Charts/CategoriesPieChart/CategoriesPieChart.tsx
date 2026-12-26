@@ -11,12 +11,15 @@ import { Pie } from "react-chartjs-2";
 import s from "../Chart.module.css";
 import type { CategoriesTotal } from "../../../../../types/Analytics";
 import type { TransactionType } from "../../../../../types/Transactions";
+import { formatCurrency } from "../../../../../helpers/formatCurrency";
+import type { Currency } from "../../../../../types/Currency";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 type Props = {
   categoriesTotalExpense: CategoriesTotal[];
   categoriesTotalIncome: CategoriesTotal[];
+  currency: Currency;
 };
 
 const COLORS = [
@@ -35,11 +38,14 @@ const COLORS = [
 const CategoriesPieChart: FC<Props> = ({
   categoriesTotalExpense,
   categoriesTotalIncome,
+  currency,
 }) => {
   const [type, setType] = useState<TransactionType>("expense");
 
   const categoriesTotal =
     type === "expense" ? categoriesTotalExpense : categoriesTotalIncome;
+
+  const total = categoriesTotal.reduce((acc, curr) => acc + curr.amount, 0);
 
   const data: ChartData<"pie"> = {
     labels: categoriesTotal.map((v) => v.category),
@@ -77,6 +83,13 @@ const CategoriesPieChart: FC<Props> = ({
         borderWidth: 1,
         cornerRadius: 12,
         padding: 12,
+        callbacks: {
+          label: (context) => {
+            const amount = context.parsed;
+            const percentage = total > 0 ? (amount / total) * 100 : 0;
+            return `${context.dataset.label}: ${formatCurrency(amount, currency)} (${percentage.toFixed(1)}%)`;
+          },
+        },
       },
     },
   };

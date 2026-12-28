@@ -8,6 +8,7 @@ import type {
 import { useAuth } from "../context/AuthContext";
 import {
   addTransaction,
+  deleteAllTransactions,
   deleteTransaction,
   getTransactions,
   updateTransactionById,
@@ -86,6 +87,24 @@ const useTransactions = (type?: TransactionType) => {
     },
   });
 
+  const removeAllTransactions = useMutation({
+    mutationFn: () => {
+      if (!user) throw new Error("User not authenticated");
+      return deleteAllTransactions(user.id);
+    },
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["transactions", user.id],
+      });
+      toast.success("All transactions removed");
+    },
+
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
   return {
     transactions,
     refetchTransactions,
@@ -93,9 +112,11 @@ const useTransactions = (type?: TransactionType) => {
     addNewTransaction: addNewTransaction.mutateAsync,
     removeTransaction: removeTransaction.mutateAsync,
     updateTransaction: updateTransaction.mutateAsync,
+    removeAllTransactions: removeAllTransactions.mutateAsync,
     addNewTransactionLoading: addNewTransaction.isPending,
     removeTransactionLoading: removeTransaction.isPending,
     updateTransactionLoading: updateTransaction.isPending,
+    removeAllTransactionsLoading: removeAllTransactions.isPending,
   };
 };
 

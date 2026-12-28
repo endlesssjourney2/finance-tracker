@@ -16,7 +16,11 @@ const useProfile = () => {
 
   const queryClient = useQueryClient();
 
-  const { data: profile, isLoading: isProfileLoading } = useQuery<Profile>({
+  const {
+    data: profile,
+    isLoading: isProfileLoading,
+    refetch: refetchProfile,
+  } = useQuery<Profile>({
     queryKey: ["profile", user?.id],
     queryFn: () => {
       if (!user) throw new Error("User not authenticated");
@@ -115,6 +119,7 @@ const useProfile = () => {
   return {
     profile,
     isProfileLoading,
+    refetchProfile,
     updateDisplayName: updateDisplayName.mutateAsync,
     isUpdateDisplayNameLoading: updateDisplayName.isPending,
     updateDefaultCurrency: updateDefaultCurrency.mutateAsync,

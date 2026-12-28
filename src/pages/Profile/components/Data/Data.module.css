@@ -1,0 +1,100 @@
+.container {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.actions {
+  min-width: 0;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 12px;
+  color: var(--color-text-primary);
+  font-size: 15px;
+}
+
+.action:not(:last-child) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.left svg {
+  flex-shrink: 0;
+}
+
+.exportBtn,
+.deleteBtn {
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.exportBtn {
+  background-color: transparent;
+  border-color: var(--color-accent);
+  color: var(--color-text-primary);
+}
+
+.exportBtn:hover:not(:disabled) {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.deleteBtn {
+  background-color: transparent;
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.deleteBtn:hover:not(:disabled) {
+  background-color: var(--color-danger);
+  color: var(--color-bg);
+}
+
+.exportBtn:focus-visible,
+.deleteBtn:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.deleteBtn:focus-visible {
+  outline-color: var(--color-danger);
+}
+
+.exportBtn:disabled,
+.deleteBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

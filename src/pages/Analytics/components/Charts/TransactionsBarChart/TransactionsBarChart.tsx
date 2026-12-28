@@ -12,14 +12,17 @@ import type { FC } from "react";
 import { Bar } from "react-chartjs-2";
 import type { MonthlyTotal } from "../../../../../types/Analytics";
 import s from "../Chart.module.css";
+import type { Currency } from "../../../../../types/Currency";
+import { formatCurrency } from "../../../../../helpers/formatCurrency";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
 type Props = {
   monthlyTotals: MonthlyTotal[];
+  currency: Currency;
 };
 
-const TransactionsBarChart: FC<Props> = ({ monthlyTotals }) => {
+const TransactionsBarChart: FC<Props> = ({ monthlyTotals, currency }) => {
   const data: ChartData<"bar"> = {
     labels: monthlyTotals.map((v) => v.date),
     datasets: [
@@ -59,6 +62,13 @@ const TransactionsBarChart: FC<Props> = ({ monthlyTotals }) => {
         borderWidth: 1,
         cornerRadius: 12,
         padding: 12,
+        callbacks: {
+          label: (context) => {
+            const amount = context.parsed.y;
+            if (amount === null) return "";
+            return `${context.dataset.label}: ${formatCurrency(amount, currency)}`;
+          },
+        },
       },
     },
     scales: {
@@ -76,6 +86,7 @@ const TransactionsBarChart: FC<Props> = ({ monthlyTotals }) => {
         },
         ticks: {
           color: "#8695a8",
+          callback: (value) => formatCurrency(Number(value), currency),
         },
       },
     },

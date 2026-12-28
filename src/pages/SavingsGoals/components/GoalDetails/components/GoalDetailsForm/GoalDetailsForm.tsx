@@ -22,15 +22,15 @@ const GoalDetailsForm: FC<Props> = ({
   const [action, setAction] = useState<"add" | "withdraw">("add");
   const [amount, setAmount] = useState("");
 
-  const validate = () => {
-    const value = Number(amount);
+  const numericAmount = Number(amount);
 
-    if (!Number.isFinite(value) || value <= 0) {
+  const validate = () => {
+    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
       toast.error("Enter a valid amount");
       return false;
     }
 
-    if (action === "withdraw" && value > goal.current_amount) {
+    if (action === "withdraw" && numericAmount > goal.current_amount) {
       toast.error("Insufficient funds");
       return false;
     }
@@ -41,12 +41,12 @@ const GoalDetailsForm: FC<Props> = ({
   const handleChangeAmount = async () => {
     if (changeAmountLoading || !validate()) return;
 
-    const delta = action === "add" ? Number(amount) : -Number(amount);
+    const delta = action === "add" ? numericAmount : -numericAmount;
 
     try {
       await changeAmount({ savingGoalId: goal.id, delta });
 
-      if (action === "withdraw" && Number(amount) === goal.current_amount)
+      if (action === "withdraw" && numericAmount === goal.current_amount)
         setAction("add");
 
       setAmount("");

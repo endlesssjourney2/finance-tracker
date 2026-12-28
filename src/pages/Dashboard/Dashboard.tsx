@@ -10,8 +10,14 @@ import AddTransactionModal from "../../features/components/AddTransactionModal/A
 import DashboardSkeleton from "./components/Skeletons/DashboardSkeleton";
 import ErrorState from "../../features/components/ErrorState/ErrorState";
 import { useState } from "react";
+import useProfile from "../../hooks/useProfile";
+import CurrencySelect from "../../features/components/CurrencySelect/CurrencySelect";
+import type { Currency } from "../../types/Currency";
+import { formatCurrency } from "../../helpers/formatCurrency";
 
 const Dashboard = () => {
+  const { profile } = useProfile();
+
   const {
     transactions,
     refetchTransactions,
@@ -19,6 +25,8 @@ const Dashboard = () => {
     addNewTransaction,
     addNewTransactionLoading,
   } = useTransactions();
+
+  const [currency, setCurrency] = useState<Currency>(profile?.default_currency ?? "PLN");
 
   const [isRetry, setIsRetry] = useState(false);
 
@@ -45,7 +53,9 @@ const Dashboard = () => {
       />
     );
 
-  const transactionsTotal = transactions.reduce(
+  const filteredTransactions = transactions.filter((t) => t.currency === currency);
+
+  const transactionsTotal = filteredTransactions.reduce(
     (acc, curr) => {
       curr.type === "expense"
         ? (acc.expenses += curr.amount)
@@ -58,7 +68,7 @@ const Dashboard = () => {
 
   const currentMonth = dayjs();
 
-  const monthTotal = transactions.reduce(
+  const monthTotal = filteredTransactions.reduce(
     (acc, curr) => {
       if (!dayjs(curr.date).isSame(currentMonth, "month")) return acc;
 
@@ -71,30 +81,47 @@ const Dashboard = () => {
     { expenses: 0, income: 0 },
   );
 
-  const totalBalance = Number(
-    (transactionsTotal.income - transactionsTotal.expenses).toFixed(2),
+  const totalBalance = formatCurrency(
+    transactionsTotal.income - transactionsTotal.expenses,
+    currency,
   );
 
-  const recentTransactions = transactions.slice(0, 5);
+  const totalIncome = formatCurrency(transactionsTotal.income, currency);
+
+  const totalExpense = formatCurrency(transactionsTotal.expenses, currency);
+
+  const recentTransactions = filteredTransactions.slice(0, 5);
 
   return (
     <div className={s.main}>
       <div className={s.header}>
         <h2 className={s.title}>Overview</h2>
-        <AddTransactionModal
-          onAdd={addNewTransaction}
-          loading={addNewTransactionLoading}
-        />
+        <div className={s.right}>
+          <CurrencySelect
+            value={currency}
+            onChange={setCurrency}
+            disabled={isTransactionsLoading}
+            className={s.select}
+          />
+          {profile && (
+            <AddTransactionModal
+              onAdd={addNewTransaction}
+              loading={addNewTransactionLoading}
+              defaultCurrency={currency}
+            />
+          )}
+        </div>
       </div>
       <div className={s.cards}>
         <TotalBalance totalBalance={totalBalance} />
-        <TotalIncome totalIncome={transactionsTotal.income} />
-        <TotalExpense totalExpense={transactionsTotal.expenses} />
+        <TotalIncome totalIncome={totalIncome} />
+        <TotalExpense totalExpense={totalExpense} />
       </div>
       <TotalMonthly
         expense={monthTotal.expenses}
         income={monthTotal.income}
         month={currentMonth.format("MMMM YYYY")}
+        currency={currency}
       />
       <RecentTransactions transactions={recentTransactions} />
     </div>

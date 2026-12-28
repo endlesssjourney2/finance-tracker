@@ -8,6 +8,8 @@ import type {
   UpdateSavingGoalPayloadParams,
 } from "../../../../../../types/SavingsGoals";
 import Loader from "../../../../../../features/components/Loader/Loader";
+import type { Currency } from "../../../../../../types/Currency";
+import CurrencySelect from "../../../../../../features/components/CurrencySelect/CurrencySelect";
 
 type Props = {
   goal: SavingsGoal;
@@ -20,11 +22,13 @@ const EditGoalModal: FC<Props> = ({ goal, onConfirm, loading = false }) => {
   const [title, setTitle] = useState(goal.title);
   const [target, setTarget] = useState(String(goal.target_amount));
   const [description, setDescription] = useState(goal.description ?? "");
+  const [currency, setCurrency] = useState<Currency>(goal.currency);
 
   const reset = () => {
     setTitle(goal.title);
     setTarget(String(goal.target_amount));
     setDescription(goal.description ?? "");
+    setCurrency(goal.currency);
   };
 
   const validate = () => {
@@ -44,7 +48,8 @@ const EditGoalModal: FC<Props> = ({ goal, onConfirm, loading = false }) => {
   const nothingChanged =
     title.trim() === goal.title &&
     Number(target) === goal.target_amount &&
-    (description.trim() || null) === goal.description;
+    (description.trim() || null) === goal.description &&
+    currency === goal.currency;
 
   const handleSubmitUpdate = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -63,6 +68,7 @@ const EditGoalModal: FC<Props> = ({ goal, onConfirm, loading = false }) => {
         payload: {
           title: title.trim(),
           target_amount: Number(target),
+          currency,
           description: description.trim() || null,
         },
       });
@@ -139,6 +145,21 @@ const EditGoalModal: FC<Props> = ({ goal, onConfirm, loading = false }) => {
                 min="0.01"
                 disabled={loading}
               />
+            </label>
+
+            <label className={s.field}>
+              Currency
+              <CurrencySelect
+                value={currency}
+                onChange={setCurrency}
+                disabled={loading || goal.current_amount > 0}
+                className={s.select}
+              />
+              {goal.current_amount > 0 && (
+                <span className={s.info}>
+                  Currency cannot be changed while the goal has saved amount.
+                </span>
+              )}
             </label>
 
             <div className={s.actions}>

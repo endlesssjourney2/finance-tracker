@@ -3,8 +3,11 @@ import useTransactions from "../../../hooks/useTransactions";
 import TransactionForm from "../components/TransactionForm/TransactionForm";
 import TransactionsList from "../components/TransactionsList/TransactionsList";
 import { useState } from "react";
+import useProfile from "../../../hooks/useProfile";
 
 const Income = () => {
+  const { profile } = useProfile();
+
   const {
     addNewTransaction,
     addNewTransactionLoading,
@@ -33,11 +36,15 @@ const Income = () => {
 
   return (
     <div className={s.income}>
-      <TransactionForm
-        onAdd={addNewTransaction}
-        type="income"
-        loading={addNewTransactionLoading}
-      />
+      {profile && (
+        <TransactionForm
+          onAdd={addNewTransaction}
+          type="income"
+          loading={addNewTransactionLoading}
+          defaultCurrency={profile.default_currency}
+        />
+      )}
+
       <TransactionsList
         type="income"
         transactions={transactions}

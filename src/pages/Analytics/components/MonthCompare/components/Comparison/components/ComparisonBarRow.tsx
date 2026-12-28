@@ -1,6 +1,8 @@
 import type { FC } from "react";
 import dayjs from "dayjs";
 import s from "../Comparison.module.css";
+import type { Currency } from "../../../../../../../types/Currency";
+import { formatCurrency } from "../../../../../../../helpers/formatCurrency";
 
 type Props = {
   month: string;
@@ -8,6 +10,7 @@ type Props = {
   width: number;
   color: string;
   isBalance?: boolean;
+  currency: Currency;
 };
 
 const ComparisonBarRow: FC<Props> = ({
@@ -16,6 +19,7 @@ const ComparisonBarRow: FC<Props> = ({
   width,
   color,
   isBalance = false,
+  currency,
 }) => {
   return (
     <div className={s.barRow}>
@@ -30,7 +34,7 @@ const ComparisonBarRow: FC<Props> = ({
           }}
         />
       </div>
-      <span className={s.amount}>{amount.toFixed(2)}</span>
+      <span className={s.amount}>{formatCurrency(amount, currency)}</span>
     </div>
   );
 };

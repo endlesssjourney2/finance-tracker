@@ -1,14 +1,17 @@
 import type { FC } from "react";
 import s from "./TotalMonthly.module.css";
 import { IconTrendingDown, IconTrendingUp } from "@tabler/icons-react";
+import type { Currency } from "../../../../types/Currency";
+import { formatCurrency } from "../../../../helpers/formatCurrency";
 
 type Props = {
   expense: number;
   income: number;
   month: string;
+  currency: Currency;
 };
 
-const TotalMonthly: FC<Props> = ({ expense, income, month }) => {
+const TotalMonthly: FC<Props> = ({ expense, income, month, currency }) => {
   const max = Math.max(expense, income);
 
   //avoid division by 0
@@ -30,7 +33,9 @@ const TotalMonthly: FC<Props> = ({ expense, income, month }) => {
             <IconTrendingUp size={22} className={s.income} />
             Income
           </span>
-          <span className={`${s.amount} ${s.income}`}>{income.toFixed(2)}</span>
+          <span className={`${s.amount} ${s.income}`}>
+            {formatCurrency(income, currency)}
+          </span>
         </div>
         <div className={s.barContainer}>
           <div
@@ -46,7 +51,9 @@ const TotalMonthly: FC<Props> = ({ expense, income, month }) => {
             <IconTrendingDown size={22} className={s.expense} />
             Expense
           </span>
-          <span className={`${s.amount} ${s.expense}`}>{expense.toFixed(2)}</span>
+          <span className={`${s.amount} ${s.expense}`}>
+            {formatCurrency(expense, currency)}
+          </span>
         </div>
         <div className={s.barContainer}>
           <div
@@ -65,7 +72,7 @@ const TotalMonthly: FC<Props> = ({ expense, income, month }) => {
           }`}
         >
           {balance > 0 ? "+" : ""}
-          {balance}
+          {formatCurrency(balance, currency)}
         </span>
       </div>
     </div>

@@ -8,6 +8,7 @@ const transactionsToCsv = (transactions: Transactions) => {
       "type",
       "title",
       "amount",
+      "currency",
       "description",
       "category",
       "date",
@@ -17,7 +18,7 @@ const transactionsToCsv = (transactions: Transactions) => {
   });
 };
 
-export const downloadCsv = (transactions: Transactions, type: TransactionType) => {
+export const downloadCsv = (transactions: Transactions, type?: TransactionType) => {
   if (transactions.length === 0) return;
 
   const csv = transactionsToCsv(transactions);
@@ -32,7 +33,12 @@ export const downloadCsv = (transactions: Transactions, type: TransactionType) =
   const link = document.createElement("a");
   link.href = url;
   const today = dayjs().format("YYYY-MM-DD");
-  link.download = `${type}-${today}-transactions.csv`;
+
+  const downloadLink = type
+    ? `${type}-${today}-transactions.csv`
+    : `${today}-transactions.csv`;
+
+  link.download = downloadLink;
 
   document.body.appendChild(link);
   link.click();

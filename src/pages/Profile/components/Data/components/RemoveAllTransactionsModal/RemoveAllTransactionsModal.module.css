@@ -1,0 +1,131 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(1px);
+  z-index: 100;
+}
+
+.content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 350px;
+  max-width: 440px;
+  padding: 24px;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  z-index: 200;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  display: flex;
+  color: var(--color-danger);
+}
+
+.title {
+  font-family: var(--font-heading);
+  color: var(--color-text-primary);
+  font-size: 20px;
+}
+
+.description {
+  margin: 12px 0 20px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.field strong,
+.description strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-input);
+  color: var(--color-text-primary);
+  transition: border-color 0.2s ease;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--color-danger);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.cancelBtn,
+.confirmBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 14px;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.cancelBtn {
+  border-color: var(--color-border);
+  background-color: transparent;
+  color: var(--color-text-primary);
+}
+
+.cancelBtn:hover:not(:disabled) {
+  background-color: var(--color-hover);
+}
+
+.confirmBtn {
+  background-color: var(--color-danger);
+  color: var(--color-bg);
+}
+
+.cancelBtn:focus-visible,
+.confirmBtn:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.confirmBtn:focus-visible {
+  outline-color: var(--color-danger);
+}
+
+.cancelBtn:disabled,
+.confirmBtn:disabled,
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

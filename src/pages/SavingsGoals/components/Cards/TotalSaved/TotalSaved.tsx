@@ -1,12 +1,16 @@
 import type { FC } from "react";
 import s from "../Cards.module.css";
 import { IconWallet } from "@tabler/icons-react";
+import type { Currency, TotalSavedType } from "../../../../../types/Currency";
+import { formatCurrency } from "../../../../../helpers/formatCurrency";
 
 type Props = {
-  totalSaved: number;
+  totalSaved: TotalSavedType;
 };
 
 const TotalSaved: FC<Props> = ({ totalSaved }) => {
+  const amounts = Object.entries(totalSaved) as [Currency, number][];
+
   return (
     <div className={s.card}>
       <div className={s.top}>
@@ -15,7 +19,16 @@ const TotalSaved: FC<Props> = ({ totalSaved }) => {
           <IconWallet size={22} />
         </div>
       </div>
-      <span className={s.amount}>{totalSaved.toFixed(2)}</span>
+
+      <div className={s.savedAmounts}>
+        {amounts.length === 0 && <span className={s.amount}>0</span>}
+
+        {amounts.map(([currency, amount]) => (
+          <span key={currency} className={s.amount}>
+            {formatCurrency(amount, currency)}
+          </span>
+        ))}
+      </div>
     </div>
   );
 };

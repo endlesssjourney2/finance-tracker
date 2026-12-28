@@ -3,13 +3,15 @@ import type { MonthlyTotal } from "../../../../../../types/Analytics";
 import s from "./Comparison.module.css";
 import ComparisonHeader from "./components/ComparisonHeader";
 import ComparisonBarRow from "./components/ComparisonBarRow";
+import type { Currency } from "../../../../../../types/Currency";
 
 type Props = {
   firstMonthTotal: MonthlyTotal;
   secondMonthTotal: MonthlyTotal;
+  currency: Currency;
 };
 
-const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal }) => {
+const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal, currency }) => {
   const firstMonth = firstMonthTotal.date;
   const secondMonth = secondMonthTotal.date;
   //income
@@ -49,13 +51,14 @@ const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal }) => {
   return (
     <div className={s.comparison}>
       <div className={s.comparisonContainer}>
-        <ComparisonHeader title="Income" diff={incomeDiff} />
+        <ComparisonHeader title="Income" diff={incomeDiff} currency={currency} />
 
         <ComparisonBarRow
           month={firstMonth}
           amount={firstIncome}
           width={firstIncomeWidth}
           color={s.firstColor}
+          currency={currency}
         />
 
         <ComparisonBarRow
@@ -63,17 +66,24 @@ const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal }) => {
           amount={secondIncome}
           width={secondIncomeWidth}
           color={s.secondColor}
+          currency={currency}
         />
       </div>
 
       <div className={s.comparisonContainer}>
-        <ComparisonHeader title="Expense" diff={expenseDiff} isExpense />
+        <ComparisonHeader
+          title="Expense"
+          diff={expenseDiff}
+          currency={currency}
+          isExpense
+        />
 
         <ComparisonBarRow
           month={firstMonth}
           amount={firstExpense}
           width={firstExpenseWidth}
           color={s.firstColor}
+          currency={currency}
         />
 
         <ComparisonBarRow
@@ -81,11 +91,12 @@ const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal }) => {
           amount={secondExpense}
           width={secondExpenseWidth}
           color={s.secondColor}
+          currency={currency}
         />
       </div>
 
       <div className={s.comparisonContainer}>
-        <ComparisonHeader title="Balance" diff={balanceDiff} />
+        <ComparisonHeader title="Balance" diff={balanceDiff} currency={currency} />
 
         <ComparisonBarRow
           month={firstMonth}
@@ -93,6 +104,7 @@ const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal }) => {
           width={firstBalanceWidth}
           color={s.firstColor}
           isBalance
+          currency={currency}
         />
 
         <ComparisonBarRow
@@ -101,6 +113,7 @@ const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal }) => {
           width={secondBalanceWidth}
           color={s.secondColor}
           isBalance
+          currency={currency}
         />
       </div>
     </div>

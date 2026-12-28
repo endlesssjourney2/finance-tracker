@@ -4,6 +4,7 @@ import { Dialog } from "radix-ui";
 import s from "./TransactionDetailsModal.module.css";
 import dayjs from "dayjs";
 import { DialogClose } from "radix-ui/dialog";
+import { formatCurrency } from "../../../../helpers/formatCurrency";
 type Props = {
   transaction: Transaction;
   onClose: () => void;
@@ -31,7 +32,7 @@ const TransactionDetailsModal: FC<Props> = ({ transaction, onClose }) => {
 
               <div className={`${s.amount} ${s[transaction.type]}`}>
                 {transaction.type === "expense" ? "-" : "+"}
-                {transaction.amount.toFixed(2)}
+                {formatCurrency(transaction.amount, transaction.currency)}
               </div>
 
               <div className={s.transactionTitle}>{transaction.title}</div>

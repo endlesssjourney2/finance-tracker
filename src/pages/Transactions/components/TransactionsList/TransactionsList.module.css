@@ -18,6 +18,15 @@
   font-size: 20px;
   color: var(--color-text-primary);
 }
+
+.right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
 .searchInput {
   width: 30%;
   padding: 12px 14px;
@@ -27,6 +36,11 @@
   border-radius: 12px;
   outline: none;
   transition: border-color 0.2s ease;
+}
+
+.select {
+  background-color: transparent;
+  border-radius: 12px;
 }
 
 .searchInput:focus {

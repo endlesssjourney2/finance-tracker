@@ -3,7 +3,7 @@ import s from "../Card.module.css";
 import { IconWallet } from "@tabler/icons-react";
 
 type Props = {
-  totalBalance: number;
+  totalBalance: string;
 };
 
 const TotalBalance: FC<Props> = ({ totalBalance }) => {

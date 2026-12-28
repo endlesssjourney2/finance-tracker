@@ -97,6 +97,15 @@
   resize: vertical;
 }
 
+.select {
+  background-color: var(--color-input);
+}
+
+.info {
+  text-align: center;
+  font-size: 12px;
+}
+
 .actions {
   display: flex;
   justify-content: flex-end;

@@ -12,14 +12,17 @@ import {
 } from "chart.js";
 import { Line } from "react-chartjs-2";
 import s from "../Chart.module.css";
+import { formatCurrency } from "../../../../../helpers/formatCurrency";
+import type { Currency } from "../../../../../types/Currency";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip);
 
 type Props = {
   monthlyTotals: MonthlyTotal[];
+  currency: Currency;
 };
 
-const BalanceLineChart: FC<Props> = ({ monthlyTotals }) => {
+const BalanceLineChart: FC<Props> = ({ monthlyTotals, currency }) => {
   const data: ChartData<"line"> = {
     labels: monthlyTotals.map((v) => v.date),
     datasets: [
@@ -43,7 +46,7 @@ const BalanceLineChart: FC<Props> = ({ monthlyTotals }) => {
     maintainAspectRatio: false,
     responsive: true,
     interaction: {
-      mode: "point",
+      mode: "index",
       intersect: false,
     },
     plugins: {
@@ -58,6 +61,13 @@ const BalanceLineChart: FC<Props> = ({ monthlyTotals }) => {
         borderWidth: 1,
         cornerRadius: 12,
         padding: 12,
+        callbacks: {
+          label: (context) => {
+            const amount = context.parsed.y;
+            if (amount === null) return "";
+            return `${context.dataset.label}: ${formatCurrency(amount, currency)}`;
+          },
+        },
       },
     },
     scales: {
@@ -75,6 +85,7 @@ const BalanceLineChart: FC<Props> = ({ monthlyTotals }) => {
         },
         ticks: {
           color: "#8695a8",
+          callback: (value) => formatCurrency(Number(value), currency),
         },
       },
     },

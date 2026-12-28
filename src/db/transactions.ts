@@ -54,3 +54,9 @@ export const updateTransactionById = async (
 
   if (error) throw error;
 };
+
+export const deleteAllTransactions = async (userId: string) => {
+  const { error } = await supabase.from("transactions").delete().eq("user_id", userId);
+
+  if (error) throw error;
+};

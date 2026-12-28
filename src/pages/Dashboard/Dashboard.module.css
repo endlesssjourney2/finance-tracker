@@ -17,6 +17,17 @@
   color: var(--color-text-primary);
 }
 
+.right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.select {
+  background-color: var(--color-input);
+  border-radius: 14px;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));

@@ -44,8 +44,9 @@
 
 .selects {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  align-items: end;
+  gap: 12px;
 }
 
 .field {
@@ -59,7 +60,7 @@
 
 .select {
   width: 100%;
-  padding: 12px 14px;
+  padding: 0 14px;
   background-color: var(--color-input);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border);
@@ -75,6 +76,44 @@
 
 .select option:disabled {
   color: var(--color-text-muted);
+}
+
+.swap,
+.select {
+  height: 44px;
+}
+
+.swap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-input);
+  color: var(--color-accent);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.swap:hover:not(:disabled) {
+  border-color: var(--color-accent);
+}
+
+.swap:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.swap:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.swap:disabled {
+  color: var(--color-text-muted);
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .empty {

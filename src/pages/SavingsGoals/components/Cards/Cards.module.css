@@ -37,3 +37,17 @@
 .completed {
   color: var(--color-accent);
 }
+
+.savedAmounts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.savedAmounts .amount:not(:only-child) {
+  padding: 6px 8px;
+  border-radius: 16px;
+  background-color: var(--color-input);
+  font-size: 16px;
+}

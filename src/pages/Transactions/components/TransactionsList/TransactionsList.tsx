@@ -16,6 +16,8 @@ import { downloadCsv } from "../../../../helpers/exportActions";
 import { IconDownload } from "@tabler/icons-react";
 import TransactionTableSkeleton from "./components/TransactionTableSkeleton/TransactionTableSkeleton";
 import ErrorState from "../../../../features/components/ErrorState/ErrorState";
+import CurrencySelect from "../../../../features/components/CurrencySelect/CurrencySelect";
+import type { CurrencyFilter } from "../../../../types/Currency";
 
 type Props = {
   type: TransactionType;
@@ -49,25 +51,34 @@ const TransactionsList: FC<Props> = ({
     direction: "asc",
   });
 
+  const [currencyFilter, setCurrencyFilter] = useState<CurrencyFilter>("all");
+
   const [search, setSearch] = useState("");
 
   const filteredTransactions = useMemo(() => {
+    if (!transactions) return [];
+
     const normalizedSearch = search.trim().toLowerCase();
 
-    const filteredSearch =
-      transactions?.filter((t) => t.title.toLowerCase().includes(normalizedSearch)) ?? [];
+    const filtered = transactions.filter((t) => {
+      const filterCurrency = currencyFilter === "all" || t.currency === currencyFilter;
+
+      const filterSearch = t.title.toLowerCase().includes(normalizedSearch);
+
+      return filterCurrency && filterSearch;
+    });
 
     const { field, direction } = sort;
 
-    if (!field) return filteredSearch;
+    if (!field) return filtered;
 
-    return filteredSearch.sort((a, b) => {
+    return filtered.sort((a, b) => {
       const result =
         field === "amount" ? a.amount - b.amount : a[field].localeCompare(b[field]);
 
       return direction === "asc" ? result : -result;
     });
-  }, [transactions, search, sort]);
+  }, [transactions, search, sort, currencyFilter]);
 
   const { page, paginatedItems, setPage, totalPages } = usePagination(
     filteredTransactions,
@@ -87,16 +98,28 @@ const TransactionsList: FC<Props> = ({
       <div className={s.container}>
         <div className={s.header}>
           <h2 className={s.title}>Transactions</h2>
-          <input
-            placeholder="Search by transaction title"
-            className={s.searchInput}
-            type="text"
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setPage(1);
-            }}
-          />
+          <div className={s.right}>
+            <CurrencySelect
+              value={currencyFilter}
+              onChange={(e) => {
+                setCurrencyFilter(e);
+                setPage(1);
+              }}
+              allowAll
+              className={s.select}
+              disabled={isTransactionsLoading}
+            />
+            <input
+              placeholder="Search by transaction title"
+              className={s.searchInput}
+              type="text"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
+            />
+          </div>
         </div>
 
         <div className={s.actions}>

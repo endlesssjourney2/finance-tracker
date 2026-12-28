@@ -5,17 +5,21 @@ import type { SavingsGoalsPayload } from "../../../../types/SavingsGoals";
 import { useState, type FC } from "react";
 import { toast } from "sonner";
 import Loader from "../../../../features/components/Loader/Loader";
+import type { Currency } from "../../../../types/Currency";
+import CurrencySelect from "../../../../features/components/CurrencySelect/CurrencySelect";
 
 type Props = {
   onAdd: (payload: SavingsGoalsPayload) => Promise<void>;
   loading?: boolean;
+  defaultCurrency: Currency;
 };
 
-const AddGoalModal: FC<Props> = ({ onAdd, loading = false }) => {
+const AddGoalModal: FC<Props> = ({ onAdd, loading = false, defaultCurrency }) => {
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [target, setTarget] = useState("");
   const [description, setDescription] = useState("");
+  const [currency, setCurrency] = useState<Currency>(defaultCurrency);
 
   const validate = () => {
     if (!title.trim()) {
@@ -35,6 +39,7 @@ const AddGoalModal: FC<Props> = ({ onAdd, loading = false }) => {
     setTitle("");
     setDescription("");
     setTarget("");
+    setCurrency(defaultCurrency);
   };
 
   const handleAdd = async () => {
@@ -46,6 +51,7 @@ const AddGoalModal: FC<Props> = ({ onAdd, loading = false }) => {
         description: description.trim() || null,
         target_amount: Number(target),
         current_amount: 0,
+        currency,
       });
       setOpen(false);
     } catch (error) {
@@ -122,6 +128,16 @@ const AddGoalModal: FC<Props> = ({ onAdd, loading = false }) => {
                 placeholder="0.00"
                 step="0.01"
                 min="0.01"
+                disabled={loading}
+              />
+            </label>
+
+            <label className={s.field}>
+              Currency
+              <CurrencySelect
+                value={currency}
+                onChange={setCurrency}
+                className={s.select}
                 disabled={loading}
               />
             </label>

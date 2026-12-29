@@ -62,7 +62,7 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
       return false;
     }
 
-    if (category) {
+    if (!category) {
       toast.error("Select a category");
       return false;
     }

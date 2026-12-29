@@ -13,6 +13,8 @@ import { IconEdit } from "@tabler/icons-react";
 import Loader from "../../../../features/components/Loader/Loader";
 import type { Currency } from "../../../../types/Currency";
 import CurrencySelect from "../../../../features/components/CurrencySelect/CurrencySelect";
+import useCategories from "../../../../hooks/useCategories";
+import CategoriesSelect from "../../../../features/components/CategoriesSelect/CategoriesSelect";
 
 type Props = {
   transaction: Transaction;
@@ -24,17 +26,24 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState(transaction.title);
   const [amount, setAmount] = useState(String(transaction.amount));
-  const [category, setCategory] = useState(transaction.category);
+  const [categoryId, setCategoryId] = useState(transaction.category_id);
   const [description, setDescription] = useState(transaction.description ?? "");
   const [date, setDate] = useState<Dayjs>(dayjs(transaction.date));
   const [type, setType] = useState<TransactionType>(transaction.type);
   const [currency, setCurrency] = useState<Currency>(transaction.currency);
 
+  const { categories, isCategoriesLoading, refetchCategories } = useCategories(
+    type,
+    open,
+  );
+
+  const category = categories?.find((c) => c.id === categoryId);
+
   const reset = () => {
     setTitle(transaction.title);
     setAmount(String(transaction.amount));
     setDescription(transaction.description ?? "");
-    setCategory(transaction.category);
+    setCategoryId(transaction.category_id);
     setDate(dayjs(transaction.date));
     setType(transaction.type);
     setCurrency(transaction.currency);
@@ -53,8 +62,8 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
       return false;
     }
 
-    if (!category.trim()) {
-      toast.error("Enter a category");
+    if (category) {
+      toast.error("Select a category");
       return false;
     }
 
@@ -64,7 +73,7 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
   const nothingChanged =
     title.trim() === transaction.title &&
     numericAmount === transaction.amount &&
-    category.trim() === transaction.category &&
+    categoryId === transaction.category_id &&
     date.isSame(dayjs(transaction.date), "day") &&
     (description.trim() || null) === transaction.description &&
     type === transaction.type &&
@@ -88,7 +97,7 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
           type,
           title: title.trim(),
           amount: numericAmount,
-          category: category.trim(),
+          category_id: categoryId,
           description: description.trim() || null,
           date: date.format("YYYY-MM-DD"),
           currency,
@@ -157,7 +166,10 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
                       className={s.select}
                       disabled={loading}
                       value={type}
-                      onChange={(e) => setType(e.target.value as TransactionType)}
+                      onChange={(e) => {
+                        setType(e.target.value as TransactionType);
+                        setCategoryId(null);
+                      }}
                     >
                       <option value="expense">Expense</option>
                       <option value="income">Income</option>
@@ -167,13 +179,15 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
                 <div className={s.row}>
                   <label className={s.field}>
                     Category
-                    <input
+                    <CategoriesSelect
+                      categories={categories}
+                      value={category?.id ?? ""}
+                      onChange={setCategoryId}
                       className={s.input}
-                      disabled={loading}
+                      disabled={loading || isCategoriesLoading}
                       placeholder="Transaction category"
-                      type="text"
-                      value={category}
-                      onChange={(e) => setCategory(e.target.value)}
+                      onRetry={refetchCategories}
+                      loading={loading || isCategoriesLoading}
                     />
                   </label>
                   <label className={s.field}>

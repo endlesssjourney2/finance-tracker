@@ -61,7 +61,7 @@ const TransactionForm: FC<Props> = ({
       return false;
     }
 
-    if (category) {
+    if (!category) {
       toast.error("Select a category");
       return false;
     }

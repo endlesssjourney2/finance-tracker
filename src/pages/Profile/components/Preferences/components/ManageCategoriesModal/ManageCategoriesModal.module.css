@@ -54,6 +54,7 @@
   border-radius: 24px;
   background-color: var(--color-bg-secondary);
   color: var(--color-text-primary);
+  outline: none;
 }
 
 .header {

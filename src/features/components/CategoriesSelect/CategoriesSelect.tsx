@@ -1,5 +1,6 @@
 import type { FC } from "react";
 import type { Categories } from "../../../types/Categories";
+import s from "../CurrencySelect/CurrencySelect.module.css";
 
 type Props = {
   categories: Categories;
@@ -10,6 +11,7 @@ type Props = {
   disabled?: boolean;
   className?: string;
   placeholder?: string;
+  allowAll?: boolean;
 };
 
 const CategoriesSelect: FC<Props> = ({
@@ -21,6 +23,7 @@ const CategoriesSelect: FC<Props> = ({
   disabled = false,
   className,
   placeholder = "Select a category",
+  allowAll = false,
 }) => {
   if (!categories && !loading)
     return (
@@ -37,12 +40,12 @@ const CategoriesSelect: FC<Props> = ({
 
   return (
     <select
-      className={className}
+      className={`${s.select} ${className}`}
       value={value}
       onChange={(e) => onChange(e.target.value)}
       disabled={disabled || loading}
     >
-      <option value="" disabled>
+      <option value="" disabled={!allowAll}>
         {categories?.length ? placeholder : statusText}
       </option>
 

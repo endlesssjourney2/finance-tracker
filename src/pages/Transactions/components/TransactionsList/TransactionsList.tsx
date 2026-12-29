@@ -18,6 +18,8 @@ import TransactionTableSkeleton from "./components/TransactionTableSkeleton/Tran
 import ErrorState from "../../../../features/components/ErrorState/ErrorState";
 import CurrencySelect from "../../../../features/components/CurrencySelect/CurrencySelect";
 import type { CurrencyFilter } from "../../../../types/Currency";
+import CategoriesSelect from "../../../../features/components/CategoriesSelect/CategoriesSelect";
+import useCategories from "../../../../hooks/useCategories";
 
 type Props = {
   type: TransactionType;
@@ -42,6 +44,8 @@ const TransactionsList: FC<Props> = ({
   transactionsRefetch,
   isTransactionsRefetching,
 }) => {
+  const { categories, isCategoriesLoading, refetchCategories } = useCategories(type);
+
   const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(
     null,
   );
@@ -52,6 +56,8 @@ const TransactionsList: FC<Props> = ({
   });
 
   const [currencyFilter, setCurrencyFilter] = useState<CurrencyFilter>("all");
+
+  const [categoryFilter, setCategoryFilter] = useState("");
 
   const [search, setSearch] = useState("");
 
@@ -65,7 +71,9 @@ const TransactionsList: FC<Props> = ({
 
       const filterSearch = t.title.toLowerCase().includes(normalizedSearch);
 
-      return filterCurrency && filterSearch;
+      const filterCategory = !categoryFilter || t.category_id === categoryFilter;
+
+      return filterCurrency && filterSearch && filterCategory;
     });
 
     const { field, direction } = sort;
@@ -78,7 +86,7 @@ const TransactionsList: FC<Props> = ({
 
       return direction === "asc" ? result : -result;
     });
-  }, [transactions, search, sort, currencyFilter]);
+  }, [transactions, search, sort, currencyFilter, categoryFilter]);
 
   const { page, paginatedItems, setPage, totalPages } = usePagination(
     filteredTransactions,
@@ -99,6 +107,20 @@ const TransactionsList: FC<Props> = ({
         <div className={s.header}>
           <h2 className={s.title}>Transactions</h2>
           <div className={s.right}>
+            <CategoriesSelect
+              categories={categories}
+              value={categoryFilter}
+              onChange={(c) => {
+                setCategoryFilter(c);
+                setPage(1);
+              }}
+              loading={isTransactionsLoading || isCategoriesLoading}
+              onRetry={refetchCategories}
+              className={s.select}
+              placeholder="All"
+              disabled={isTransactionsLoading || isCategoriesLoading}
+              allowAll
+            />
             <CurrencySelect
               value={currencyFilter}
               onChange={(e) => {

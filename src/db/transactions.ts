@@ -10,7 +10,10 @@ export const getTransactions = async (
   userId: string,
   type?: TransactionType,
 ): Promise<Transactions> => {
-  let query = supabase.from("transactions").select("*").eq("user_id", userId);
+  let query = supabase
+    .from("transactions")
+    .select("*, categories(name)")
+    .eq("user_id", userId);
 
   if (type) {
     query.eq("type", type);
@@ -22,7 +25,10 @@ export const getTransactions = async (
 
   if (error) throw error;
 
-  return data;
+  return data.map(({ categories, ...transactions }) => ({
+    ...transactions,
+    category: categories?.name ?? "Unknown category",
+  }));
 };
 
 export const addTransaction = async (payload: TransactionsPayload) => {

@@ -3,6 +3,7 @@ import s from "./Preferences.module.css";
 import type { Currency } from "../../../../types/Currency";
 import { useState, type FC } from "react";
 import CurrencySelect from "../../../../features/components/CurrencySelect/CurrencySelect";
+import ManageCategoriesModal from "./components/ManageCategoriesModal/ManageCategoriesModal";
 
 type Props = {
   defaultCurrency: Currency;
@@ -46,6 +47,7 @@ const Preferences: FC<Props> = ({ changeCurrency, loading, defaultCurrency }) =>
             disabled={loading}
           />
         </div>
+        <ManageCategoriesModal />
       </div>
     </div>
   );

@@ -10,6 +10,8 @@ import { toast } from "sonner";
 import Loader from "../../../../features/components/Loader/Loader";
 import type { Currency } from "../../../../types/Currency";
 import CurrencySelect from "../../../../features/components/CurrencySelect/CurrencySelect";
+import useCategories from "../../../../hooks/useCategories";
+import CategoriesSelect from "../../../../features/components/CategoriesSelect/CategoriesSelect";
 
 type Props = {
   type: TransactionType;
@@ -29,15 +31,19 @@ const TransactionForm: FC<Props> = ({
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("");
   const [currency, setCurrency] = useState<Currency>(defaultCurrency);
   const [date, setDate] = useState<Dayjs>(dayjs());
+  const [categoryId, setCategoryId] = useState("");
+
+  const { categories, isCategoriesLoading, refetchCategories } = useCategories(type);
+
+  const category = categories?.find((c) => c.id === categoryId && c.type === type);
 
   const reset = () => {
     setTitle("");
     setAmount("");
     setDescription("");
-    setCategory("");
+    setCategoryId("");
     setCurrency(defaultCurrency);
     setDate(dayjs());
   };
@@ -55,8 +61,8 @@ const TransactionForm: FC<Props> = ({
       return false;
     }
 
-    if (!category.trim()) {
-      toast.error("Enter a category");
+    if (category) {
+      toast.error("Select a category");
       return false;
     }
 
@@ -74,7 +80,7 @@ const TransactionForm: FC<Props> = ({
         title: title.trim(),
         amount: numericAmount,
         description: description.trim() || null,
-        category: category.trim(),
+        category_id: categoryId,
         currency,
         date: date.format("YYYY-MM-DD"),
       });
@@ -117,13 +123,15 @@ const TransactionForm: FC<Props> = ({
 
         <label className={s.field}>
           Category
-          <input
+          <CategoriesSelect
+            categories={categories}
             className={s.input}
             placeholder="Transaction category"
-            type="text"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            disabled={loading}
+            value={category?.id ?? ""}
+            onChange={setCategoryId}
+            disabled={isCategoriesLoading || loading}
+            onRetry={refetchCategories}
+            loading={isCategoriesLoading || loading}
           />
         </label>
         <label className={s.field}>

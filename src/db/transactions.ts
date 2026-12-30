@@ -66,3 +66,9 @@ export const deleteAllTransactions = async (userId: string) => {
 
   if (error) throw error;
 };
+
+export const importTransactions = async (transactions: TransactionsPayload[]) => {
+  const { error } = await supabase.from("transactions").insert(transactions);
+
+  if (error) throw error;
+};

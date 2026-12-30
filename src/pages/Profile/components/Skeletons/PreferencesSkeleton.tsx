@@ -12,6 +12,9 @@ const PreferencesSkeleton = () => {
           </div>
           <Skeleton width={400} height={44} borderRadius={12} />
         </div>
+        <div className={s.action}>
+          <Skeleton width={"100%"} height={25} borderRadius={12} />
+        </div>
       </div>
     </div>
   );

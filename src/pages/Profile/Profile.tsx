@@ -20,6 +20,8 @@ const Profile = () => {
     refetchTransactions,
     removeAllTransactions,
     removeAllTransactionsLoading,
+    importTransactionsJSON,
+    importTransactionsJSONLoading,
   } = useTransactions();
 
   const {
@@ -89,6 +91,8 @@ const Profile = () => {
         transactions={transactions}
         removeAllTransactions={removeAllTransactions}
         loading={removeAllTransactionsLoading || isTransactionsLoading}
+        importTransactionsJSON={importTransactionsJSON}
+        importTransactionsJSONLoading={importTransactionsJSONLoading}
       />
       <DangerZone />
     </div>

@@ -47,43 +47,40 @@
   flex-shrink: 0;
 }
 
-.exportBtn,
+.exportActions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.actionBtn,
 .deleteBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
   padding: 10px 20px;
-  border: 1px solid transparent;
+  border: 1px solid var(--color-border);
+  background-color: transparent;
   border-radius: 12px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
+  color: var(--color-text-secondary);
   transition:
-    background-color 0.2s ease,
     border-color 0.2s ease,
     color 0.2s ease;
 }
 
-.exportBtn {
-  background-color: transparent;
+.actionBtn:hover:not(:disabled) {
   border-color: var(--color-accent);
-  color: var(--color-text-primary);
+  color: var(--color-accent);
 }
 
-.exportBtn:hover:not(:disabled) {
-  background-color: var(--color-accent);
-  color: var(--color-bg);
-}
-
-.deleteBtn {
-  background-color: transparent;
+.deleteBtn:hover:not(:disabled) {
   border-color: var(--color-danger);
   color: var(--color-danger);
 }
 
-.deleteBtn:hover:not(:disabled) {
-  background-color: var(--color-danger);
-  color: var(--color-bg);
-}
-
-.exportBtn:focus-visible,
+.actionBtn:focus-visible,
 .deleteBtn:focus-visible {
   outline: 1px solid var(--color-accent);
   outline-offset: 1px;
@@ -93,7 +90,7 @@
   outline-color: var(--color-danger);
 }
 
-.exportBtn:disabled,
+.actionBtn:disabled,
 .deleteBtn:disabled {
   opacity: 0.5;
   cursor: not-allowed;

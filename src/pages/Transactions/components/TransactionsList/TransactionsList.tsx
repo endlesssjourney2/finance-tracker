@@ -12,7 +12,7 @@ import TransactionTableHead from "./components/TransactionTableHead/TransactionT
 import type { Sort, SortField } from "../../../../types/Sort";
 import Pagination from "../../../../features/components/Pagination/Pagination";
 import usePagination from "../../../../hooks/usePagination";
-import { downloadCsv } from "../../../../helpers/exportActions";
+import { downloadCsv, downloadJson } from "../../../../helpers/exportActions";
 import { IconDownload } from "@tabler/icons-react";
 import TransactionTableSkeleton from "./components/TransactionTableSkeleton/TransactionTableSkeleton";
 import ErrorState from "../../../../features/components/ErrorState/ErrorState";
@@ -145,15 +145,27 @@ const TransactionsList: FC<Props> = ({
         </div>
 
         <div className={s.actions}>
-          <button
-            className={s.exportCsv}
-            type="button"
-            onClick={() => downloadCsv(filteredTransactions, type)}
-            disabled={filteredTransactions.length === 0 || isTransactionsLoading}
-          >
-            <IconDownload size={15} />
-            Download
-          </button>
+          <div className={s.exportActions}>
+            <button
+              className={s.exportBtn}
+              type="button"
+              onClick={() => downloadJson(filteredTransactions, type)}
+              disabled={filteredTransactions.length === 0 || isTransactionsLoading}
+            >
+              <IconDownload size={15} />
+              JSON
+            </button>
+            <button
+              className={s.exportBtn}
+              type="button"
+              onClick={() => downloadCsv(filteredTransactions, type)}
+              disabled={filteredTransactions.length === 0 || isTransactionsLoading}
+            >
+              <IconDownload size={15} />
+              CSV
+            </button>
+          </div>
+
           {!isTransactionsLoading && transactions && (
             <Pagination page={page} setPage={setPage} totalPages={totalPages} />
           )}

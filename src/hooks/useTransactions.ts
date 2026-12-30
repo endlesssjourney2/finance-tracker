@@ -11,6 +11,7 @@ import {
   deleteAllTransactions,
   deleteTransaction,
   getTransactions,
+  importTransactions,
   updateTransactionById,
 } from "../db/transactions";
 import { toast } from "sonner";
@@ -41,7 +42,7 @@ const useTransactions = (type?: TransactionType) => {
 
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: ["transactions", user.id],
+        queryKey: ["transactions", user?.id],
       });
       toast.success("Transaction added");
     },
@@ -105,6 +106,24 @@ const useTransactions = (type?: TransactionType) => {
     },
   });
 
+  const importTransactionsJSON = useMutation({
+    mutationFn: (transactions: TransactionsPayload[]) => {
+      if (!user) throw new Error("User not authenticated");
+      return importTransactions(transactions);
+    },
+
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["transactions", user?.id],
+      });
+      toast.success("Transactions imported successfully");
+    },
+
+    onError: (error) => {
+      toast.error(error.message);
+    },
+  });
+
   return {
     transactions,
     refetchTransactions,
@@ -113,10 +132,12 @@ const useTransactions = (type?: TransactionType) => {
     removeTransaction: removeTransaction.mutateAsync,
     updateTransaction: updateTransaction.mutateAsync,
     removeAllTransactions: removeAllTransactions.mutateAsync,
+    importTransactionsJSON: importTransactionsJSON.mutateAsync,
     addNewTransactionLoading: addNewTransaction.isPending,
     removeTransactionLoading: removeTransaction.isPending,
     updateTransactionLoading: updateTransaction.isPending,
     removeAllTransactionsLoading: removeAllTransactions.isPending,
+    importTransactionsJSONLoading: importTransactionsJSON.isPending,
   };
 };
 

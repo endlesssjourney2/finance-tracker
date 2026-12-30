@@ -14,6 +14,12 @@ const DataSkeleton = () => {
         </div>
         <div className={s.action}>
           <div className={s.left}>
+            <Skeleton width={190} height={25} borderRadius={12} />
+          </div>
+          <Skeleton width={80} height={35} borderRadius={12} />
+        </div>
+        <div className={s.action}>
+          <div className={s.left}>
             <Skeleton width={215} height={25} borderRadius={12} />
           </div>
           <Skeleton width={160} height={35} borderRadius={12} />

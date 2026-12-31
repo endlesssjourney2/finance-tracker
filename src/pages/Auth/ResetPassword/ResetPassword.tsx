@@ -11,6 +11,7 @@ import {
   IconLockOpen,
 } from "@tabler/icons-react";
 import PasswordInput from "../../../features/components/PasswordInput/PasswordInput";
+import { MIN_PASSWORD_LENGTH } from "../../../constants/passwordLength";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ const ResetPassword = () => {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const isPasswordValid = password.length >= 6;
+  const isPasswordValid = password.length >= MIN_PASSWORD_LENGTH;
 
   const isPasswordsMatch = password.length > 0 && password === confirmPassword;
 
@@ -36,7 +37,7 @@ const ResetPassword = () => {
     }
 
     if (!isPasswordValid) {
-      toast.error("Password must be at least 6 characters long");
+      toast.error(`Password must be at least ${MIN_PASSWORD_LENGTH} characters long`);
       return false;
     }
 
@@ -143,7 +144,7 @@ const ResetPassword = () => {
           <div className={s.requirements}>
             <div className={`${s.requirement} ${isPasswordValid ? s.valid : ""}`}>
               {isPasswordValid ? <IconCircleCheck size={17} /> : <IconCircle size={17} />}
-              At least 6 characters
+              At least {MIN_PASSWORD_LENGTH} characters
             </div>
 
             <div className={`${s.requirement} ${isPasswordsMatch ? s.valid : ""}`}>

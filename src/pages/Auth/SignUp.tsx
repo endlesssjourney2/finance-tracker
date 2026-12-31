@@ -7,6 +7,7 @@ import Loader from "../../features/components/Loader/Loader";
 import CheckEmail from "./components/CheckEmail/CheckEmail";
 import PasswordInput from "../../features/components/PasswordInput/PasswordInput";
 import { IconMail, IconUser } from "@tabler/icons-react";
+import { MIN_PASSWORD_LENGTH } from "../../constants/passwordLength";
 
 const SignUp = () => {
   const navigate = useNavigate();
@@ -22,8 +23,10 @@ const SignUp = () => {
     if (!email.trim() || !password || !name.trim())
       return toast.error("Please fill in all fields");
 
-    if (password.length < 6)
-      return toast.error("Password must be at least 6 characters long");
+    if (password.length < MIN_PASSWORD_LENGTH)
+      return toast.error(
+        `Password must be at least ${MIN_PASSWORD_LENGTH} characters long`,
+      );
 
     setLoading(true);
 

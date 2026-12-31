@@ -1,11 +1,17 @@
-import s from "./Income.module.css";
-import useTransactions from "../../../hooks/useTransactions";
-import TransactionForm from "../components/TransactionForm/TransactionForm";
-import TransactionsList from "../components/TransactionsList/TransactionsList";
-import { useState } from "react";
-import useProfile from "../../../hooks/useProfile";
+import { type FC } from "react";
+import useProfile from "../../hooks/useProfile";
+import useTransactions from "../../hooks/useTransactions";
+import s from "./TransactionPage.module.css";
+import TransactionForm from "./components/TransactionForm/TransactionForm";
+import TransactionsList from "./components/TransactionsList/TransactionsList";
+import type { TransactionType } from "../../types/Transactions";
+import useRetry from "../../hooks/useRetry";
 
-const Income = () => {
+type Props = {
+  type: TransactionType;
+};
+
+const TransactionPage: FC<Props> = ({ type }) => {
   const { profile } = useProfile();
 
   const {
@@ -18,35 +24,23 @@ const Income = () => {
     updateTransaction,
     updateTransactionLoading,
     refetchTransactions,
-  } = useTransactions("income");
+  } = useTransactions(type);
 
-  const [isRetry, setIsRetry] = useState(false);
-
-  const handleRefetch = async () => {
-    if (isRetry) return;
-
-    setIsRetry(true);
-
-    try {
-      await refetchTransactions();
-    } finally {
-      setIsRetry(false);
-    }
-  };
+  const { isRetry, handleRefetch } = useRetry(refetchTransactions);
 
   return (
-    <div className={s.income}>
+    <div className={s.container}>
       {profile && (
         <TransactionForm
           onAdd={addNewTransaction}
-          type="income"
+          type={type}
           loading={addNewTransactionLoading}
           defaultCurrency={profile.default_currency}
         />
       )}
 
       <TransactionsList
-        type="income"
+        type={type}
         transactions={transactions}
         isTransactionsLoading={isTransactionsLoading}
         removeTransaction={removeTransaction}
@@ -60,4 +54,4 @@ const Income = () => {
   );
 };
 
-export default Income;
+export default TransactionPage;

@@ -1,11 +1,11 @@
 import type { FC } from "react";
 import s from "../Cards.module.css";
 import { IconWallet } from "@tabler/icons-react";
-import type { Currency, TotalSavedType } from "../../../../../types/Currency";
+import type { Currency, TotalSavedByCurrency } from "../../../../../types/Currency";
 import { formatCurrency } from "../../../../../helpers/formatCurrency";
 
 type Props = {
-  totalSaved: TotalSavedType;
+  totalSaved: TotalSavedByCurrency;
 };
 
 const TotalSaved: FC<Props> = ({ totalSaved }) => {

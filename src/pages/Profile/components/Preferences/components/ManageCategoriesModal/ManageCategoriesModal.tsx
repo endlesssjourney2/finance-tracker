@@ -96,7 +96,7 @@ const ManageCategoriesModal = () => {
   };
 
   const handleUpdateCategory = async () => {
-    if (isBusy || !editingId) return;
+    if (isBusy || !editingId || !customCategories) return;
 
     const name = updateName.trim();
 

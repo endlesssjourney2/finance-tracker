@@ -4,13 +4,13 @@ import EditGoalModal from "../EditGoalModal/EditGoalModal";
 import s from "./GoalDetailsHeader.module.css";
 import type {
   SavingsGoal,
-  UpdateSavingGoalPayloadParams,
+  UpdateSavingGoalParams,
 } from "../../../../../../types/SavingsGoals";
 import { IconTrash } from "@tabler/icons-react";
 
 type Props = {
   goal: SavingsGoal;
-  updateGoal: (payload: UpdateSavingGoalPayloadParams) => Promise<void>;
+  updateGoal: (payload: UpdateSavingGoalParams) => Promise<void>;
   updateGoalLoading?: boolean;
   removeGoal: (savingGoalId: string) => Promise<void>;
   removeGoalLoading?: boolean;

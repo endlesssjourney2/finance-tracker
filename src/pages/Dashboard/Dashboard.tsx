@@ -14,6 +14,7 @@ import useProfile from "../../hooks/useProfile";
 import CurrencySelect from "../../features/components/CurrencySelect/CurrencySelect";
 import type { Currency } from "../../types/Currency";
 import { formatCurrency } from "../../helpers/formatCurrency";
+import useRetry from "../../hooks/useRetry";
 
 const Dashboard = () => {
   const { profile } = useProfile();
@@ -23,24 +24,12 @@ const Dashboard = () => {
     refetchTransactions,
     isTransactionsLoading,
     addNewTransaction,
-    addNewTransactionLoading,
+    isAddNewTransactionLoading,
   } = useTransactions();
 
+  const { isRetry, handleRefetch } = useRetry(refetchTransactions);
+
   const [currency, setCurrency] = useState<Currency>(profile?.default_currency ?? "PLN");
-
-  const [isRetry, setIsRetry] = useState(false);
-
-  const handleRefetch = async () => {
-    if (isRetry) return;
-
-    setIsRetry(true);
-
-    try {
-      await refetchTransactions();
-    } finally {
-      setIsRetry(false);
-    }
-  };
 
   if (isTransactionsLoading && !isRetry) return <DashboardSkeleton />;
 
@@ -57,13 +46,10 @@ const Dashboard = () => {
 
   const transactionsTotal = filteredTransactions.reduce(
     (acc, curr) => {
-      curr.type === "expense"
-        ? (acc.expenses += curr.amount)
-        : (acc.income += curr.amount);
-
+      acc[curr.type] += curr.amount;
       return acc;
     },
-    { expenses: 0, income: 0 },
+    { expense: 0, income: 0 },
   );
 
   const currentMonth = dayjs();
@@ -72,23 +58,21 @@ const Dashboard = () => {
     (acc, curr) => {
       if (!dayjs(curr.date).isSame(currentMonth, "month")) return acc;
 
-      curr.type === "expense"
-        ? (acc.expenses += curr.amount)
-        : (acc.income += curr.amount);
+      acc[curr.type] += curr.amount;
 
       return acc;
     },
-    { expenses: 0, income: 0 },
+    { expense: 0, income: 0 },
   );
 
   const totalBalance = formatCurrency(
-    transactionsTotal.income - transactionsTotal.expenses,
+    transactionsTotal.income - transactionsTotal.expense,
     currency,
   );
 
   const totalIncome = formatCurrency(transactionsTotal.income, currency);
 
-  const totalExpense = formatCurrency(transactionsTotal.expenses, currency);
+  const totalExpense = formatCurrency(transactionsTotal.expense, currency);
 
   const recentTransactions = filteredTransactions.slice(0, 5);
 
@@ -106,7 +90,7 @@ const Dashboard = () => {
           {profile && (
             <AddTransactionModal
               onAdd={addNewTransaction}
-              loading={addNewTransactionLoading}
+              loading={isAddNewTransactionLoading}
               defaultCurrency={currency}
             />
           )}
@@ -118,7 +102,7 @@ const Dashboard = () => {
         <TotalExpense totalExpense={totalExpense} />
       </div>
       <TotalMonthly
-        expense={monthTotal.expenses}
+        expense={monthTotal.expense}
         income={monthTotal.income}
         month={currentMonth.format("MMMM YYYY")}
         currency={currency}

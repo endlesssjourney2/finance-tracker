@@ -7,6 +7,7 @@ import Loader from "../../features/components/Loader/Loader";
 import CheckEmail from "./components/CheckEmail/CheckEmail";
 import PasswordInput from "../../features/components/PasswordInput/PasswordInput";
 import { IconMail, IconUser } from "@tabler/icons-react";
+import { MIN_PASSWORD_LENGTH } from "../../constants/passwordLength";
 
 const SignUp = () => {
   const navigate = useNavigate();
@@ -22,8 +23,10 @@ const SignUp = () => {
     if (!email.trim() || !password || !name.trim())
       return toast.error("Please fill in all fields");
 
-    if (password.length < 6)
-      return toast.error("Password must be at least 6 characters long");
+    if (password.length < MIN_PASSWORD_LENGTH)
+      return toast.error(
+        `Password must be at least ${MIN_PASSWORD_LENGTH} characters long`,
+      );
 
     setLoading(true);
 
@@ -39,18 +42,7 @@ const SignUp = () => {
         },
       });
 
-      if (error?.code === "user_already_exists" || error?.code === "email_exists") {
-        toast.error("An account with this email already exists");
-        return;
-      }
-
       if (error) throw error;
-
-      // duplicate email detection before production.
-      if (data.user?.identities?.length === 0) {
-        toast.error("This email may already be registered. Try signing in.");
-        return;
-      }
 
       if (data.session) {
         toast.success("Signed up successfully!");

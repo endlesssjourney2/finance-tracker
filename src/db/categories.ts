@@ -3,7 +3,7 @@ import type { Categories, CategoryPayload } from "../types/Categories";
 import type { TransactionType } from "../types/Transactions";
 
 export const getCategories = async (type?: TransactionType): Promise<Categories> => {
-  let query = supabase.from("categories").select("*");
+  const query = supabase.from("categories").select("*");
 
   if (type) {
     query.eq("type", type);

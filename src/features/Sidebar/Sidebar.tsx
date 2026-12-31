@@ -26,8 +26,6 @@ const links = [
 const Sidebar = () => {
   const { profile, isProfileLoading } = useProfile();
 
-  const displayName = profile?.display_name;
-
   return (
     <div className={s.sidebar}>
       <h2 className={s.title}>Expense Tracker</h2>
@@ -49,14 +47,17 @@ const Sidebar = () => {
             {isProfileLoading ? (
               <Cardio size="28" stroke="2" speed="1.2" color="var(--color-accent)" />
             ) : profile ? (
-              <Avatar avatarPath={profile.avatar_path} displayName={displayName} />
+              <Avatar
+                avatarPath={profile.avatar_path}
+                displayName={profile.display_name}
+              />
             ) : (
               <IconUser size={21} stroke={1.8} />
             )}
           </div>
 
           <div className={s.profileInfo}>
-            <span className={s.displayName}>{displayName}</span>
+            <span className={s.displayName}>{profile?.display_name}</span>
             <span className={s.profileSubtitle}>View profile</span>
           </div>
           <IconChevronRight size={18} className={s.profileArrow} aria-hidden="true" />

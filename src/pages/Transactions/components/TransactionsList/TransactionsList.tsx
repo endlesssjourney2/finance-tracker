@@ -101,6 +101,8 @@ const TransactionsList: FC<Props> = ({
     setPage(1);
   };
 
+  const showSkeleton = isTransactionsLoading && !isTransactionsRefetching;
+
   return (
     <>
       <div className={s.container}>
@@ -172,7 +174,7 @@ const TransactionsList: FC<Props> = ({
         </div>
 
         <div className={s.tableWrapper}>
-          {!isTransactionsLoading && !transactions ? (
+          {!showSkeleton && !transactions ? (
             <ErrorState
               title="Transactions unavailable"
               onRefetch={transactionsRefetch}
@@ -180,9 +182,9 @@ const TransactionsList: FC<Props> = ({
             />
           ) : (
             <table className={s.table}>
-              <TransactionTableHead sort={sort} handleSort={handleSort} />
+              <TransactionTableHead sort={sort} onSort={handleSort} />
               <tbody>
-                {isTransactionsLoading && !isTransactionsRefetching ? (
+                {showSkeleton ? (
                   <TransactionTableSkeleton />
                 ) : paginatedItems.length === 0 ? (
                   <tr>

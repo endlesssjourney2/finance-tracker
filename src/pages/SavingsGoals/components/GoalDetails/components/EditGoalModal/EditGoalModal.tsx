@@ -5,15 +5,16 @@ import { IconEdit, IconX } from "@tabler/icons-react";
 import { toast } from "sonner";
 import type {
   SavingsGoal,
-  UpdateSavingGoalPayloadParams,
+  UpdateSavingGoalParams,
 } from "../../../../../../types/SavingsGoals";
 import Loader from "../../../../../../features/components/Loader/Loader";
 import type { Currency } from "../../../../../../types/Currency";
 import CurrencySelect from "../../../../../../features/components/CurrencySelect/CurrencySelect";
+import { validateGoalForm } from "../../../../../../helpers/validateForms";
 
 type Props = {
   goal: SavingsGoal;
-  onConfirm: (payload: UpdateSavingGoalPayloadParams) => Promise<void>;
+  onConfirm: (payload: UpdateSavingGoalParams) => Promise<void>;
   loading?: boolean;
 };
 
@@ -31,30 +32,25 @@ const EditGoalModal: FC<Props> = ({ goal, onConfirm, loading = false }) => {
     setCurrency(goal.currency);
   };
 
-  const validate = () => {
-    if (!title.trim()) {
-      toast.error("Enter a title");
-      return false;
-    }
-
-    if (!Number.isFinite(Number(target)) || Number(target) <= 0) {
-      toast.error("Enter a valid amount");
-      return false;
-    }
-
-    return true;
-  };
+  const numericTarget = Number(target);
 
   const nothingChanged =
     title.trim() === goal.title &&
-    Number(target) === goal.target_amount &&
+    numericTarget === goal.target_amount &&
     (description.trim() || null) === goal.description &&
     currency === goal.currency;
 
-  const handleSubmitUpdate = async (e: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (loading || !validate()) return;
+    if (loading) return;
+
+    const error = validateGoalForm(title, numericTarget);
+
+    if (error) {
+      toast.error(error);
+      return;
+    }
 
     if (nothingChanged) {
       toast.info("Nothing changed");
@@ -67,7 +63,7 @@ const EditGoalModal: FC<Props> = ({ goal, onConfirm, loading = false }) => {
         savingGoalId: goal.id,
         payload: {
           title: title.trim(),
-          target_amount: Number(target),
+          target_amount: numericTarget,
           currency,
           description: description.trim() || null,
         },
@@ -75,7 +71,7 @@ const EditGoalModal: FC<Props> = ({ goal, onConfirm, loading = false }) => {
 
       setOpen(false);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -108,7 +104,7 @@ const EditGoalModal: FC<Props> = ({ goal, onConfirm, loading = false }) => {
               </button>
             </Dialog.Close>
           </div>
-          <form className={s.form} onSubmit={handleSubmitUpdate} aria-disabled={loading}>
+          <form className={s.form} onSubmit={handleSubmit} aria-disabled={loading}>
             <label className={s.field}>
               Title
               <input

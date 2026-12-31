@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { IconX } from "@tabler/icons-react";
 import Loader from "../../../../../../features/components/Loader/Loader";
 import { supabase } from "../../../../../../supabase";
+import { MIN_PASSWORD_LENGTH } from "../../../../../../constants/passwordLength";
 
 type Props = {
   trigger: ReactElement;
@@ -38,8 +39,8 @@ const ChangePasswordModal: FC<Props> = ({ trigger }) => {
       return false;
     }
 
-    if (newPassword.length < 6) {
-      toast.error("Password must be at least 6 characters long");
+    if (newPassword.length < MIN_PASSWORD_LENGTH) {
+      toast.error(`Password must be at least ${MIN_PASSWORD_LENGTH} characters long`);
       return false;
     }
 
@@ -56,7 +57,7 @@ const ChangePasswordModal: FC<Props> = ({ trigger }) => {
     return true;
   };
 
-  const handleChange = async (e: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (loading || !validate()) return;
@@ -110,7 +111,7 @@ const ChangePasswordModal: FC<Props> = ({ trigger }) => {
             Enter your current password and choose a new one
           </Dialog.Description>
 
-          <form className={s.form} onSubmit={handleChange} aria-busy={loading} noValidate>
+          <form className={s.form} onSubmit={handleSubmit} aria-busy={loading} noValidate>
             <PasswordInput
               label="Current password"
               placeholder="Your current password"

@@ -1,7 +1,7 @@
 import { supabase } from "../supabase";
 import type {
   Transactions,
-  TransactionsPayload,
+  TransactionPayload,
   TransactionType,
   UpdateTransactionPayload,
 } from "../types/Transactions";
@@ -10,7 +10,7 @@ export const getTransactions = async (
   userId: string,
   type?: TransactionType,
 ): Promise<Transactions> => {
-  let query = supabase
+  const query = supabase
     .from("transactions")
     .select("*, categories(name)")
     .eq("user_id", userId);
@@ -25,13 +25,13 @@ export const getTransactions = async (
 
   if (error) throw error;
 
-  return data.map(({ categories, ...transactions }) => ({
-    ...transactions,
+  return data.map(({ categories, ...transaction }) => ({
+    ...transaction,
     category: categories?.name ?? "Unknown category",
   }));
 };
 
-export const addTransaction = async (payload: TransactionsPayload) => {
+export const addTransaction = async (payload: TransactionPayload) => {
   const { data, error } = await supabase
     .from("transactions")
     .insert(payload)
@@ -67,7 +67,7 @@ export const deleteAllTransactions = async (userId: string) => {
   if (error) throw error;
 };
 
-export const importTransactions = async (transactions: TransactionsPayload[]) => {
+export const importTransactions = async (transactions: TransactionPayload[]) => {
   const { error } = await supabase.from("transactions").insert(transactions);
 
   if (error) throw error;

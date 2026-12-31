@@ -3,21 +3,30 @@ import { useAuth } from "../context/AuthContext";
 import type {
   ChangeSavingGoalAmountParams,
   SavingsGoals,
-  SavingsGoalsPayload,
-  UpdateSavingGoalPayloadParams,
+  SavingsGoalPayload,
+  UpdateSavingGoalParams,
 } from "../types/SavingsGoals";
 import {
   addSavingGoal,
   changeGoalAmount,
   deleteSavingGoal,
   getSavingsGoals,
-  updateSavingGoal,
+  updateSavingGoalById,
 } from "../db/savingsGoals";
 import { toast } from "sonner";
 
 const useSavingsGoals = () => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
+
+  const handleSavingGoalSuccess = async (message: string) => {
+    if (!user) return;
+
+    await queryClient.invalidateQueries({
+      queryKey: ["saving_goals", user.id],
+    });
+    toast.success(message);
+  };
 
   const {
     data: savingsGoals,
@@ -34,35 +43,25 @@ const useSavingsGoals = () => {
   });
 
   const addNewSavingGoal = useMutation({
-    mutationFn: (payload: SavingsGoalsPayload) => {
+    mutationFn: (payload: SavingsGoalPayload) => {
       if (!user) throw new Error("User not authenticated");
       return addSavingGoal(payload);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["saving_goals", user?.id],
-      });
-      toast.success("Saving goal added");
-    },
+    onSuccess: () => handleSavingGoalSuccess("Saving goal added"),
 
     onError: (error) => {
       toast.error(error.message);
     },
   });
 
-  const updateSavingGoalById = useMutation({
-    mutationFn: ({ savingGoalId, payload }: UpdateSavingGoalPayloadParams) => {
+  const updateSavingGoal = useMutation({
+    mutationFn: ({ savingGoalId, payload }: UpdateSavingGoalParams) => {
       if (!user) throw new Error("User not authenticated");
-      return updateSavingGoal(savingGoalId, payload);
+      return updateSavingGoalById(savingGoalId, payload);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["saving_goals", user?.id],
-      });
-      toast.success("Saving goal updated successfully");
-    },
+    onSuccess: () => handleSavingGoalSuccess("Saving goal updated successfully"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -75,12 +74,7 @@ const useSavingsGoals = () => {
       return changeGoalAmount(savingGoalId, delta);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["saving_goals", user?.id],
-      });
-      toast.success("Amount updated successfully");
-    },
+    onSuccess: () => handleSavingGoalSuccess("Amount updated successfully"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -93,12 +87,7 @@ const useSavingsGoals = () => {
       return deleteSavingGoal(savingGoalId);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["saving_goals", user?.id],
-      });
-      toast.success("Saving deleted");
-    },
+    onSuccess: () => handleSavingGoalSuccess("Saving goal removed"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -110,11 +99,11 @@ const useSavingsGoals = () => {
     refetchGoals,
     isGoalsLoading,
     addNewSavingGoal: addNewSavingGoal.mutateAsync,
-    updateSavingGoal: updateSavingGoalById.mutateAsync,
+    updateSavingGoal: updateSavingGoal.mutateAsync,
     changeSavingGoalAmount: changeSavingGoalAmount.mutateAsync,
     removeSavingGoal: removeSavingGoal.mutateAsync,
     isAddNewSavingGoalLoading: addNewSavingGoal.isPending,
-    isUpdateSavingGoalLoading: updateSavingGoalById.isPending,
+    isUpdateSavingGoalLoading: updateSavingGoal.isPending,
     isChangeSavingGoalAmountLoading: changeSavingGoalAmount.isPending,
     isRemoveSavingGoalLoading: removeSavingGoal.isPending,
   };

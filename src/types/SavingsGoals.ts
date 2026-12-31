@@ -14,16 +14,16 @@ export type SavingsGoal = {
 
 export type SavingsGoals = SavingsGoal[];
 
-export type SavingsGoalsPayload = Omit<
+export type SavingsGoalPayload = Omit<
   SavingsGoal,
   "id" | "user_id" | "created_at" | "updated_at" | "currency"
 > & {
   currency?: Currency;
 };
 
-export type UpdateSavingGoalPayload = Partial<SavingsGoalsPayload>;
+export type UpdateSavingGoalPayload = Partial<SavingsGoalPayload>;
 
-export type UpdateSavingGoalPayloadParams = {
+export type UpdateSavingGoalParams = {
   savingGoalId: string;
   payload: UpdateSavingGoalPayload;
 };

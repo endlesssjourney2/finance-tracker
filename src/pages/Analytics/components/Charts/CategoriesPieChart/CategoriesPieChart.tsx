@@ -9,7 +9,7 @@ import {
 import { useState, type FC } from "react";
 import { Pie } from "react-chartjs-2";
 import s from "../Chart.module.css";
-import type { CategoriesTotal } from "../../../../../types/Analytics";
+import type { CategoryTotal } from "../../../../../types/Analytics";
 import type { TransactionType } from "../../../../../types/Transactions";
 import { formatCurrency } from "../../../../../helpers/formatCurrency";
 import type { Currency } from "../../../../../types/Currency";
@@ -17,8 +17,8 @@ import type { Currency } from "../../../../../types/Currency";
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 type Props = {
-  categoriesTotalExpense: CategoriesTotal[];
-  categoriesTotalIncome: CategoriesTotal[];
+  categoriesTotalExpense: CategoryTotal[];
+  categoriesTotalIncome: CategoryTotal[];
   currency: Currency;
 };
 

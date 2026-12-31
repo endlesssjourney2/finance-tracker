@@ -10,7 +10,8 @@ import GoalDetails from "./components/GoalDetails/GoalDetails";
 import SavingsGoalsSkeleton from "./components/Skeletons/SavingsGoalsSkeleton";
 import ErrorState from "../../features/components/ErrorState/ErrorState";
 import useProfile from "../../hooks/useProfile";
-import type { TotalSavedType } from "../../types/Currency";
+import type { TotalSavedByCurrency } from "../../types/Currency";
+import useRetry from "../../hooks/useRetry";
 
 const SavingsGoals = () => {
   const [selectedGoalId, setSelectedGoalId] = useState<string | null>(null);
@@ -31,19 +32,7 @@ const SavingsGoals = () => {
     isRemoveSavingGoalLoading,
   } = useSavingsGoals();
 
-  const [isRetry, setIsRetry] = useState(false);
-
-  const handleRefetch = async () => {
-    if (isRetry) return;
-
-    setIsRetry(true);
-
-    try {
-      await refetchGoals();
-    } finally {
-      setIsRetry(false);
-    }
-  };
+  const { isRetry, handleRefetch } = useRetry(refetchGoals);
 
   if (isGoalsLoading && !isRetry) {
     return <SavingsGoalsSkeleton />;
@@ -61,11 +50,8 @@ const SavingsGoals = () => {
   const selectedGoal =
     savingsGoals.find((g) => g.id === selectedGoalId) ?? savingsGoals[0];
 
-  const totalSaved = savingsGoals.reduce<TotalSavedType>((acc, curr) => {
-    if (acc[curr.currency] === undefined) {
-      acc[curr.currency] = 0;
-    }
-    acc[curr.currency] += curr.current_amount;
+  const totalSaved = savingsGoals.reduce<TotalSavedByCurrency>((acc, curr) => {
+    acc[curr.currency] = (acc[curr.currency] ?? 0) + curr.current_amount;
 
     return acc;
   }, Object.create(null));

@@ -1,5 +1,5 @@
 import { IconDatabaseImport, IconDownload, IconTrash } from "@tabler/icons-react";
-import type { Transactions, TransactionsPayload } from "../../../../types/Transactions";
+import type { Transactions, TransactionPayload } from "../../../../types/Transactions";
 import s from "./Data.module.css";
 import { useRef, type ChangeEvent, type FC } from "react";
 import { downloadCsv, downloadJson } from "../../../../helpers/exportActions";
@@ -17,7 +17,7 @@ type Props = {
   transactions: Transactions;
   removeAllTransactions: () => Promise<void>;
   loading: boolean;
-  importTransactionsJSON: (transactions: TransactionsPayload[]) => Promise<void>;
+  importTransactionsJSON: (transactions: TransactionPayload[]) => Promise<void>;
   importTransactionsJSONLoading: boolean;
 };
 
@@ -39,7 +39,7 @@ const Data: FC<Props> = ({
 
     e.target.value = "";
 
-    let readyToImport: TransactionsPayload[];
+    let readyToImport: TransactionPayload[];
 
     try {
       const data = await readJsonFile(file);

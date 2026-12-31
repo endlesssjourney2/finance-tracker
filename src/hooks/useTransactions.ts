@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
   Transactions,
-  TransactionsPayload,
+  TransactionPayload,
   TransactionType,
   UpdateTransactionParams,
 } from "../types/Transactions";
@@ -20,6 +20,15 @@ const useTransactions = (type?: TransactionType) => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
+  const handleTransactionSuccess = async (message: string) => {
+    if (!user) return;
+
+    await queryClient.invalidateQueries({
+      queryKey: ["transactions", user.id],
+    });
+    toast.success(message);
+  };
+
   const {
     data: transactions,
     isLoading: isTransactionsLoading,
@@ -35,17 +44,12 @@ const useTransactions = (type?: TransactionType) => {
   });
 
   const addNewTransaction = useMutation({
-    mutationFn: (payload: TransactionsPayload) => {
+    mutationFn: (payload: TransactionPayload) => {
       if (!user) throw new Error("User not authenticated");
       return addTransaction(payload);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["transactions", user?.id],
-      });
-      toast.success("Transaction added");
-    },
+    onSuccess: () => handleTransactionSuccess("Transaction added"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -58,12 +62,7 @@ const useTransactions = (type?: TransactionType) => {
       return updateTransactionById(transactionId, payload);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["transactions", user.id],
-      });
-      toast.success("Transaction updated");
-    },
+    onSuccess: () => handleTransactionSuccess("Transaction updated"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -76,12 +75,7 @@ const useTransactions = (type?: TransactionType) => {
       return deleteTransaction(transactionId);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["transactions", user.id],
-      });
-      toast.success("Transaction removed");
-    },
+    onSuccess: () => handleTransactionSuccess("Transaction removed"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -94,12 +88,7 @@ const useTransactions = (type?: TransactionType) => {
       return deleteAllTransactions(user.id);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["transactions", user.id],
-      });
-      toast.success("All transactions removed");
-    },
+    onSuccess: () => handleTransactionSuccess("All transactions removed"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -107,17 +96,12 @@ const useTransactions = (type?: TransactionType) => {
   });
 
   const importTransactionsJSON = useMutation({
-    mutationFn: (transactions: TransactionsPayload[]) => {
+    mutationFn: (transactions: TransactionPayload[]) => {
       if (!user) throw new Error("User not authenticated");
       return importTransactions(transactions);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["transactions", user?.id],
-      });
-      toast.success("Transactions imported successfully");
-    },
+    onSuccess: () => handleTransactionSuccess("Transactions imported successfully"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -133,11 +117,11 @@ const useTransactions = (type?: TransactionType) => {
     updateTransaction: updateTransaction.mutateAsync,
     removeAllTransactions: removeAllTransactions.mutateAsync,
     importTransactionsJSON: importTransactionsJSON.mutateAsync,
-    addNewTransactionLoading: addNewTransaction.isPending,
-    removeTransactionLoading: removeTransaction.isPending,
-    updateTransactionLoading: updateTransaction.isPending,
-    removeAllTransactionsLoading: removeAllTransactions.isPending,
-    importTransactionsJSONLoading: importTransactionsJSON.isPending,
+    isAddNewTransactionLoading: addNewTransaction.isPending,
+    isRemoveTransactionLoading: removeTransaction.isPending,
+    isUpdateTransactionLoading: updateTransaction.isPending,
+    isRemoveAllTransactionsLoading: removeAllTransactions.isPending,
+    isImportTransactionsJSONLoading: importTransactionsJSON.isPending,
   };
 };
 

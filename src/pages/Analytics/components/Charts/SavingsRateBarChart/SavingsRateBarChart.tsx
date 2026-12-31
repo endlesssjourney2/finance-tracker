@@ -30,7 +30,7 @@ const SavingsRateBarChart: FC<Props> = ({ monthlyTotals }) => {
         label: "Rate %",
         data: savingsData,
         backgroundColor: savingsData.map((v) =>
-          v !== 0 && v < 0 ? "#fb7185" : "#34d399",
+          v !== null && v < 0 ? "#fb7185" : "#34d399",
         ),
         borderRadius: 12,
       },
@@ -52,7 +52,8 @@ const SavingsRateBarChart: FC<Props> = ({ monthlyTotals }) => {
         cornerRadius: 12,
         padding: 12,
         callbacks: {
-          label: (v) => `Savings rate: ${v.parsed.y.toFixed(2)}%`,
+          label: (v) =>
+            v.parsed.y === null ? "" : `Savings rate: ${v.parsed.y.toFixed(2)}%`,
         },
       },
     },

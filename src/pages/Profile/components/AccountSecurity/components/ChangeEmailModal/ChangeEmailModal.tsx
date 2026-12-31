@@ -1,4 +1,4 @@
-import { useEffect, useState, type FC, type ReactElement, type SubmitEvent } from "react";
+import { useState, type FC, type ReactElement, type SubmitEvent } from "react";
 import { Dialog } from "radix-ui";
 import { IconMail, IconX } from "@tabler/icons-react";
 import { toast } from "sonner";
@@ -7,6 +7,7 @@ import s from "./ChangeEmailModal.module.css";
 import { useAuth } from "../../../../../../context/AuthContext";
 import { supabase } from "../../../../../../supabase";
 import Loader from "../../../../../../features/components/Loader/Loader";
+import useResendTimer from "../../../../../../hooks/useResendTimer";
 
 type Props = {
   trigger: ReactElement;
@@ -19,18 +20,12 @@ const ChangeEmailModal: FC<Props> = ({ trigger }) => {
   const [loading, setLoading] = useState(false);
   const [newEmail, setNewEmail] = useState("");
   const [editing, setEditing] = useState(false);
-  const [timer, setTimer] = useState(0);
+
+  const { timer, restartTimer } = useResendTimer(0);
 
   const currentEmail = user?.email ?? "";
   const pendingEmail = user?.new_email ?? "";
   const showConfirmation = Boolean(pendingEmail) && !editing;
-
-  useEffect(() => {
-    if (timer <= 0) return;
-
-    const timeout = setTimeout(() => setTimer((prev) => prev - 1), 1000);
-    return () => clearTimeout(timeout);
-  }, [timer]);
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (loading) return;
@@ -79,7 +74,7 @@ const ChangeEmailModal: FC<Props> = ({ trigger }) => {
         return;
       }
 
-      setTimer(60);
+      restartTimer();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to change email");
     } finally {
@@ -101,7 +96,7 @@ const ChangeEmailModal: FC<Props> = ({ trigger }) => {
 
       if (error) throw error;
 
-      setTimer(60);
+      restartTimer();
       toast.success("Check both inboxes for the latest confirmation links");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to resend emails");

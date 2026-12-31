@@ -14,7 +14,7 @@ type Props = {
 const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal, currency }) => {
   const firstMonth = firstMonthTotal.date;
   const secondMonth = secondMonthTotal.date;
-  //income
+
   const firstIncome = firstMonthTotal.income;
   const secondIncome = secondMonthTotal.income;
 
@@ -24,7 +24,7 @@ const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal, currency }) 
 
   const firstIncomeWidth = maxIncome ? (firstIncome / maxIncome) * 100 : 0;
   const secondIncomeWidth = maxIncome ? (secondIncome / maxIncome) * 100 : 0;
-  //expense
+
   const firstExpense = firstMonthTotal.expense;
   const secondExpense = secondMonthTotal.expense;
 
@@ -34,7 +34,7 @@ const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal, currency }) 
 
   const firstExpenseWidth = maxExpense ? (firstExpense / maxExpense) * 100 : 0;
   const secondExpenseWidth = maxExpense ? (secondExpense / maxExpense) * 100 : 0;
-  //balance
+
   const firstBalance = firstIncome - firstExpense;
   const secondBalance = secondIncome - secondExpense;
 

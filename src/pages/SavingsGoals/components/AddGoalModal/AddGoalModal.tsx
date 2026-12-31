@@ -1,15 +1,16 @@
 import { Dialog } from "radix-ui";
 import s from "./AddGoalModal.module.css";
 import { IconX } from "@tabler/icons-react";
-import type { SavingsGoalsPayload } from "../../../../types/SavingsGoals";
+import type { SavingsGoalPayload } from "../../../../types/SavingsGoals";
 import { useState, type FC } from "react";
 import { toast } from "sonner";
 import Loader from "../../../../features/components/Loader/Loader";
 import type { Currency } from "../../../../types/Currency";
 import CurrencySelect from "../../../../features/components/CurrencySelect/CurrencySelect";
+import { validateGoalForm } from "../../../../helpers/validateForms";
 
 type Props = {
-  onAdd: (payload: SavingsGoalsPayload) => Promise<void>;
+  onAdd: (payload: SavingsGoalPayload) => Promise<void>;
   loading?: boolean;
   defaultCurrency: Currency;
 };
@@ -21,20 +22,6 @@ const AddGoalModal: FC<Props> = ({ onAdd, loading = false, defaultCurrency }) =>
   const [description, setDescription] = useState("");
   const [currency, setCurrency] = useState<Currency>(defaultCurrency);
 
-  const validate = () => {
-    if (!title.trim()) {
-      toast.error("Enter a title");
-      return false;
-    }
-
-    if (!Number.isFinite(Number(target)) || Number(target) <= 0) {
-      toast.error("Enter a valid amount");
-      return false;
-    }
-
-    return true;
-  };
-
   const reset = () => {
     setTitle("");
     setDescription("");
@@ -42,14 +29,23 @@ const AddGoalModal: FC<Props> = ({ onAdd, loading = false, defaultCurrency }) =>
     setCurrency(defaultCurrency);
   };
 
+  const numericTarget = Number(target);
+
   const handleAdd = async () => {
-    if (loading || !validate()) return;
+    if (loading) return;
+
+    const error = validateGoalForm(title, numericTarget);
+
+    if (error) {
+      toast.error(error);
+      return;
+    }
 
     try {
       await onAdd({
         title: title.trim(),
         description: description.trim() || null,
-        target_amount: Number(target),
+        target_amount: numericTarget,
         current_amount: 0,
         currency,
       });

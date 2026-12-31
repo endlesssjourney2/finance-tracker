@@ -33,9 +33,3 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 16px;
 }
-
-.status {
-  text-align: center;
-  padding-top: 30px;
-  color: var(--color-text-muted);
-}

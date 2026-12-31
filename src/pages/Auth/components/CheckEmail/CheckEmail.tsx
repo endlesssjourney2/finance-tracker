@@ -1,10 +1,11 @@
-import { useEffect, useState, type FC } from "react";
+import { useState, type FC } from "react";
 import s from "./CheckEmail.module.css";
 import { IconArrowLeft, IconMailCheck, IconRefresh } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../../../supabase";
 import { toast } from "sonner";
 import Loader from "../../../../features/components/Loader/Loader";
+import useResendTimer from "../../../../hooks/useResendTimer";
 
 type Props = {
   email: string;
@@ -13,20 +14,12 @@ type Props = {
   type?: "signup" | "recovery";
 };
 
-const CheckEmail: FC<Props> = ({ email, onBack, initialTimer = 60, type = "signup" }) => {
+const CheckEmail: FC<Props> = ({ email, onBack, initialTimer, type = "signup" }) => {
   const [loading, setLoading] = useState(false);
-  const [timer, setTimer] = useState(initialTimer);
+
+  const { timer, restartTimer } = useResendTimer(initialTimer);
+
   const isRecovery = type === "recovery";
-
-  useEffect(() => {
-    if (timer <= 0) return;
-
-    const timeout = setTimeout(() => {
-      setTimer((prev) => prev - 1);
-    }, 1000);
-
-    return () => clearTimeout(timeout);
-  }, [timer]);
 
   const handleResend = async () => {
     if (loading || timer > 0) return;
@@ -48,11 +41,11 @@ const CheckEmail: FC<Props> = ({ email, onBack, initialTimer = 60, type = "signu
 
       if (error) throw error;
 
-      setTimer(60);
+      restartTimer();
       toast.success(
         isRecovery
           ? "If an account exists, a reset link has been sent"
-          : "Confirmation email sent successfully",
+          : "If confirmation is required, a link will be sent to your email",
       );
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to resend email");
@@ -71,7 +64,7 @@ const CheckEmail: FC<Props> = ({ email, onBack, initialTimer = 60, type = "signu
         <p className={s.description}>
           {isRecovery
             ? "If an account exists, a password reset link will be sent to"
-            : "Check your inbox for a confirmation link at"}
+            : "If confirmation is required, a link will be sent to"}
         </p>
         <span className={s.email}>{email}</span>
         <button

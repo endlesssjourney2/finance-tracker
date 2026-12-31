@@ -1,7 +1,7 @@
 import { supabase } from "../supabase";
 import type {
   SavingsGoals,
-  SavingsGoalsPayload,
+  SavingsGoalPayload,
   UpdateSavingGoalPayload,
 } from "../types/SavingsGoals";
 
@@ -17,15 +17,13 @@ export const getSavingsGoals = async (userId: string): Promise<SavingsGoals> => 
   return data;
 };
 
-export const addSavingGoal = async (payload: SavingsGoalsPayload) => {
-  const { data, error } = await supabase.from("savings_goals").insert(payload);
+export const addSavingGoal = async (payload: SavingsGoalPayload) => {
+  const { error } = await supabase.from("savings_goals").insert(payload);
 
   if (error) throw error;
-
-  return data;
 };
 
-export const updateSavingGoal = async (
+export const updateSavingGoalById = async (
   savingGoalId: string,
   payload: UpdateSavingGoalPayload,
 ) => {

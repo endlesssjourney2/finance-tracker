@@ -2,7 +2,7 @@ import { useState } from "react";
 import useTransactions from "../../hooks/useTransactions";
 import s from "./Analytics.module.css";
 import dayjs from "dayjs";
-import type { CategoriesTotal, Period } from "../../types/Analytics";
+import type { CategoryTotal, Period } from "../../types/Analytics";
 import { getAllMonthlyTotals, getMonthlyTotals } from "../../helpers/getMonthlyTotals";
 import BalanceLineChart from "./components/Charts/BalanceLineChart/BalanceLineChart";
 import CategoriesPieChart from "./components/Charts/CategoriesPieChart/CategoriesPieChart";
@@ -15,29 +15,18 @@ import ErrorState from "../../features/components/ErrorState/ErrorState";
 import type { Currency } from "../../types/Currency";
 import useProfile from "../../hooks/useProfile";
 import CurrencySelect from "../../features/components/CurrencySelect/CurrencySelect";
+import useRetry from "../../hooks/useRetry";
 
 const Analytics = () => {
   const { transactions, isTransactionsLoading, refetchTransactions } = useTransactions();
 
   const { profile } = useProfile();
 
+  const { isRetry, handleRefetch } = useRetry(refetchTransactions);
+
   const [currency, setCurrency] = useState<Currency>(profile?.default_currency ?? "PLN");
 
-  const [isRetry, setIsRetry] = useState(false);
-
   const [period, setPeriod] = useState<Period>(6);
-
-  const handleRefetch = async () => {
-    if (isRetry) return;
-
-    setIsRetry(true);
-
-    try {
-      await refetchTransactions();
-    } finally {
-      setIsRetry(false);
-    }
-  };
 
   if (isTransactionsLoading && !isRetry) return <AnalyticsSkeleton />;
 
@@ -66,7 +55,7 @@ const Analytics = () => {
     return filterCurrency && periodFilter;
   });
 
-  const categoriesWithAmount = (type: TransactionType): CategoriesTotal[] => {
+  const getCategoryTotals = (type: TransactionType): CategoryTotal[] => {
     const categories = filteredTransactions.reduce<Record<string, number>>(
       (acc, curr) => {
         if (curr.type !== type) return acc;
@@ -85,8 +74,8 @@ const Analytics = () => {
     });
   };
 
-  const categoriesTotalExpense = categoriesWithAmount("expense");
-  const categoriesTotalIncome = categoriesWithAmount("income");
+  const categoriesTotalExpense = getCategoryTotals("expense");
+  const categoriesTotalIncome = getCategoryTotals("income");
 
   const monthlyTotals = getMonthlyTotals(filteredTransactions, period, currMonth);
   const allMonthlyTotals = getAllMonthlyTotals(filteredTransactions);

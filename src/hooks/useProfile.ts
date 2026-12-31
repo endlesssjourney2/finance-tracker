@@ -16,6 +16,15 @@ const useProfile = () => {
 
   const queryClient = useQueryClient();
 
+  const handleProfileSuccess = async (message: string) => {
+    if (!user) return;
+
+    await queryClient.invalidateQueries({
+      queryKey: ["profile", user.id],
+    });
+    toast.success(message);
+  };
+
   const {
     data: profile,
     isLoading: isProfileLoading,
@@ -36,12 +45,7 @@ const useProfile = () => {
       return changeDisplayName(user.id, display_name);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["profile", user?.id],
-      });
-      toast.success("Display name updated successfully");
-    },
+    onSuccess: () => handleProfileSuccess("Display name updated successfully"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -54,12 +58,7 @@ const useProfile = () => {
       return changeDefaultCurrency(user.id, default_currency);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["profile", user?.id],
-      });
-      toast.success("Currency changed successfully");
-    },
+    onSuccess: () => handleProfileSuccess("Currency changed successfully"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -69,6 +68,7 @@ const useProfile = () => {
   const changeAvatar = useMutation({
     mutationFn: async (file: File) => {
       if (!user) throw new Error("User not authenticated");
+      if (!profile) throw new Error("Profile unavailable");
 
       const oldPath = profile.avatar_path;
 
@@ -81,12 +81,7 @@ const useProfile = () => {
       }
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["profile", user?.id],
-      });
-      toast.success("Avatar updated successfully");
-    },
+    onSuccess: () => handleProfileSuccess("Avatar updated successfully"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -96,6 +91,7 @@ const useProfile = () => {
   const removeAvatar = useMutation({
     mutationFn: async () => {
       if (!user) throw new Error("User not authenticated");
+      if (!profile) throw new Error("Profile unavailable");
 
       const path = profile.avatar_path;
       if (!path) throw new Error("Avatar not found");
@@ -104,12 +100,7 @@ const useProfile = () => {
       await deleteAvatar(path);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["profile", user?.id],
-      });
-      toast.success("Avatar removed successfully");
-    },
+    onSuccess: () => handleProfileSuccess("Avatar removed successfully"),
 
     onError: (error) => {
       toast.error(error.message);

@@ -16,13 +16,13 @@ const TransactionPage: FC<Props> = ({ type }) => {
 
   const {
     addNewTransaction,
-    addNewTransactionLoading,
+    isAddNewTransactionLoading,
     transactions,
     isTransactionsLoading,
     removeTransaction,
-    removeTransactionLoading,
+    isRemoveTransactionLoading,
     updateTransaction,
-    updateTransactionLoading,
+    isUpdateTransactionLoading,
     refetchTransactions,
   } = useTransactions(type);
 
@@ -34,7 +34,7 @@ const TransactionPage: FC<Props> = ({ type }) => {
         <TransactionForm
           onAdd={addNewTransaction}
           type={type}
-          loading={addNewTransactionLoading}
+          loading={isAddNewTransactionLoading}
           defaultCurrency={profile.default_currency}
         />
       )}
@@ -44,9 +44,9 @@ const TransactionPage: FC<Props> = ({ type }) => {
         transactions={transactions}
         isTransactionsLoading={isTransactionsLoading}
         removeTransaction={removeTransaction}
-        removeTransactionLoading={removeTransactionLoading}
+        removeTransactionLoading={isRemoveTransactionLoading}
         updateTransaction={updateTransaction}
-        updateTransactionLoading={updateTransactionLoading}
+        updateTransactionLoading={isUpdateTransactionLoading}
         transactionsRefetch={handleRefetch}
         isTransactionsRefetching={isRetry}
       />

@@ -24,7 +24,7 @@ const Dashboard = () => {
     refetchTransactions,
     isTransactionsLoading,
     addNewTransaction,
-    addNewTransactionLoading,
+    isAddNewTransactionLoading,
   } = useTransactions();
 
   const { isRetry, handleRefetch } = useRetry(refetchTransactions);
@@ -90,7 +90,7 @@ const Dashboard = () => {
           {profile && (
             <AddTransactionModal
               onAdd={addNewTransaction}
-              loading={addNewTransactionLoading}
+              loading={isAddNewTransactionLoading}
               defaultCurrency={currency}
             />
           )}

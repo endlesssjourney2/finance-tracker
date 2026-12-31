@@ -117,11 +117,11 @@ const useTransactions = (type?: TransactionType) => {
     updateTransaction: updateTransaction.mutateAsync,
     removeAllTransactions: removeAllTransactions.mutateAsync,
     importTransactionsJSON: importTransactionsJSON.mutateAsync,
-    addNewTransactionLoading: addNewTransaction.isPending,
-    removeTransactionLoading: removeTransaction.isPending,
-    updateTransactionLoading: updateTransaction.isPending,
-    removeAllTransactionsLoading: removeAllTransactions.isPending,
-    importTransactionsJSONLoading: importTransactionsJSON.isPending,
+    isAddNewTransactionLoading: addNewTransaction.isPending,
+    isRemoveTransactionLoading: removeTransaction.isPending,
+    isUpdateTransactionLoading: updateTransaction.isPending,
+    isRemoveAllTransactionsLoading: removeAllTransactions.isPending,
+    isImportTransactionsJSONLoading: importTransactionsJSON.isPending,
   };
 };
 

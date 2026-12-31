@@ -2,7 +2,7 @@ import { type FC } from "react";
 import type {
   ChangeSavingGoalAmountParams,
   SavingsGoal,
-  UpdateSavingGoalPayloadParams,
+  UpdateSavingGoalParams,
 } from "../../../../types/SavingsGoals";
 import s from "./GoalDetails.module.css";
 import GoalDetailsHeader from "./components/GoalDetailsHeader/GoalDetailsHeader";
@@ -13,7 +13,7 @@ type Props = {
   goal: SavingsGoal;
   changeAmount: (params: ChangeSavingGoalAmountParams) => Promise<void>;
   changeAmountLoading?: boolean;
-  updateGoal: (payload: UpdateSavingGoalPayloadParams) => Promise<void>;
+  updateGoal: (payload: UpdateSavingGoalParams) => Promise<void>;
   updateGoalLoading?: boolean;
   removeGoal: (savingGoalId: string) => Promise<void>;
   removeGoalLoading?: boolean;

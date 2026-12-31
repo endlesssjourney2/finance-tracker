@@ -2,7 +2,7 @@ import { useState } from "react";
 import useTransactions from "../../hooks/useTransactions";
 import s from "./Analytics.module.css";
 import dayjs from "dayjs";
-import type { CategoriesTotal, Period } from "../../types/Analytics";
+import type { CategoryTotal, Period } from "../../types/Analytics";
 import { getAllMonthlyTotals, getMonthlyTotals } from "../../helpers/getMonthlyTotals";
 import BalanceLineChart from "./components/Charts/BalanceLineChart/BalanceLineChart";
 import CategoriesPieChart from "./components/Charts/CategoriesPieChart/CategoriesPieChart";
@@ -55,7 +55,7 @@ const Analytics = () => {
     return filterCurrency && periodFilter;
   });
 
-  const categoriesWithAmount = (type: TransactionType): CategoriesTotal[] => {
+  const categoriesWithAmount = (type: TransactionType): CategoryTotal[] => {
     const categories = filteredTransactions.reduce<Record<string, number>>(
       (acc, curr) => {
         if (curr.type !== type) return acc;

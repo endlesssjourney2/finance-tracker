@@ -3,8 +3,8 @@ import { useAuth } from "../context/AuthContext";
 import type {
   ChangeSavingGoalAmountParams,
   SavingsGoals,
-  SavingsGoalsPayload,
-  UpdateSavingGoalPayloadParams,
+  SavingsGoalPayload,
+  UpdateSavingGoalParams,
 } from "../types/SavingsGoals";
 import {
   addSavingGoal,
@@ -43,7 +43,7 @@ const useSavingsGoals = () => {
   });
 
   const addNewSavingGoal = useMutation({
-    mutationFn: (payload: SavingsGoalsPayload) => {
+    mutationFn: (payload: SavingsGoalPayload) => {
       if (!user) throw new Error("User not authenticated");
       return addSavingGoal(payload);
     },
@@ -56,7 +56,7 @@ const useSavingsGoals = () => {
   });
 
   const updateSavingGoal = useMutation({
-    mutationFn: ({ savingGoalId, payload }: UpdateSavingGoalPayloadParams) => {
+    mutationFn: ({ savingGoalId, payload }: UpdateSavingGoalParams) => {
       if (!user) throw new Error("User not authenticated");
       return updateSavingGoalById(savingGoalId, payload);
     },

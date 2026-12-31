@@ -5,7 +5,7 @@ import { IconEdit, IconX } from "@tabler/icons-react";
 import { toast } from "sonner";
 import type {
   SavingsGoal,
-  UpdateSavingGoalPayloadParams,
+  UpdateSavingGoalParams,
 } from "../../../../../../types/SavingsGoals";
 import Loader from "../../../../../../features/components/Loader/Loader";
 import type { Currency } from "../../../../../../types/Currency";
@@ -14,7 +14,7 @@ import { validateGoalForm } from "../../../../../../helpers/validateForms";
 
 type Props = {
   goal: SavingsGoal;
-  onConfirm: (payload: UpdateSavingGoalPayloadParams) => Promise<void>;
+  onConfirm: (payload: UpdateSavingGoalParams) => Promise<void>;
   loading?: boolean;
 };
 

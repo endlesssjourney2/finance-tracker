@@ -10,7 +10,7 @@ import GoalDetails from "./components/GoalDetails/GoalDetails";
 import SavingsGoalsSkeleton from "./components/Skeletons/SavingsGoalsSkeleton";
 import ErrorState from "../../features/components/ErrorState/ErrorState";
 import useProfile from "../../hooks/useProfile";
-import type { TotalSavedType } from "../../types/Currency";
+import type { TotalSavedByCurrency } from "../../types/Currency";
 import useRetry from "../../hooks/useRetry";
 
 const SavingsGoals = () => {
@@ -50,7 +50,7 @@ const SavingsGoals = () => {
   const selectedGoal =
     savingsGoals.find((g) => g.id === selectedGoalId) ?? savingsGoals[0];
 
-  const totalSaved = savingsGoals.reduce<TotalSavedType>((acc, curr) => {
+  const totalSaved = savingsGoals.reduce<TotalSavedByCurrency>((acc, curr) => {
     acc[curr.currency] = (acc[curr.currency] ?? 0) + curr.current_amount;
 
     return acc;

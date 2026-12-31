@@ -1,7 +1,7 @@
 import { Dialog } from "radix-ui";
 import s from "./AddGoalModal.module.css";
 import { IconX } from "@tabler/icons-react";
-import type { SavingsGoalsPayload } from "../../../../types/SavingsGoals";
+import type { SavingsGoalPayload } from "../../../../types/SavingsGoals";
 import { useState, type FC } from "react";
 import { toast } from "sonner";
 import Loader from "../../../../features/components/Loader/Loader";
@@ -10,7 +10,7 @@ import CurrencySelect from "../../../../features/components/CurrencySelect/Curre
 import { validateGoalForm } from "../../../../helpers/validateForms";
 
 type Props = {
-  onAdd: (payload: SavingsGoalsPayload) => Promise<void>;
+  onAdd: (payload: SavingsGoalPayload) => Promise<void>;
   loading?: boolean;
   defaultCurrency: Currency;
 };

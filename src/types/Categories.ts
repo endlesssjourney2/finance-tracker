@@ -1,6 +1,6 @@
 import type { TransactionType } from "./Transactions";
 
-export type Category = {
+type Category = {
   id: string;
   user_id: string | null;
   name: string;

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
   Transactions,
-  TransactionsPayload,
+  TransactionPayload,
   TransactionType,
   UpdateTransactionParams,
 } from "../types/Transactions";
@@ -44,7 +44,7 @@ const useTransactions = (type?: TransactionType) => {
   });
 
   const addNewTransaction = useMutation({
-    mutationFn: (payload: TransactionsPayload) => {
+    mutationFn: (payload: TransactionPayload) => {
       if (!user) throw new Error("User not authenticated");
       return addTransaction(payload);
     },
@@ -96,7 +96,7 @@ const useTransactions = (type?: TransactionType) => {
   });
 
   const importTransactionsJSON = useMutation({
-    mutationFn: (transactions: TransactionsPayload[]) => {
+    mutationFn: (transactions: TransactionPayload[]) => {
       if (!user) throw new Error("User not authenticated");
       return importTransactions(transactions);
     },

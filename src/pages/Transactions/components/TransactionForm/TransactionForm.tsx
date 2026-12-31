@@ -1,8 +1,5 @@
 import { useState, type FC, type SubmitEvent } from "react";
-import type {
-  TransactionsPayload,
-  TransactionType,
-} from "../../../../types/Transactions";
+import type { TransactionPayload, TransactionType } from "../../../../types/Transactions";
 import s from "./TransactionForm.module.css";
 import dayjs, { Dayjs } from "dayjs";
 import DatePicker from "../../../../features/components/DatePicker/DatePicker";
@@ -16,7 +13,7 @@ import { validateTransactionForm } from "../../../../helpers/validateForms";
 
 type Props = {
   type: TransactionType;
-  onAdd: (payload: TransactionsPayload) => Promise<void>;
+  onAdd: (payload: TransactionPayload) => Promise<void>;
   loading: boolean;
   shortDate?: boolean;
   defaultCurrency: Currency;

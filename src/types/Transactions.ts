@@ -19,14 +19,14 @@ export type Transaction = {
 
 export type Transactions = Transaction[];
 
-export type TransactionsPayload = Omit<
+export type TransactionPayload = Omit<
   Transaction,
   "id" | "user_id" | "created_at" | "updated_at" | "currency" | "category"
 > & {
   currency?: Currency;
 };
 
-export type UpdateTransactionPayload = Partial<TransactionsPayload>;
+export type UpdateTransactionPayload = Partial<TransactionPayload>;
 
 export type UpdateTransactionParams = {
   transactionId: string;

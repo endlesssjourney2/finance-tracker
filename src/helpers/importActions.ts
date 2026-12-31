@@ -2,7 +2,7 @@ import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import type { ImportedData, ImportedTransaction } from "../types/Import";
 import type { Categories } from "../types/Categories";
-import type { TransactionsPayload } from "../types/Transactions";
+import type { TransactionPayload } from "../types/Transactions";
 
 dayjs.extend(customParseFormat);
 
@@ -85,7 +85,7 @@ export const readJsonFile = async (file: File): Promise<ImportedData> => {
 export const prepareTransactionsForImport = (
   transactions: ImportedTransaction[],
   categories: Categories,
-): TransactionsPayload[] => {
+): TransactionPayload[] => {
   return transactions.map((t) => {
     const category =
       categories.find(

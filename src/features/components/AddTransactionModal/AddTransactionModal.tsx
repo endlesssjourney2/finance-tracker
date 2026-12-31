@@ -1,5 +1,5 @@
 import { useState, type FC } from "react";
-import type { TransactionsPayload, TransactionType } from "../../../types/Transactions";
+import type { TransactionPayload, TransactionType } from "../../../types/Transactions";
 import { Dialog } from "radix-ui";
 import s from "./AddTransactionModal.module.css";
 import { IconArrowDownLeft, IconArrowUpRight, IconX } from "@tabler/icons-react";
@@ -7,7 +7,7 @@ import TransactionForm from "../../../pages/Transactions/components/TransactionF
 import type { Currency } from "../../../types/Currency";
 
 type Props = {
-  onAdd: (payload: TransactionsPayload) => Promise<void>;
+  onAdd: (payload: TransactionPayload) => Promise<void>;
   loading: boolean;
   defaultCurrency: Currency;
 };
@@ -26,7 +26,7 @@ const AddTransactionModal: FC<Props> = ({ onAdd, loading, defaultCurrency }) => 
     setOpen(open);
   };
 
-  const handleOnAdd = async (payload: TransactionsPayload) => {
+  const handleOnAdd = async (payload: TransactionPayload) => {
     await onAdd(payload);
     setOpen(false);
   };

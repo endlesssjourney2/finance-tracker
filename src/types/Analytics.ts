@@ -6,7 +6,7 @@ export type MonthlyTotal = {
   date: string;
 };
 
-export type CategoriesTotal = {
+export type CategoryTotal = {
   category: string;
   amount: number;
 };

@@ -11,11 +11,11 @@ type Props = {
   profile: Profile;
   user: User;
   updateDisplayName: (displayName: string) => Promise<void>;
-  updateDisplayNameLoading?: boolean;
+  updateDisplayNameLoading: boolean;
   changeAvatar: (file: File) => Promise<void>;
-  changeAvatarLoading?: boolean;
+  changeAvatarLoading: boolean;
   removeAvatar: () => Promise<void>;
-  removeAvatarLoading?: boolean;
+  removeAvatarLoading: boolean;
 };
 
 const ProfileHeader: FC<Props> = ({

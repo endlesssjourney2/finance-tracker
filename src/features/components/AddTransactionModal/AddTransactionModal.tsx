@@ -8,7 +8,7 @@ import type { Currency } from "../../../types/Currency";
 
 type Props = {
   onAdd: (payload: TransactionsPayload) => Promise<void>;
-  loading?: boolean;
+  loading: boolean;
   defaultCurrency: Currency;
 };
 

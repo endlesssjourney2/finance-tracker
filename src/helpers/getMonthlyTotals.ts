@@ -16,9 +16,13 @@ export const getMonthlyTotals = (
       (acc, curr) => {
         if (!dayjs(curr.date).isSame(month, "month")) return acc;
 
-        curr.type === "expense"
-          ? (acc.expense += curr.amount)
-          : (acc.income += curr.amount);
+        acc[curr.type] += curr.amount;
+
+        // if (curr.type === "expense") {
+        //   acc.expense += curr.amount;
+        // } else {
+        //   acc.income += curr.amount;
+        // }
 
         return acc;
       },
@@ -40,9 +44,14 @@ export const getAllMonthlyTotals = (transactions: Transactions): MonthlyTotal[] 
       acc[month] = { income: 0, expense: 0 };
     }
 
-    curr.type === "expense"
-      ? (acc[month].expense += curr.amount)
-      : (acc[month].income += curr.amount);
+    acc[month][curr.type] += curr.amount;
+
+    // if (curr.type === "expense") {
+    //   acc[month].expense += curr.amount;
+    // } else {
+    //   acc[month].income += curr.amount;
+    // }
+
     return acc;
   }, Object.create(null));
 

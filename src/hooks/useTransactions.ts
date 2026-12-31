@@ -60,7 +60,7 @@ const useTransactions = (type?: TransactionType) => {
 
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: ["transactions", user.id],
+        queryKey: ["transactions", user?.id],
       });
       toast.success("Transaction updated");
     },
@@ -78,7 +78,7 @@ const useTransactions = (type?: TransactionType) => {
 
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: ["transactions", user.id],
+        queryKey: ["transactions", user?.id],
       });
       toast.success("Transaction removed");
     },
@@ -96,7 +96,7 @@ const useTransactions = (type?: TransactionType) => {
 
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: ["transactions", user.id],
+        queryKey: ["transactions", user?.id],
       });
       toast.success("All transactions removed");
     },

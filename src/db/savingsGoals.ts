@@ -18,11 +18,9 @@ export const getSavingsGoals = async (userId: string): Promise<SavingsGoals> => 
 };
 
 export const addSavingGoal = async (payload: SavingsGoalsPayload) => {
-  const { data, error } = await supabase.from("savings_goals").insert(payload);
+  const { error } = await supabase.from("savings_goals").insert(payload);
 
   if (error) throw error;
-
-  return data;
 };
 
 export const updateSavingGoal = async (

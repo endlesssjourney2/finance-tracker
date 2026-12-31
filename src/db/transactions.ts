@@ -10,7 +10,7 @@ export const getTransactions = async (
   userId: string,
   type?: TransactionType,
 ): Promise<Transactions> => {
-  let query = supabase
+  const query = supabase
     .from("transactions")
     .select("*, categories(name)")
     .eq("user_id", userId);

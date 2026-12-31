@@ -69,6 +69,7 @@ const useProfile = () => {
   const changeAvatar = useMutation({
     mutationFn: async (file: File) => {
       if (!user) throw new Error("User not authenticated");
+      if (!profile) throw new Error("Profile unavailable");
 
       const oldPath = profile.avatar_path;
 
@@ -96,6 +97,7 @@ const useProfile = () => {
   const removeAvatar = useMutation({
     mutationFn: async () => {
       if (!user) throw new Error("User not authenticated");
+      if (!profile) throw new Error("Profile unavailable");
 
       const path = profile.avatar_path;
       if (!path) throw new Error("Avatar not found");

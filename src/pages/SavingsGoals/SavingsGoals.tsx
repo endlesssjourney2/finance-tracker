@@ -62,10 +62,7 @@ const SavingsGoals = () => {
     savingsGoals.find((g) => g.id === selectedGoalId) ?? savingsGoals[0];
 
   const totalSaved = savingsGoals.reduce<TotalSavedType>((acc, curr) => {
-    if (acc[curr.currency] === undefined) {
-      acc[curr.currency] = 0;
-    }
-    acc[curr.currency] += curr.current_amount;
+    acc[curr.currency] = (acc[curr.currency] ?? 0) + curr.current_amount;
 
     return acc;
   }, Object.create(null));

@@ -3,7 +3,7 @@ import type { Categories } from "../../../types/Categories";
 import s from "../CurrencySelect/CurrencySelect.module.css";
 
 type Props = {
-  categories: Categories;
+  categories: Categories | undefined;
   value: string;
   onChange: (categoryId: string) => void;
   loading: boolean;
@@ -34,9 +34,9 @@ const CategoriesSelect: FC<Props> = ({
 
   const statusText = loading ? "Loading categories" : "No categories";
 
-  const customCategories = categories?.filter((c) => c.user_id !== null);
+  const customCategories = categories?.filter((c) => c.user_id !== null) ?? [];
 
-  const defaultCategories = categories?.filter((c) => c.user_id === null);
+  const defaultCategories = categories?.filter((c) => c.user_id === null) ?? [];
 
   return (
     <select
@@ -49,9 +49,9 @@ const CategoriesSelect: FC<Props> = ({
         {categories?.length ? placeholder : statusText}
       </option>
 
-      {customCategories?.length > 0 && (
+      {customCategories.length > 0 && (
         <optgroup label="Your categories">
-          {customCategories?.map((c) => (
+          {customCategories.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
             </option>

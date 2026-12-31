@@ -16,7 +16,7 @@ import CategoriesSelect from "../../../../features/components/CategoriesSelect/C
 type Props = {
   type: TransactionType;
   onAdd: (payload: TransactionsPayload) => Promise<void>;
-  loading?: boolean;
+  loading: boolean;
   shortDate?: boolean;
   defaultCurrency: Currency;
 };

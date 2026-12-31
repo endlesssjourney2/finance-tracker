@@ -5,11 +5,11 @@ import { IconArrowDown, IconArrowsSort, IconArrowUp } from "@tabler/icons-react"
 
 type Props = {
   sort: Sort;
-  handleSort: (field: SortField) => void;
+  onSort: (field: SortField) => void;
 };
 
-const TransactionTableHead: FC<Props> = ({ sort, handleSort }) => {
-  const sortIcon = (field: SortField) => {
+const TransactionTableHead: FC<Props> = ({ sort, onSort }) => {
+  const renderSortIcon = (field: SortField) => {
     if (sort.field !== field) {
       return <IconArrowsSort size={14} />;
     }
@@ -28,10 +28,10 @@ const TransactionTableHead: FC<Props> = ({ sort, handleSort }) => {
           <button
             className={`${s.sortBtn} ${sort.field === "title" ? s.active : ""}`}
             type="button"
-            onClick={() => handleSort("title")}
+            onClick={() => onSort("title")}
           >
             Title
-            {sortIcon("title")}
+            {renderSortIcon("title")}
           </button>
         </th>
         <th scope="col" className={`${s.th} ${s.categoryCell}`}>
@@ -41,20 +41,20 @@ const TransactionTableHead: FC<Props> = ({ sort, handleSort }) => {
           <button
             className={`${s.sortBtn} ${sort.field === "amount" ? s.active : ""}`}
             type="button"
-            onClick={() => handleSort("amount")}
+            onClick={() => onSort("amount")}
           >
             Amount
-            {sortIcon("amount")}
+            {renderSortIcon("amount")}
           </button>
         </th>
         <th scope="col" className={`${s.th} ${s.dateCell}`}>
           <button
             className={`${s.sortBtn} ${sort.field === "date" ? s.active : ""}`}
             type="button"
-            onClick={() => handleSort("date")}
+            onClick={() => onSort("date")}
           >
             Date
-            {sortIcon("date")}
+            {renderSortIcon("date")}
           </button>
         </th>
         <th scope="col" className={`${s.th} ${s.actionsCell}`}>

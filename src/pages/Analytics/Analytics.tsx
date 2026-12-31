@@ -55,7 +55,7 @@ const Analytics = () => {
     return filterCurrency && periodFilter;
   });
 
-  const categoriesWithAmount = (type: TransactionType): CategoryTotal[] => {
+  const getCategoryTotals = (type: TransactionType): CategoryTotal[] => {
     const categories = filteredTransactions.reduce<Record<string, number>>(
       (acc, curr) => {
         if (curr.type !== type) return acc;
@@ -74,8 +74,8 @@ const Analytics = () => {
     });
   };
 
-  const categoriesTotalExpense = categoriesWithAmount("expense");
-  const categoriesTotalIncome = categoriesWithAmount("income");
+  const categoriesTotalExpense = getCategoryTotals("expense");
+  const categoriesTotalIncome = getCategoryTotals("income");
 
   const monthlyTotals = getMonthlyTotals(filteredTransactions, period, currMonth);
   const allMonthlyTotals = getAllMonthlyTotals(filteredTransactions);

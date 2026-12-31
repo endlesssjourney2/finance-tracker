@@ -26,7 +26,7 @@ const AddTransactionModal: FC<Props> = ({ onAdd, loading, defaultCurrency }) => 
     setOpen(open);
   };
 
-  const handleOnAdd = async (payload: TransactionPayload) => {
+  const handleAdd = async (payload: TransactionPayload) => {
     await onAdd(payload);
     setOpen(false);
   };
@@ -73,7 +73,7 @@ const AddTransactionModal: FC<Props> = ({ onAdd, loading, defaultCurrency }) => 
               defaultCurrency={defaultCurrency}
               shortDate
               type={type}
-              onAdd={handleOnAdd}
+              onAdd={handleAdd}
               loading={loading}
             />
           </Dialog.Content>

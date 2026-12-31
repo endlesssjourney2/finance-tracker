@@ -182,7 +182,7 @@ const TransactionsList: FC<Props> = ({
             />
           ) : (
             <table className={s.table}>
-              <TransactionTableHead sort={sort} handleSort={handleSort} />
+              <TransactionTableHead sort={sort} onSort={handleSort} />
               <tbody>
                 {showSkeleton ? (
                   <TransactionTableSkeleton />

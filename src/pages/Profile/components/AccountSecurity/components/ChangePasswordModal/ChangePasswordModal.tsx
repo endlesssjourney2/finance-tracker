@@ -57,7 +57,7 @@ const ChangePasswordModal: FC<Props> = ({ trigger }) => {
     return true;
   };
 
-  const handleChange = async (e: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (loading || !validate()) return;
@@ -111,7 +111,7 @@ const ChangePasswordModal: FC<Props> = ({ trigger }) => {
             Enter your current password and choose a new one
           </Dialog.Description>
 
-          <form className={s.form} onSubmit={handleChange} aria-busy={loading} noValidate>
+          <form className={s.form} onSubmit={handleSubmit} aria-busy={loading} noValidate>
             <PasswordInput
               label="Current password"
               placeholder="Your current password"

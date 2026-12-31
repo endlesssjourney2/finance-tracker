@@ -40,7 +40,7 @@ const EditGoalModal: FC<Props> = ({ goal, onConfirm, loading = false }) => {
     (description.trim() || null) === goal.description &&
     currency === goal.currency;
 
-  const handleSubmitUpdate = async (e: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (loading) return;
@@ -104,7 +104,7 @@ const EditGoalModal: FC<Props> = ({ goal, onConfirm, loading = false }) => {
               </button>
             </Dialog.Close>
           </div>
-          <form className={s.form} onSubmit={handleSubmitUpdate} aria-disabled={loading}>
+          <form className={s.form} onSubmit={handleSubmit} aria-disabled={loading}>
             <label className={s.field}>
               Title
               <input

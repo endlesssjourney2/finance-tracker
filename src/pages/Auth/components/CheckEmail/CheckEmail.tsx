@@ -45,7 +45,7 @@ const CheckEmail: FC<Props> = ({ email, onBack, initialTimer, type = "signup" })
       toast.success(
         isRecovery
           ? "If an account exists, a reset link has been sent"
-          : "Confirmation email sent successfully",
+          : "If confirmation is required, a link will be sent to your email",
       );
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to resend email");
@@ -64,7 +64,7 @@ const CheckEmail: FC<Props> = ({ email, onBack, initialTimer, type = "signup" })
         <p className={s.description}>
           {isRecovery
             ? "If an account exists, a password reset link will be sent to"
-            : "Check your inbox for a confirmation link at"}
+            : "If confirmation is required, a link will be sent to"}
         </p>
         <span className={s.email}>{email}</span>
         <button

@@ -11,7 +11,7 @@ import {
   changeGoalAmount,
   deleteSavingGoal,
   getSavingsGoals,
-  updateSavingGoal,
+  updateSavingGoalById,
 } from "../db/savingsGoals";
 import { toast } from "sonner";
 
@@ -55,10 +55,10 @@ const useSavingsGoals = () => {
     },
   });
 
-  const updateSavingGoalById = useMutation({
+  const updateSavingGoal = useMutation({
     mutationFn: ({ savingGoalId, payload }: UpdateSavingGoalPayloadParams) => {
       if (!user) throw new Error("User not authenticated");
-      return updateSavingGoal(savingGoalId, payload);
+      return updateSavingGoalById(savingGoalId, payload);
     },
 
     onSuccess: () => handleSavingGoalSuccess("Saving goal updated successfully"),
@@ -99,11 +99,11 @@ const useSavingsGoals = () => {
     refetchGoals,
     isGoalsLoading,
     addNewSavingGoal: addNewSavingGoal.mutateAsync,
-    updateSavingGoal: updateSavingGoalById.mutateAsync,
+    updateSavingGoal: updateSavingGoal.mutateAsync,
     changeSavingGoalAmount: changeSavingGoalAmount.mutateAsync,
     removeSavingGoal: removeSavingGoal.mutateAsync,
     isAddNewSavingGoalLoading: addNewSavingGoal.isPending,
-    isUpdateSavingGoalLoading: updateSavingGoalById.isPending,
+    isUpdateSavingGoalLoading: updateSavingGoal.isPending,
     isChangeSavingGoalAmountLoading: changeSavingGoalAmount.isPending,
     isRemoveSavingGoalLoading: removeSavingGoal.isPending,
   };

@@ -23,7 +23,7 @@ export const addSavingGoal = async (payload: SavingsGoalsPayload) => {
   if (error) throw error;
 };
 
-export const updateSavingGoal = async (
+export const updateSavingGoalById = async (
   savingGoalId: string,
   payload: UpdateSavingGoalPayload,
 ) => {

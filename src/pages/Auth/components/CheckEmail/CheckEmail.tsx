@@ -1,10 +1,11 @@
-import { useEffect, useState, type FC } from "react";
+import { useState, type FC } from "react";
 import s from "./CheckEmail.module.css";
 import { IconArrowLeft, IconMailCheck, IconRefresh } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../../../supabase";
 import { toast } from "sonner";
 import Loader from "../../../../features/components/Loader/Loader";
+import useResendTimer from "../../../../hooks/useResendTimer";
 
 type Props = {
   email: string;
@@ -13,20 +14,12 @@ type Props = {
   type?: "signup" | "recovery";
 };
 
-const CheckEmail: FC<Props> = ({ email, onBack, initialTimer = 60, type = "signup" }) => {
+const CheckEmail: FC<Props> = ({ email, onBack, initialTimer, type = "signup" }) => {
   const [loading, setLoading] = useState(false);
-  const [timer, setTimer] = useState(initialTimer);
+
+  const { timer, restartTimer } = useResendTimer(initialTimer);
+
   const isRecovery = type === "recovery";
-
-  useEffect(() => {
-    if (timer <= 0) return;
-
-    const timeout = setTimeout(() => {
-      setTimer((prev) => prev - 1);
-    }, 1000);
-
-    return () => clearTimeout(timeout);
-  }, [timer]);
 
   const handleResend = async () => {
     if (loading || timer > 0) return;
@@ -48,7 +41,7 @@ const CheckEmail: FC<Props> = ({ email, onBack, initialTimer = 60, type = "signu
 
       if (error) throw error;
 
-      setTimer(60);
+      restartTimer();
       toast.success(
         isRecovery
           ? "If an account exists, a reset link has been sent"

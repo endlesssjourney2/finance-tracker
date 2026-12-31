@@ -15,29 +15,18 @@ import ErrorState from "../../features/components/ErrorState/ErrorState";
 import type { Currency } from "../../types/Currency";
 import useProfile from "../../hooks/useProfile";
 import CurrencySelect from "../../features/components/CurrencySelect/CurrencySelect";
+import useRetry from "../../hooks/useRetry";
 
 const Analytics = () => {
   const { transactions, isTransactionsLoading, refetchTransactions } = useTransactions();
 
   const { profile } = useProfile();
 
+  const { isRetry, handleRefetch } = useRetry(refetchTransactions);
+
   const [currency, setCurrency] = useState<Currency>(profile?.default_currency ?? "PLN");
 
-  const [isRetry, setIsRetry] = useState(false);
-
   const [period, setPeriod] = useState<Period>(6);
-
-  const handleRefetch = async () => {
-    if (isRetry) return;
-
-    setIsRetry(true);
-
-    try {
-      await refetchTransactions();
-    } finally {
-      setIsRetry(false);
-    }
-  };
 
   if (isTransactionsLoading && !isRetry) return <AnalyticsSkeleton />;
 

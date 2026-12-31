@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import useProfile from "../../hooks/useProfile";
 import useTransactions from "../../hooks/useTransactions";
@@ -10,6 +9,7 @@ import ProfileHeader from "./components/ProfileHeader/ProfileHeader";
 import ProfileSkeleton from "./components/Skeletons/ProfileSkeleton";
 import s from "./Profile.module.css";
 import ErrorState from "../../features/components/ErrorState/ErrorState";
+import useRetry from "../../hooks/useRetry";
 
 const Profile = () => {
   const { user } = useAuth();
@@ -38,22 +38,9 @@ const Profile = () => {
     isUpdateDefaultCurrencyLoading,
   } = useProfile();
 
-  const [isRetry, setIsRetry] = useState(false);
-
-  const handleRefetch = async () => {
-    if (isRetry) return;
-
-    setIsRetry(true);
-
-    try {
-      await Promise.all([
-        !profile && refetchProfile(),
-        !transactions && refetchTransactions(),
-      ]);
-    } finally {
-      setIsRetry(false);
-    }
-  };
+  const { isRetry, handleRefetch } = useRetry(() =>
+    Promise.all([!profile && refetchProfile(), !transactions && refetchTransactions()]),
+  );
 
   if (!user) return null;
 

@@ -14,6 +14,7 @@ import useProfile from "../../hooks/useProfile";
 import CurrencySelect from "../../features/components/CurrencySelect/CurrencySelect";
 import type { Currency } from "../../types/Currency";
 import { formatCurrency } from "../../helpers/formatCurrency";
+import useRetry from "../../hooks/useRetry";
 
 const Dashboard = () => {
   const { profile } = useProfile();
@@ -26,21 +27,9 @@ const Dashboard = () => {
     addNewTransactionLoading,
   } = useTransactions();
 
+  const { isRetry, handleRefetch } = useRetry(refetchTransactions);
+
   const [currency, setCurrency] = useState<Currency>(profile?.default_currency ?? "PLN");
-
-  const [isRetry, setIsRetry] = useState(false);
-
-  const handleRefetch = async () => {
-    if (isRetry) return;
-
-    setIsRetry(true);
-
-    try {
-      await refetchTransactions();
-    } finally {
-      setIsRetry(false);
-    }
-  };
 
   if (isTransactionsLoading && !isRetry) return <DashboardSkeleton />;
 

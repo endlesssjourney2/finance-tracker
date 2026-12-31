@@ -11,6 +11,7 @@ import SavingsGoalsSkeleton from "./components/Skeletons/SavingsGoalsSkeleton";
 import ErrorState from "../../features/components/ErrorState/ErrorState";
 import useProfile from "../../hooks/useProfile";
 import type { TotalSavedType } from "../../types/Currency";
+import useRetry from "../../hooks/useRetry";
 
 const SavingsGoals = () => {
   const [selectedGoalId, setSelectedGoalId] = useState<string | null>(null);
@@ -31,19 +32,7 @@ const SavingsGoals = () => {
     isRemoveSavingGoalLoading,
   } = useSavingsGoals();
 
-  const [isRetry, setIsRetry] = useState(false);
-
-  const handleRefetch = async () => {
-    if (isRetry) return;
-
-    setIsRetry(true);
-
-    try {
-      await refetchGoals();
-    } finally {
-      setIsRetry(false);
-    }
-  };
+  const { isRetry, handleRefetch } = useRetry(refetchGoals);
 
   if (isGoalsLoading && !isRetry) {
     return <SavingsGoalsSkeleton />;

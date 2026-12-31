@@ -58,13 +58,6 @@ const Dashboard = () => {
   const transactionsTotal = filteredTransactions.reduce(
     (acc, curr) => {
       acc[curr.type] += curr.amount;
-
-      // if (curr.type === "expense") {
-      //   acc.expense += curr.amount;
-      // } else {
-      //   acc.income += curr.amount;
-      // }
-
       return acc;
     },
     { expense: 0, income: 0 },

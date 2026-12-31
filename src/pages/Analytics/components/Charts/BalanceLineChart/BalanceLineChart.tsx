@@ -29,11 +29,11 @@ const BalanceLineChart: FC<Props> = ({ monthlyTotals, currency }) => {
       {
         label: "Balance",
         data: monthlyTotals.map((v) => v.income - v.expense),
-        //line
+
         tension: 0.4,
         borderColor: "#60a5fa",
         borderWidth: 3,
-        //point
+
         pointRadius: 5,
         pointHoverRadius: 7,
         pointBackgroundColor: "#93c5fd",

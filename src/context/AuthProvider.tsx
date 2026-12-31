@@ -14,7 +14,7 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
     });
 
     return () => listener.subscription.unsubscribe();
-  }, [user]);
+  }, []);
 
   return (
     <AuthContext.Provider value={{ user, loading }}>{children}</AuthContext.Provider>

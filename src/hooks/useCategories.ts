@@ -14,6 +14,21 @@ const useCategories = (type?: TransactionType, enabled = true) => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
+  const handleCategorySuccess = async (message: string) => {
+    if (!user) return;
+
+    await Promise.all([
+      queryClient.invalidateQueries({
+        queryKey: ["categories", user.id],
+      }),
+      queryClient.invalidateQueries({
+        queryKey: ["transactions", user.id],
+      }),
+    ]);
+
+    toast.success(message);
+  };
+
   const {
     data: categories,
     isLoading: isCategoriesLoading,
@@ -51,19 +66,7 @@ const useCategories = (type?: TransactionType, enabled = true) => {
       return deleteCategory(categoryId);
     },
 
-    onSuccess: async () => {
-      if (!user) return;
-
-      await Promise.all([
-        queryClient.invalidateQueries({
-          queryKey: ["categories", user.id],
-        }),
-        queryClient.invalidateQueries({
-          queryKey: ["transactions", user.id],
-        }),
-      ]);
-      toast.success("Category removed successfully");
-    },
+    onSuccess: () => handleCategorySuccess("Category removed successfully"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -76,19 +79,7 @@ const useCategories = (type?: TransactionType, enabled = true) => {
       return updateCategoryById(categoryId, name);
     },
 
-    onSuccess: async () => {
-      if (!user) return;
-
-      await Promise.all([
-        queryClient.invalidateQueries({
-          queryKey: ["categories", user.id],
-        }),
-        queryClient.invalidateQueries({
-          queryKey: ["transactions", user.id],
-        }),
-      ]);
-      toast.success("Category updated successfully");
-    },
+    onSuccess: () => handleCategorySuccess("Category updated successfully"),
 
     onError: (error) => {
       toast.error(error.message);

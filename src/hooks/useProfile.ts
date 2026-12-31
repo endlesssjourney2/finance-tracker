@@ -16,6 +16,15 @@ const useProfile = () => {
 
   const queryClient = useQueryClient();
 
+  const handleProfileSuccess = async (message: string) => {
+    if (!user) return;
+
+    await queryClient.invalidateQueries({
+      queryKey: ["profile", user.id],
+    });
+    toast.success(message);
+  };
+
   const {
     data: profile,
     isLoading: isProfileLoading,
@@ -36,12 +45,7 @@ const useProfile = () => {
       return changeDisplayName(user.id, display_name);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["profile", user?.id],
-      });
-      toast.success("Display name updated successfully");
-    },
+    onSuccess: () => handleProfileSuccess("Display name updated successfully"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -54,12 +58,7 @@ const useProfile = () => {
       return changeDefaultCurrency(user.id, default_currency);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["profile", user?.id],
-      });
-      toast.success("Currency changed successfully");
-    },
+    onSuccess: () => handleProfileSuccess("Currency changed successfully"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -82,12 +81,7 @@ const useProfile = () => {
       }
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["profile", user?.id],
-      });
-      toast.success("Avatar updated successfully");
-    },
+    onSuccess: () => handleProfileSuccess("Avatar updated successfully"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -106,12 +100,7 @@ const useProfile = () => {
       await deleteAvatar(path);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["profile", user?.id],
-      });
-      toast.success("Avatar removed successfully");
-    },
+    onSuccess: () => handleProfileSuccess("Avatar removed successfully"),
 
     onError: (error) => {
       toast.error(error.message);

@@ -19,6 +19,15 @@ const useSavingsGoals = () => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
+  const handleSavingGoalSuccess = async (message: string) => {
+    if (!user) return;
+
+    await queryClient.invalidateQueries({
+      queryKey: ["saving_goals", user.id],
+    });
+    toast.success(message);
+  };
+
   const {
     data: savingsGoals,
     isLoading: isGoalsLoading,
@@ -39,12 +48,7 @@ const useSavingsGoals = () => {
       return addSavingGoal(payload);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["saving_goals", user?.id],
-      });
-      toast.success("Saving goal added");
-    },
+    onSuccess: () => handleSavingGoalSuccess("Saving goal added"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -57,12 +61,7 @@ const useSavingsGoals = () => {
       return updateSavingGoal(savingGoalId, payload);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["saving_goals", user?.id],
-      });
-      toast.success("Saving goal updated successfully");
-    },
+    onSuccess: () => handleSavingGoalSuccess("Saving goal updated successfully"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -75,12 +74,7 @@ const useSavingsGoals = () => {
       return changeGoalAmount(savingGoalId, delta);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["saving_goals", user?.id],
-      });
-      toast.success("Amount updated successfully");
-    },
+    onSuccess: () => handleSavingGoalSuccess("Amount updated successfully"),
 
     onError: (error) => {
       toast.error(error.message);
@@ -93,12 +87,7 @@ const useSavingsGoals = () => {
       return deleteSavingGoal(savingGoalId);
     },
 
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["saving_goals", user?.id],
-      });
-      toast.success("Saving deleted");
-    },
+    onSuccess: () => handleSavingGoalSuccess("Saving goal removed"),
 
     onError: (error) => {
       toast.error(error.message);

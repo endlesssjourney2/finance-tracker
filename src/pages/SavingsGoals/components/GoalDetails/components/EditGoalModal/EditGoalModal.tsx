@@ -10,6 +10,7 @@ import type {
 import Loader from "../../../../../../features/components/Loader/Loader";
 import type { Currency } from "../../../../../../types/Currency";
 import CurrencySelect from "../../../../../../features/components/CurrencySelect/CurrencySelect";
+import { validateGoalForm } from "../../../../../../helpers/validateForms";
 
 type Props = {
   goal: SavingsGoal;
@@ -31,30 +32,25 @@ const EditGoalModal: FC<Props> = ({ goal, onConfirm, loading = false }) => {
     setCurrency(goal.currency);
   };
 
-  const validate = () => {
-    if (!title.trim()) {
-      toast.error("Enter a title");
-      return false;
-    }
-
-    if (!Number.isFinite(Number(target)) || Number(target) <= 0) {
-      toast.error("Enter a valid amount");
-      return false;
-    }
-
-    return true;
-  };
+  const numericTarget = Number(target);
 
   const nothingChanged =
     title.trim() === goal.title &&
-    Number(target) === goal.target_amount &&
+    numericTarget === goal.target_amount &&
     (description.trim() || null) === goal.description &&
     currency === goal.currency;
 
   const handleSubmitUpdate = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (loading || !validate()) return;
+    if (loading) return;
+
+    const error = validateGoalForm(title, numericTarget);
+
+    if (error) {
+      toast.error(error);
+      return;
+    }
 
     if (nothingChanged) {
       toast.info("Nothing changed");
@@ -67,7 +63,7 @@ const EditGoalModal: FC<Props> = ({ goal, onConfirm, loading = false }) => {
         savingGoalId: goal.id,
         payload: {
           title: title.trim(),
-          target_amount: Number(target),
+          target_amount: numericTarget,
           currency,
           description: description.trim() || null,
         },

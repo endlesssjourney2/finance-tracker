@@ -12,6 +12,7 @@ import type { Currency } from "../../../../types/Currency";
 import CurrencySelect from "../../../../features/components/CurrencySelect/CurrencySelect";
 import useCategories from "../../../../hooks/useCategories";
 import CategoriesSelect from "../../../../features/components/CategoriesSelect/CategoriesSelect";
+import { validateTransactionForm } from "../../../../helpers/validateForms";
 
 type Props = {
   type: TransactionType;
@@ -50,29 +51,17 @@ const TransactionForm: FC<Props> = ({
 
   const numericAmount = Number(amount);
 
-  const validateForm = () => {
-    if (!title.trim()) {
-      toast.error("Enter a title");
-      return false;
-    }
-
-    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
-      toast.error("Enter a valid amount");
-      return false;
-    }
-
-    if (!category) {
-      toast.error("Select a category");
-      return false;
-    }
-
-    return true;
-  };
-
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (loading || !validateForm()) return;
+    if (loading) return;
+
+    const error = validateTransactionForm(title, numericAmount, !!category);
+
+    if (error) {
+      toast.error(error);
+      return;
+    }
 
     try {
       await onAdd({

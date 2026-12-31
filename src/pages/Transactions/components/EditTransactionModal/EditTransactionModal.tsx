@@ -15,6 +15,7 @@ import type { Currency } from "../../../../types/Currency";
 import CurrencySelect from "../../../../features/components/CurrencySelect/CurrencySelect";
 import useCategories from "../../../../hooks/useCategories";
 import CategoriesSelect from "../../../../features/components/CategoriesSelect/CategoriesSelect";
+import { validateTransactionForm } from "../../../../helpers/validateForms";
 
 type Props = {
   transaction: Transaction;
@@ -37,7 +38,7 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
     open,
   );
 
-  const category = categories?.find((c) => c.id === categoryId);
+  const category = categories?.find((c) => c.id === categoryId && c.type === type);
 
   const reset = () => {
     setTitle(transaction.title);
@@ -51,25 +52,6 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
 
   const numericAmount = Number(amount);
 
-  const validateForm = () => {
-    if (!title.trim()) {
-      toast.error("Enter a title");
-      return false;
-    }
-
-    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
-      toast.error("Enter a valid amount");
-      return false;
-    }
-
-    if (!category) {
-      toast.error("Select a category");
-      return false;
-    }
-
-    return true;
-  };
-
   const nothingChanged =
     title.trim() === transaction.title &&
     numericAmount === transaction.amount &&
@@ -82,7 +64,14 @@ const EditTransactionModal: FC<Props> = ({ transaction, onConfirm, loading }) =>
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (loading || !validateForm()) return;
+    if (loading) return;
+
+    const error = validateTransactionForm(title, numericAmount, !!category);
+
+    if (error) {
+      toast.error(error);
+      return;
+    }
 
     if (nothingChanged) {
       toast.info("Nothing changed");

@@ -25,8 +25,8 @@ export const getTransactions = async (
 
   if (error) throw error;
 
-  return data.map(({ categories, ...transactions }) => ({
-    ...transactions,
+  return data.map(({ categories, ...transaction }) => ({
+    ...transaction,
     category: categories?.name ?? "Unknown category",
   }));
 };

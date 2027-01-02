@@ -6,24 +6,51 @@ import type {
   UpdateTransactionPayload,
 } from "../types/Transactions";
 
+const PAGE_SIZE = 1000;
+
 export const getTransactions = async (
   userId: string,
   type?: TransactionType,
 ): Promise<Transactions> => {
-  const query = supabase
-    .from("transactions")
-    .select("*, categories(name)")
-    .eq("user_id", userId);
+  const getPage = async (from: number) => {
+    const query = supabase
+      .from("transactions")
+      .select("*, categories(name)", { count: "exact" })
+      .eq("user_id", userId);
 
-  if (type) {
-    query.eq("type", type);
+    if (type) query.eq("type", type);
+
+    const { data, error, count } = await query
+      .order("date", { ascending: false })
+      .order("id", { ascending: false })
+      .range(from, from + PAGE_SIZE - 1);
+
+    if (error) throw error;
+
+    return { data, count };
+  };
+
+  const { data, count } = await getPage(0);
+
+  if (count === null) {
+    throw new Error("Could not get transactions count");
   }
 
-  const { data, error } = await query.order("date", {
-    ascending: false,
-  });
+  while (data.length < count) {
+    const { data: nextPage, count: nextCount } = await getPage(data.length);
 
-  if (error) throw error;
+    if (nextCount !== count || nextPage.length === 0) {
+      throw new Error("Could not load all transactions");
+    }
+
+    data.push(...nextPage);
+  }
+
+  const uniqueIds = new Set(data.map((t) => t.id));
+
+  if (uniqueIds.size !== data.length) {
+    throw new Error("Transactions changed during loading");
+  }
 
   return data.map(({ categories, ...transaction }) => ({
     ...transaction,

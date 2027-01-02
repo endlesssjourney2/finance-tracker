@@ -1,11 +1,12 @@
 import { IconDatabaseImport, IconDownload, IconTrash } from "@tabler/icons-react";
 import type { Transactions, TransactionPayload } from "../../../../types/Transactions";
 import s from "./Data.module.css";
-import { useRef, type ChangeEvent, type FC } from "react";
+import { useRef, useState, type ChangeEvent, type FC } from "react";
 import { downloadCsv, downloadJson } from "../../../../helpers/exportActions";
 import RemoveAllTransactionsModal from "./components/RemoveAllTransactionsModal/RemoveAllTransactionsModal";
 
 import useCategories from "../../../../hooks/useCategories";
+import useRetry from "../../../../hooks/useRetry";
 import { toast } from "sonner";
 import Loader from "../../../../features/components/Loader/Loader";
 import {
@@ -28,31 +29,36 @@ const Data: FC<Props> = ({
   importTransactionsJSON,
   importTransactionsJSONLoading,
 }) => {
-  const { categories, isCategoriesLoading } = useCategories();
+  const { categories, isCategoriesLoading, refetchCategories } = useCategories();
+  const { isRetry, handleRefetch } = useRetry(refetchCategories);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [isProcessingFile, setIsProcessingFile] = useState(false);
+
+  const isImporting = isProcessingFile || importTransactionsJSONLoading;
 
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const input = e.target;
+    const file = input.files?.[0];
+    input.value = "";
 
-    if (!file || !categories || loading || importTransactionsJSONLoading) return;
+    if (!file || !categories || loading || isImporting) return;
 
-    e.target.value = "";
-
-    let readyToImport: TransactionPayload[];
+    setIsProcessingFile(true);
 
     try {
       const data = await readJsonFile(file);
-      readyToImport = prepareTransactionsForImport(data.transactions, categories);
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Invalid JSON file");
-      return;
-    }
 
-    try {
-      await importTransactionsJSON(readyToImport);
+      if (fileInputRef.current !== input) return;
+
+      const readyToImport = prepareTransactionsForImport(data.transactions, categories);
+
+      await importTransactionsJSON(readyToImport).catch(console.error);
     } catch (error) {
-      console.error(error);
+      if (fileInputRef.current !== input) return;
+      toast.error(error instanceof Error ? error.message : "Invalid JSON file");
+    } finally {
+      setIsProcessingFile(false);
     }
   };
 
@@ -90,19 +96,25 @@ const Data: FC<Props> = ({
             <IconDatabaseImport size={22} />
             <span>Import transactions</span>
           </div>
-          <button
-            className={s.actionBtn}
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={
-              loading ||
-              importTransactionsJSONLoading ||
-              isCategoriesLoading ||
-              !categories
-            }
-          >
-            {importTransactionsJSONLoading && <Loader size={16} />}JSON
-          </button>
+          {!categories && (!isCategoriesLoading || isRetry) ? (
+            <button
+              className={s.actionBtn}
+              type="button"
+              onClick={handleRefetch}
+              disabled={isRetry}
+            >
+              {isRetry && <Loader size={16} />}Retry loading categories
+            </button>
+          ) : (
+            <button
+              className={s.actionBtn}
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={loading || isImporting || !categories}
+            >
+              {isImporting && <Loader size={16} />}JSON
+            </button>
+          )}
         </div>
 
         <div className={s.action}>
@@ -115,9 +127,7 @@ const Data: FC<Props> = ({
             loading={loading}
             trigger={
               <button
-                disabled={
-                  importTransactionsJSONLoading || loading || transactions.length === 0
-                }
+                disabled={isImporting || loading || transactions.length === 0}
                 type="button"
                 className={s.deleteBtn}
               >
@@ -132,6 +142,7 @@ const Data: FC<Props> = ({
         type="file"
         accept=".json,application/json"
         onChange={handleFileChange}
+        disabled={loading || isImporting || !categories}
         hidden
       />
     </div>

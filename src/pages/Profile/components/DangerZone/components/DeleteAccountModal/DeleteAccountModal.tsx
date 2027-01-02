@@ -34,7 +34,7 @@ const DeleteAccountModal: FC<Props> = ({ trigger }) => {
       queryClient.clear();
 
       try {
-        const { error } = await supabase.auth.signOut();
+        const { error } = await supabase.auth.signOut({ scope: "local" });
         if (error) throw error;
         toast.success("Account deleted successfully");
       } catch {

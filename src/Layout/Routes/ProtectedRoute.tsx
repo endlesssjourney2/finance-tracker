@@ -8,7 +8,7 @@ const ProtectedRoute = () => {
 
   if (!user) return <Navigate to={"/signin"} replace />;
 
-  return <Outlet />;
+  return <Outlet key={user.id} />;
 };
 
 export default ProtectedRoute;

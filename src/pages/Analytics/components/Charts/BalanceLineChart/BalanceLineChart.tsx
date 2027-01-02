@@ -13,6 +13,7 @@ import {
 import { Line } from "react-chartjs-2";
 import s from "../Chart.module.css";
 import { formatCurrency } from "../../../../../helpers/formatCurrency";
+import { subtractAmounts } from "../../../../../helpers/money";
 import type { Currency } from "../../../../../types/Currency";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip);
@@ -28,7 +29,7 @@ const BalanceLineChart: FC<Props> = ({ monthlyTotals, currency }) => {
     datasets: [
       {
         label: "Balance",
-        data: monthlyTotals.map((v) => v.income - v.expense),
+        data: monthlyTotals.map((v) => subtractAmounts(v.income, v.expense)),
 
         tension: 0.4,
         borderColor: "#60a5fa",

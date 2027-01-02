@@ -7,6 +7,7 @@ import type {
 } from "../../../../../../types/SavingsGoals";
 import { toast } from "sonner";
 import Loader from "../../../../../../features/components/Loader/Loader";
+import { isValidAmount } from "../../../../../../helpers/money";
 
 type Props = {
   goal: SavingsGoal;
@@ -25,8 +26,8 @@ const GoalDetailsForm: FC<Props> = ({
   const numericAmount = Number(amount);
 
   const validate = () => {
-    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
-      toast.error("Enter a valid amount");
+    if (!isValidAmount(numericAmount)) {
+      toast.error("Enter a positive amount with up to two decimal places");
       return false;
     }
 

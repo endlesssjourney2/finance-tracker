@@ -1,6 +1,7 @@
 import dayjs, { type Dayjs } from "dayjs";
 import type { AllMonthTotals, MonthlyTotal, Period } from "../types/Analytics";
 import type { Transactions } from "../types/Transactions";
+import { addAmounts } from "./money";
 
 export const getMonthlyTotals = (
   periodTransactions: Transactions,
@@ -16,13 +17,7 @@ export const getMonthlyTotals = (
       (acc, curr) => {
         if (!dayjs(curr.date).isSame(month, "month")) return acc;
 
-        acc[curr.type] += curr.amount;
-
-        // if (curr.type === "expense") {
-        //   acc.expense += curr.amount;
-        // } else {
-        //   acc.income += curr.amount;
-        // }
+        acc[curr.type] = addAmounts(acc[curr.type], curr.amount);
 
         return acc;
       },
@@ -44,13 +39,7 @@ export const getAllMonthlyTotals = (transactions: Transactions): MonthlyTotal[] 
       acc[month] = { income: 0, expense: 0 };
     }
 
-    acc[month][curr.type] += curr.amount;
-
-    // if (curr.type === "expense") {
-    //   acc[month].expense += curr.amount;
-    // } else {
-    //   acc[month].income += curr.amount;
-    // }
+    acc[month][curr.type] = addAmounts(acc[month][curr.type], curr.amount);
 
     return acc;
   }, Object.create(null));

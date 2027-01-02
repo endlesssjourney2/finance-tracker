@@ -16,6 +16,7 @@ import type { Currency } from "../../types/Currency";
 import useProfile from "../../hooks/useProfile";
 import CurrencySelect from "../../features/components/CurrencySelect/CurrencySelect";
 import useRetry from "../../hooks/useRetry";
+import { addAmounts } from "../../helpers/money";
 
 const Analytics = () => {
   const { transactions, isTransactionsLoading, refetchTransactions } = useTransactions();
@@ -24,7 +25,8 @@ const Analytics = () => {
 
   const { isRetry, handleRefetch } = useRetry(refetchTransactions);
 
-  const [currency, setCurrency] = useState<Currency>(profile?.default_currency ?? "PLN");
+  const [selectedCurrency, setSelectedCurrency] = useState<Currency | null>(null);
+  const currency = selectedCurrency ?? profile?.default_currency ?? "PLN";
 
   const [period, setPeriod] = useState<Period>(6);
 
@@ -60,9 +62,7 @@ const Analytics = () => {
       (acc, curr) => {
         if (curr.type !== type) return acc;
 
-        if (acc[curr.category] === undefined) acc[curr.category] = 0;
-
-        acc[curr.category] += curr.amount;
+        acc[curr.category] = addAmounts(acc[curr.category] ?? 0, curr.amount);
 
         return acc;
       },
@@ -87,7 +87,7 @@ const Analytics = () => {
         <div className={s.right}>
           <CurrencySelect
             value={currency}
-            onChange={setCurrency}
+            onChange={setSelectedCurrency}
             disabled={isTransactionsLoading}
             className={s.select}
           />
@@ -114,7 +114,7 @@ const Analytics = () => {
       </div>
       <SavingsRateBarChart monthlyTotals={monthlyTotals} />
       <MonthCompare
-        key={currency}
+        key={`${currency}-${period}`}
         allMonthlyTotals={allMonthlyTotals}
         currency={currency}
       />

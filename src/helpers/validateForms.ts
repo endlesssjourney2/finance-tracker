@@ -1,3 +1,5 @@
+import { isValidAmount } from "./money";
+
 export const validateTransactionForm = (
   title: string,
   amount: number,
@@ -7,8 +9,8 @@ export const validateTransactionForm = (
     return "Enter a title";
   }
 
-  if (!Number.isFinite(amount) || amount <= 0) {
-    return "Enter a valid amount";
+  if (!isValidAmount(amount)) {
+    return "Enter a positive amount with up to two decimal places";
   }
 
   if (!hasCategory) {
@@ -23,8 +25,8 @@ export const validateGoalForm = (title: string, target: number) => {
     return "Enter a title";
   }
 
-  if (!Number.isFinite(target) || target <= 0) {
-    return "Enter a valid amount";
+  if (!isValidAmount(target)) {
+    return "Enter a positive amount with up to two decimal places";
   }
 
   return null;

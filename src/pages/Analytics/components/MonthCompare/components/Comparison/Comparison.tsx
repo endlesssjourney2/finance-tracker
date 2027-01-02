@@ -4,6 +4,7 @@ import s from "./Comparison.module.css";
 import ComparisonHeader from "./components/ComparisonHeader";
 import ComparisonBarRow from "./components/ComparisonBarRow";
 import type { Currency } from "../../../../../../types/Currency";
+import { subtractAmounts } from "../../../../../../helpers/money";
 
 type Props = {
   firstMonthTotal: MonthlyTotal;
@@ -18,7 +19,7 @@ const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal, currency }) 
   const firstIncome = firstMonthTotal.income;
   const secondIncome = secondMonthTotal.income;
 
-  const incomeDiff = secondIncome - firstIncome;
+  const incomeDiff = subtractAmounts(secondIncome, firstIncome);
 
   const maxIncome = Math.max(firstIncome, secondIncome);
 
@@ -28,17 +29,17 @@ const Comparison: FC<Props> = ({ firstMonthTotal, secondMonthTotal, currency }) 
   const firstExpense = firstMonthTotal.expense;
   const secondExpense = secondMonthTotal.expense;
 
-  const expenseDiff = secondExpense - firstExpense;
+  const expenseDiff = subtractAmounts(secondExpense, firstExpense);
 
   const maxExpense = Math.max(firstExpense, secondExpense);
 
   const firstExpenseWidth = maxExpense ? (firstExpense / maxExpense) * 100 : 0;
   const secondExpenseWidth = maxExpense ? (secondExpense / maxExpense) * 100 : 0;
 
-  const firstBalance = firstIncome - firstExpense;
-  const secondBalance = secondIncome - secondExpense;
+  const firstBalance = subtractAmounts(firstIncome, firstExpense);
+  const secondBalance = subtractAmounts(secondIncome, secondExpense);
 
-  const balanceDiff = secondBalance - firstBalance;
+  const balanceDiff = subtractAmounts(secondBalance, firstBalance);
 
   const maxBalance = Math.max(Math.abs(firstBalance), Math.abs(secondBalance));
 

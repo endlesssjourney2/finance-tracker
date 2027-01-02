@@ -3,6 +3,7 @@ import customParseFormat from "dayjs/plugin/customParseFormat";
 import type { ImportedData, ImportedTransaction } from "../types/Import";
 import type { Categories } from "../types/Categories";
 import type { TransactionPayload } from "../types/Transactions";
+import { isValidAmount } from "./money";
 
 dayjs.extend(customParseFormat);
 
@@ -33,11 +34,7 @@ const isValidTransaction = (transaction: unknown): transaction is ImportedTransa
 
   if (transaction.type !== "expense" && transaction.type !== "income") return false;
 
-  if (
-    typeof transaction.amount !== "number" ||
-    !Number.isFinite(transaction.amount) ||
-    transaction.amount <= 0
-  )
+  if (typeof transaction.amount !== "number" || !isValidAmount(transaction.amount))
     return false;
 
   if (

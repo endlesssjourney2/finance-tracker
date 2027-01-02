@@ -10,6 +10,7 @@ import {
 import type { FC } from "react";
 import { Bar } from "react-chartjs-2";
 import type { MonthlyTotal } from "../../../../../types/Analytics";
+import { subtractAmounts } from "../../../../../helpers/money";
 import s from "../Chart.module.css";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip);
@@ -20,7 +21,7 @@ type Props = {
 
 const SavingsRateBarChart: FC<Props> = ({ monthlyTotals }) => {
   const savingsData = monthlyTotals.map((v) =>
-    v.income > 0 ? ((v.income - v.expense) / v.income) * 100 : null,
+    v.income > 0 ? (subtractAmounts(v.income, v.expense) / v.income) * 100 : null,
   );
 
   const data: ChartData<"bar"> = {

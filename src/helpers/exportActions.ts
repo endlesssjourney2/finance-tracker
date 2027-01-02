@@ -57,7 +57,7 @@ export const downloadJson = (transactions: Transactions, type?: TransactionType)
       title: "Required. Cannot be empty.",
       description: "Enter a description or use null.",
       type: "Allowed values: income, expense.",
-      amount: "Must be a positive number.",
+      amount: "Must be a positive number with up to two decimal places.",
       currency: "Allowed values: PLN, EUR, USD.",
       date: "Required format: YYYY-MM-DD. (e.g. 2026-01-01)",
       category: `Categories are matched by name and transaction type. Unknown categories are assigned to Other.`,

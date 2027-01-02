@@ -12,6 +12,7 @@ import s from "../Chart.module.css";
 import type { CategoryTotal } from "../../../../../types/Analytics";
 import type { TransactionType } from "../../../../../types/Transactions";
 import { formatCurrency } from "../../../../../helpers/formatCurrency";
+import { addAmounts } from "../../../../../helpers/money";
 import type { Currency } from "../../../../../types/Currency";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
@@ -45,7 +46,7 @@ const CategoriesPieChart: FC<Props> = ({
   const categoriesTotal =
     type === "expense" ? categoriesTotalExpense : categoriesTotalIncome;
 
-  const total = categoriesTotal.reduce((acc, curr) => acc + curr.amount, 0);
+  const total = categoriesTotal.reduce((acc, curr) => addAmounts(acc, curr.amount), 0);
 
   const data: ChartData<"pie"> = {
     labels: categoriesTotal.map((v) => v.category),

@@ -12,6 +12,7 @@ import ErrorState from "../../features/components/ErrorState/ErrorState";
 import useProfile from "../../hooks/useProfile";
 import type { TotalSavedByCurrency } from "../../types/Currency";
 import useRetry from "../../hooks/useRetry";
+import { addAmounts } from "../../helpers/money";
 
 const SavingsGoals = () => {
   const [selectedGoalId, setSelectedGoalId] = useState<string | null>(null);
@@ -51,7 +52,7 @@ const SavingsGoals = () => {
     savingsGoals.find((g) => g.id === selectedGoalId) ?? savingsGoals[0];
 
   const totalSaved = savingsGoals.reduce<TotalSavedByCurrency>((acc, curr) => {
-    acc[curr.currency] = (acc[curr.currency] ?? 0) + curr.current_amount;
+    acc[curr.currency] = addAmounts(acc[curr.currency] ?? 0, curr.current_amount);
 
     return acc;
   }, Object.create(null));

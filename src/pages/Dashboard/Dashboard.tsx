@@ -14,6 +14,7 @@ import useProfile from "../../hooks/useProfile";
 import CurrencySelect from "../../features/components/CurrencySelect/CurrencySelect";
 import type { Currency } from "../../types/Currency";
 import { formatCurrency } from "../../helpers/formatCurrency";
+import { addAmounts, subtractAmounts } from "../../helpers/money";
 import useRetry from "../../hooks/useRetry";
 
 const Dashboard = () => {
@@ -29,7 +30,8 @@ const Dashboard = () => {
 
   const { isRetry, handleRefetch } = useRetry(refetchTransactions);
 
-  const [currency, setCurrency] = useState<Currency>(profile?.default_currency ?? "PLN");
+  const [selectedCurrency, setSelectedCurrency] = useState<Currency | null>(null);
+  const currency = selectedCurrency ?? profile?.default_currency ?? "PLN";
 
   if (isTransactionsLoading && !isRetry) return <DashboardSkeleton />;
 
@@ -46,7 +48,7 @@ const Dashboard = () => {
 
   const transactionsTotal = filteredTransactions.reduce(
     (acc, curr) => {
-      acc[curr.type] += curr.amount;
+      acc[curr.type] = addAmounts(acc[curr.type], curr.amount);
       return acc;
     },
     { expense: 0, income: 0 },
@@ -58,7 +60,7 @@ const Dashboard = () => {
     (acc, curr) => {
       if (!dayjs(curr.date).isSame(currentMonth, "month")) return acc;
 
-      acc[curr.type] += curr.amount;
+      acc[curr.type] = addAmounts(acc[curr.type], curr.amount);
 
       return acc;
     },
@@ -66,7 +68,7 @@ const Dashboard = () => {
   );
 
   const totalBalance = formatCurrency(
-    transactionsTotal.income - transactionsTotal.expense,
+    subtractAmounts(transactionsTotal.income, transactionsTotal.expense),
     currency,
   );
 
@@ -83,7 +85,7 @@ const Dashboard = () => {
         <div className={s.right}>
           <CurrencySelect
             value={currency}
-            onChange={setCurrency}
+            onChange={setSelectedCurrency}
             disabled={isTransactionsLoading}
             className={s.select}
           />

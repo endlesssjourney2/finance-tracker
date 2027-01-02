@@ -3,6 +3,7 @@ import type { SavingsGoal } from "../../../../../../types/SavingsGoals";
 import s from "./GoalDetailsContent.module.css";
 import { IconCircleCheck } from "@tabler/icons-react";
 import { formatCurrency } from "../../../../../../helpers/formatCurrency";
+import { subtractAmounts } from "../../../../../../helpers/money";
 
 type Props = {
   goal: SavingsGoal;
@@ -11,7 +12,7 @@ type Props = {
 const GoalDetailsContent: FC<Props> = ({ goal }) => {
   const progress = (goal.current_amount / goal.target_amount) * 100;
 
-  const remaining = Math.max(goal.target_amount - goal.current_amount, 0);
+  const remaining = Math.max(subtractAmounts(goal.target_amount, goal.current_amount), 0);
 
   const isCompleted = goal.current_amount >= goal.target_amount;
 

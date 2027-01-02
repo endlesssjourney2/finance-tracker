@@ -3,6 +3,7 @@ import s from "./TotalMonthly.module.css";
 import { IconTrendingDown, IconTrendingUp } from "@tabler/icons-react";
 import type { Currency } from "../../../../types/Currency";
 import { formatCurrency } from "../../../../helpers/formatCurrency";
+import { subtractAmounts } from "../../../../helpers/money";
 
 type Props = {
   expense: number;
@@ -18,7 +19,7 @@ const TotalMonthly: FC<Props> = ({ expense, income, month, currency }) => {
   const incomeWidth = max ? (income / max) * 100 : 0;
   const expenseWidth = max ? (expense / max) * 100 : 0;
 
-  const balance = Number((income - expense).toFixed(2));
+  const balance = subtractAmounts(income, expense);
 
   return (
     <div className={s.container}>

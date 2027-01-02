@@ -1,5 +1,5 @@
 import s from "./Sidebar.module.css";
-import useProfile from "../../hooks/useProfile";
+import type { Profile } from "../../types/Profile";
 import { Cardio } from "ldrs/react";
 import "ldrs/react/Cardio.css";
 
@@ -23,9 +23,12 @@ const links = [
   { to: "/goals", label: "Savings goals", icon: IconTarget },
 ];
 
-const Sidebar = () => {
-  const { profile, isProfileLoading } = useProfile();
+type Props = {
+  profile: Profile | undefined;
+  isProfileLoading: boolean;
+};
 
+const Sidebar = ({ profile, isProfileLoading }: Props) => {
   return (
     <div className={s.sidebar}>
       <h2 className={s.title}>Expense Tracker</h2>

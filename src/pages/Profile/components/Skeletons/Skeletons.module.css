@@ -4,10 +4,3 @@
   flex-wrap: wrap;
   gap: 12px;
 }
-
-.security {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  gap: 8px;
-}
